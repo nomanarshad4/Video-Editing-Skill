@@ -1,0 +1,85 @@
+# Video Editing & Brand Creative Skill — Kafka (كافكا)
+
+Production-grade AI video editing, Remotion/HyperFrames motion graphics, FFmpeg short-form cutting, and `4:5` / `9:16` editorial social-post skill tailored for **Kafka (`كافكا`)** — a White / Red / Black streetwear & fragrances brand.
+
+---
+
+## Repository Structure
+
+```text
+video-editing-skill/
+├── SKILL.md                       # Skill definition, 12 non-negotiable laws, and 6-step workflow
+├── assets/
+│   └── theme.ts                   # Single source of truth for colors, fonts, easings, springs, and safe zones
+├── references/
+│   ├── brand-and-collabs.md       # Kafka identity, 90/10 collab rules, Crimson Zine 6-layer poster system, 4:5 QA
+│   ├── motion-and-brand.md        # Remotion components, packaging kit, 5 brand templates, cover & plate specs
+│   └── editing-and-audio.md       # Talking-head cutting, captions, beat-sync math, foley, LUFS & QA checklist
+└── scripts/
+    └── video_tools.py             # Zero-dependency Python CLI (preflight, inspect, qa-frames, starter-sfx)
+```
+
+---
+
+## Brand Modes (60 / 30 / 10 System)
+
+Defined in [`assets/theme.ts`](./assets/theme.ts) (copy into `src/theme.ts` for every project):
+
+| Mode | Use Case | Canvas (60%) | Surface (30%) | Primary Ink | Accent (10%) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Obsidian Drop** | Apparel drops, caps, night scents | `#0A0A0A` | `#141416` / `#1C1C20` | `#F5F5F5` | `#DC2626` (max 1 focal/glow per frame) |
+| **Editorial Gallery** | Clean lookbooks, white tees, minimal scents | `#F7F6F3` | `#EAE8E3` / `#111111` | `#0D0D0D` | `#DC2626` (max 1 focal/glow per frame) |
+| **Crimson Zine** | Pop-ups, brand collabs, `4:5` illustrated posters | `#9E111B` | `#8A0D16` / `#F3EDE0` | `#F3EDE0` | `≤ 10%` muted partner tint (e.g. `#325A96`) |
+
+---
+
+## Reusable Templates & Motion Kit
+
+See [`references/motion-and-brand.md`](./references/motion-and-brand.md) for copy-paste Remotion primitives (`mulberry32`, `BgMesh`, `Grade`, `Grain`, `Vignette`, `Entrance`, `KenBurns`, `PriceRoll`) and 5 ready-to-use `9:16` (`1080×1920`, `30fps`) templates:
+
+- **`apparel-drop`** (18s) — Obsidian / Snappy beat-sync drop reel with `TextBehind`, `FlashCut`, `SpecCard`, `NumberSpike`, and `LogoLockup`.
+- **`fragrance-mood`** (20s) — Obsidian or Editorial luxury reveal with `0.8s` pre-reveal silence, atomizer spray cue, and olfactory pyramid `SpecCard`.
+- **`cap-accessory-macro`** (15s) — Rapid macro crops, `CalloutPill` texture specs, and `CompareWipe` colorway switcher.
+- **`ugc-talking-head`** (35–45s) — Direct-cut talking-head structure with split-screen hook, `1.0× / 1.18× / 1.32×` punch-ins, and dark-boxed captions.
+- **`collab-popup-zine`** (12–15s) — Crimson Zine layered teaser (`9:16` or `4:5`) with `كافكا × Partner` corner lockup and unboxed metadata.
+
+---
+
+## CLI Utility (`scripts/video_tools.py`)
+
+Zero-dependency Python 3 utility for media hygiene, QA frame extraction, and starter foley generation:
+
+```bash
+# 1. Check local toolchain (python, node, npm, ffmpeg, ffprobe, optional whisper)
+python -B scripts/video_tools.py preflight
+
+# 2. Scan raw media folder for hashes, FPS, audio specs, and VFR warnings
+python -B scripts/video_tools.py inspect <raw_media_dir> --out <project>/source-inventory.json
+
+# 3. Generate deterministic 48kHz stereo starter SFX WAVs + sfx-peaks.json
+python -B scripts/video_tools.py starter-sfx --out <project>/public/audio/sfx
+
+# 4. Extract overview, 0–2.5s hook, and cut-boundary PNG frames for visual QA
+python -B scripts/video_tools.py qa-frames <video.mp4> --out <project>/qa/v1 --cuts 1.5,4.2 --hook-check
+```
+
+### `starter-sfx` Kit Contents
+`whoosh_soft.wav`, `impact_deep.wav`, `tap_dry_a.wav`, `tap_dry_b.wav`, `spray_mist.wav`, `riser_short.wav`, `shimmer_tail.wav`, and `sfx-peaks.json` (with measured peak seconds and 30fps/60fps frame offsets).
+
+---
+
+## Delivery & QA Standards
+
+- **12 Non-Negotiable Laws** ([`SKILL.md`](./SKILL.md)): Zero linear easing, 2–3 property entrances, 5-layer visual stack, deterministic PRNG (`mulberry32`), `fps`/`beatF(n)` derived timing, phrase-boundary speech cuts, dual-offset SFX sync, non-destructive versioning, and mandatory frame-by-frame QA.
+- **Dual Social Delivery**: Export `final_with_bgm.mp4`, `final_no_bgm_sfx_only.mp4`, `sfx_track.wav`, and `cover_9x16.jpg`.
+- **Loudness Targets** ([`references/editing-and-audio.md`](./references/editing-and-audio.md)): `-14.0 LUFS` (`9:16` Reels/TikTok/Shorts) or `-16.0 LUFS` (`16:9` YouTube/Web) with True Peak `≤ -1.5 dBTP`.
+
+---
+
+## Installation as an Agent Skill
+
+Clone or copy this directory into your project's `.agents/skills/` folder:
+
+```bash
+git clone https://github.com/nomanarshad4/Video-Editing-Skill.git .agents/skills/video-editing-skill
+```
