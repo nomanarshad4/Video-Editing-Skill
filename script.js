@@ -513,6 +513,16 @@ function startTimecode() {
   }, 1000 / 30);
 }
 
+function initHeaderScroll() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const sync = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
+  };
+  sync();
+  window.addEventListener("scroll", sync, { passive: true });
+}
+
 function initFireFX() {
   if (window.VideoSkillMotion && typeof window.VideoSkillMotion.mountCursorFireFX === "function") {
     window.VideoSkillMotion.mountCursorFireFX({
@@ -571,6 +581,7 @@ function init() {
   renderCli();
   renderLaws();
   startTimecode();
+  initHeaderScroll();
   initFireFX();
   bindEvents();
 }

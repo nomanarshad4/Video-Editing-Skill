@@ -147,7 +147,43 @@ code {
   pointer-events: none;
 }
 
+/* Soft frosted gradient shade behind nav on scroll so page content never mixes */
+.site-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(100% + 26px);
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 6, 7, 0.92) 0%,
+    rgba(7, 6, 7, 0.76) 62%,
+    rgba(7, 6, 7, 0) 100%
+  );
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg) 92%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 76%, transparent) 62%,
+    transparent 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 68%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-header.is-scrolled::before {
+  opacity: 1;
+}
+
 .header-inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -165,6 +201,10 @@ code {
   text-transform: uppercase;
   padding: 0.35rem 0;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+}
+
+html[data-mode="editorial"] .brand {
+  text-shadow: none;
 }
 
 .brand-chevron {
@@ -229,9 +269,23 @@ html[data-mode="editorial"] .nav-box {
   opacity: 0.8;
 }
 
-.nav-box:hover {
+.site-header.is-scrolled .nav-box {
+  background: rgba(14, 12, 13, 0.72);
+  background: color-mix(in srgb, var(--bg) 68%, rgba(255, 255, 255, 0.06));
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+html[data-mode="editorial"] .site-header.is-scrolled .nav-box {
+  background: rgba(250, 249, 246, 0.88);
+  border-color: rgba(24, 23, 22, 0.2);
+}
+
+.nav-box:hover,
+.site-header.is-scrolled .nav-box:hover,
+html[data-mode="editorial"] .site-header.is-scrolled .nav-box:hover {
   border-color: var(--gold);
   background: rgba(223, 200, 139, 0.11);
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
   transform: translateY(-1px);
 }
 
@@ -242,6 +296,13 @@ html[data-mode="editorial"] .nav-box {
 .nav-box.is-featured {
   border-color: color-mix(in srgb, var(--gold) 45%, transparent);
   background: rgba(223, 200, 139, 0.08);
+  background: color-mix(in srgb, var(--gold) 9%, transparent);
+}
+
+.site-header.is-scrolled .nav-box.is-featured,
+html[data-mode="editorial"] .site-header.is-scrolled .nav-box.is-featured {
+  border-color: color-mix(in srgb, var(--gold) 50%, transparent);
+  background: color-mix(in srgb, var(--gold) 11%, color-mix(in srgb, var(--bg) 72%, transparent));
 }
 
 .nav-box.is-featured .nav-box-label {
