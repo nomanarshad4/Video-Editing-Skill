@@ -34,74 +34,210 @@ const THEME_TOKENS = {
       { role: "Vintage Wine", hex: "#6B1820" },
       { role: "Deep Tone", hex: "#4B0F15" },
       { role: "Cutout Cream", hex: "#F3EDE0" },
-      { role: "Partner ≤10%", hex: "#3C5F8C" },
+      { role: "Partner <=10%", hex: "#3C5F8C" },
     ],
   },
 };
 
-const FLOW_STAGES = [
+/* Minimalist Cinema Noir vector schematics (crisp ivory/gold lines + single crimson detail) */
+const SVG_SCHEMATICS = {
+  hygiene: `
+    <svg class="arch-svg" viewBox="0 0 210 100" aria-hidden="true">
+      <rect x="18" y="26" width="54" height="44" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6"/>
+      <rect x="24" y="32" width="42" height="32" fill="none" stroke="var(--hairline)" stroke-width="1"/>
+      <line x1="72" y1="48" x2="138" y2="48" stroke="var(--text)" stroke-width="1.4"/>
+      <circle cx="105" cy="48" r="3" fill="var(--crimson)"/>
+      <rect x="138" y="26" width="54" height="44" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.6"/>
+      <line x1="154" y1="36" x2="176" y2="58" stroke="var(--crimson)" stroke-width="1.8"/>
+      <line x1="176" y1="36" x2="154" y2="58" stroke="var(--crimson)" stroke-width="1.8"/>
+      <line x1="10" y1="48" x2="18" y2="48" stroke="var(--text)" stroke-width="1.4"/>
+      <line x1="192" y1="48" x2="200" y2="48" stroke="var(--gold)" stroke-width="1.4"/>
+    </svg>`,
+  motion: `
+    <svg class="arch-svg" viewBox="0 0 210 100" aria-hidden="true">
+      <polygon points="34,68 105,46 176,68 105,90" fill="var(--surface)" stroke="var(--hairline)" stroke-width="1.3"/>
+      <polygon points="34,54 105,32 176,54 105,76" fill="var(--surface)" stroke="var(--text-dim)" stroke-width="1.4"/>
+      <polygon points="34,40 105,18 176,40 105,62" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.6"/>
+      <circle cx="105" cy="40" r="3.5" fill="var(--crimson)"/>
+      <line x1="20" y1="40" x2="34" y2="40" stroke="var(--gold)" stroke-width="1.2"/>
+      <line x1="176" y1="40" x2="190" y2="40" stroke="var(--gold)" stroke-width="1.2"/>
+    </svg>`,
+  audio: `
+    <svg class="arch-svg" viewBox="0 0 210 100" aria-hidden="true">
+      <line x1="16" y1="50" x2="194" y2="50" stroke="var(--hairline)" stroke-width="1"/>
+      <rect x="28" y="38" width="6" height="24" fill="var(--text-dim)"/>
+      <rect x="44" y="28" width="6" height="44" fill="var(--text)"/>
+      <rect x="60" y="42" width="6" height="16" fill="var(--text-dim)"/>
+      <rect x="76" y="34" width="6" height="32" fill="var(--text)"/>
+      <rect x="92" y="18" width="7" height="64" fill="var(--gold)"/>
+      <line x1="95.5" y1="10" x2="95.5" y2="90" stroke="var(--crimson)" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <rect x="110" y="32" width="6" height="36" fill="var(--text)"/>
+      <rect x="126" y="40" width="6" height="20" fill="var(--text-dim)"/>
+      <rect x="142" y="26" width="6" height="48" fill="var(--text)"/>
+      <rect x="158" y="38" width="6" height="24" fill="var(--text-dim)"/>
+      <rect x="174" y="44" width="6" height="12" fill="var(--text-dim)"/>
+    </svg>`,
+  qa: `
+    <svg class="arch-svg" viewBox="0 0 210 100" aria-hidden="true">
+      <rect x="24" y="22" width="162" height="56" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6"/>
+      <rect x="42" y="32" width="126" height="36" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <circle cx="105" cy="50" r="10" fill="none" stroke="var(--crimson)" stroke-width="1.6"/>
+      <circle cx="105" cy="50" r="2.5" fill="var(--crimson)"/>
+      <line x1="16" y1="50" x2="24" y2="50" stroke="var(--crimson)" stroke-width="2"/>
+      <line x1="186" y1="50" x2="194" y2="50" stroke="var(--crimson)" stroke-width="2"/>
+    </svg>`,
+  apparel: `
+    <svg class="arch-svg" viewBox="0 0 210 100" aria-hidden="true">
+      <rect x="74" y="10" width="62" height="80" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6"/>
+      <line x1="82" y1="30" x2="128" y2="30" stroke="var(--gold)" stroke-width="3"/>
+      <rect x="86" y="42" width="38" height="26" fill="none" stroke="var(--text-dim)" stroke-width="1.2"/>
+      <circle cx="122" cy="78" r="3" fill="var(--crimson)"/>
+      <line x1="82" y1="78" x2="112" y2="78" stroke="var(--text-dim)" stroke-width="1.5"/>
+    </svg>`,
+  fragrance: `
+    <svg class="arch-svg" viewBox="0 0 210 100" aria-hidden="true">
+      <rect x="74" y="10" width="62" height="80" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6"/>
+      <rect x="98" y="24" width="14" height="9" fill="var(--gold)"/>
+      <rect x="88" y="35" width="34" height="40" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+      <circle cx="105" cy="55" r="4" fill="var(--crimson)"/>
+      <path d="M116 26 Q132 18 144 24" fill="none" stroke="var(--crimson)" stroke-width="1.2" stroke-dasharray="2 2"/>
+    </svg>`,
+  ugc: `
+    <svg class="arch-svg" viewBox="0 0 210 100" aria-hidden="true">
+      <rect x="74" y="10" width="62" height="80" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6"/>
+      <line x1="74" y1="48" x2="136" y2="48" stroke="var(--crimson)" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <rect x="84" y="42" width="42" height="12" fill="var(--bg)" stroke="var(--gold)" stroke-width="1.2"/>
+      <circle cx="105" cy="28" r="7" fill="none" stroke="var(--text-dim)" stroke-width="1.3"/>
+      <path d="M90 78 Q105 64 120 78" fill="none" stroke="var(--text-dim)" stroke-width="1.3"/>
+    </svg>`,
+  zine: `
+    <svg class="arch-svg" viewBox="0 0 210 100" aria-hidden="true">
+      <rect x="68" y="12" width="74" height="76" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6"/>
+      <circle cx="82" cy="24" r="5" fill="var(--crimson)"/>
+      <polygon points="84,78 90,42 124,40 128,78" fill="none" stroke="var(--gold)" stroke-width="1.6"/>
+      <line x1="80" y1="34" x2="130" y2="34" stroke="var(--text)" stroke-width="2.2"/>
+    </svg>`,
+};
+
+const PIPELINE_BLOCKS = [
   {
-    step: "01",
-    title: "Hygiene",
-    sub: "VFR → CFR 48kHz",
-    tool: "video_tools.py preflight + inspect",
-    rule: "Flag mobile VFR clips before cutting",
-    output: "source-inventory.json + clean CFR clips",
+    num: "01 / MEDIA PREP",
+    metric: "0ms DRIFT",
+    category: "prep",
+    svg: "hygiene",
+    title: "HYGIENE 01",
+    desc: "Scans raw phone & camera clips, generates SHA-256 inventories, and flags mobile VFR before editing to lock single-pass CFR lip-sync.",
+    specLeft: "30 / 60fps CFR",
+    specRight: "48 kHz Stereo",
+    btnLabel: "COPY INSPECT CLI",
+    action: "copy",
+    copyText: "python -B scripts/video_tools.py inspect <media_dir> --out source-inventory.json",
   },
   {
-    step: "02",
-    title: "Theme",
-    sub: "60/30/10 + Safe Zones",
-    tool: "theme.ts / theme.css / styleframe.html",
-    rule: "Calm editorial hierarchy, crisp hairlines",
-    output: "Approved styleframe + locked tokens",
+    num: "02 / VISUAL CRAFT",
+    metric: "5 LAYERS",
+    category: "motion",
+    svg: "motion",
+    title: "MOTION 02",
+    desc: "Enforces zero linear easing, 2–3 property staggered entrances, deterministic mulberry32 PRNG, and hard 9:16 / 4:5 / 16:9 safe zones.",
+    specLeft: "bezier(0.16,1,0.3,1)",
+    specRight: "Zero Linear UI",
+    btnLabel: "OPEN STYLEFRAME",
+    action: "link",
+    href: "./assets/styleframe.html",
   },
   {
-    step: "03",
-    title: "Motion",
-    sub: "5-Layer Stack",
-    tool: "Remotion / HyperFrames + motion.js",
-    rule: "Zero linear curves · mulberry32 PRNG",
-    output: "Versioned v1_draft.mp4",
+    num: "03 / BEAT & FOLEY",
+    metric: "1.28f FIX",
+    category: "audio",
+    svg: "audio",
+    title: "AUDIO 03",
+    desc: "Anchors cuts to measured downbeats via beatF(n), preserves 50–80ms consonant decay, and compensates both SFX peaks and AAC priming.",
+    specLeft: "11–18 dB Ducking",
+    specRight: "Dual-Offset SFX",
+    btnLabel: "COPY SFX CLI",
+    action: "copy",
+    copyText: "python -B scripts/video_tools.py starter-sfx --out public/audio/sfx",
   },
   {
-    step: "04",
-    title: "Audio",
-    sub: "Beat + Foley Sync",
-    tool: "beatF(n) + starter-sfx + loudnorm",
-    rule: "1.28f AAC priming fix · -14 / -16 LUFS",
-    output: "Synced stereo mix + sfx_track.wav",
-  },
-  {
-    step: "05",
-    title: "QA & Export",
-    sub: "Frame Audit + Dual MP4",
-    tool: "video_tools.py qa-frames",
-    rule: "Zero black flashes · safe zones clear",
-    output: "BGM + SFX-only masters + cover JPG",
+    num: "04 / AUDIT & SHIP",
+    metric: "-14 LUFS",
+    category: "qa",
+    svg: "qa",
+    title: "EXPORT 04",
+    desc: "Extracts overview, 0–2.5s hook, and -2f/0f/+2f cut strips for frame-by-frame QA before exporting dual BGM and SFX-only masters.",
+    specLeft: "<= -1.5 dBTP",
+    specRight: "Dual MP4 Master",
+    btnLabel: "COPY QA CLI",
+    action: "copy",
+    copyText: "python -B scripts/video_tools.py qa-frames <video.mp4> --out qa/v1 --cuts 1.5,4.2 --hook-check",
   },
 ];
 
-const PROOF_ITEMS = [
+const FALLBACK_DEMOS = [
   {
-    metric: "0ms VFR Drift",
-    title: "Locked Lip-Sync",
-    desc: "Flags variable-framerate phone clips first and cuts in single-pass CFR so audio never drifts.",
+    id: "apparel-drop-demo",
+    num: "01 / 9:16 REEL",
+    metric: "18 SEC",
+    category: "reels",
+    svg: "apparel",
+    title: "APPAREL DROP",
+    ratio: "9:16",
+    lufs: "-14.0 LUFS",
+    status: "placeholder",
+    video: "./examples/apparel-drop-demo.mp4",
+    poster: "./examples/apparel-drop-demo_poster.jpg",
+    summary: "Snappy 128 BPM beat-sync drop featuring TextBehind intro, 3 FlashCut fit switches, 420 GSM SpecCard, and calm LogoLockup.",
+    specLeft: "20f Snappy Ease",
+    specRight: "-14.0 LUFS",
   },
   {
-    metric: "Zero Linear Curves",
-    title: "Real Motion Craft",
-    desc: "Enforces named cubic-beziers, springs, staggered entrances, and a 5-layer filmic stack.",
+    id: "fragrance-mood-demo",
+    num: "02 / 9:16 LUXURY",
+    metric: "20 SEC",
+    category: "reels",
+    svg: "fragrance",
+    title: "FRAGRANCE MOOD",
+    ratio: "9:16",
+    lufs: "-14.0 LUFS",
+    status: "placeholder",
+    video: "./examples/fragrance-mood-demo.mp4",
+    poster: "./examples/fragrance-mood-demo_poster.jpg",
+    summary: "Slow Ken Burns silhouette into 0.8s pre-reveal silence, real atomizer mist foley cue, olfactory SpecCard, and serif lockup.",
+    specLeft: "44f Luxury Ease",
+    specRight: "0.8s Silence",
   },
   {
-    metric: "1.28f Priming Fix",
-    title: "On-Beat SFX & LUFS",
-    desc: "Compensates SFX attack peaks and AAC priming while mastering to -14 / -16 LUFS.",
+    id: "ugc-talking-head-demo",
+    num: "03 / UGC DIRECT",
+    metric: "35 SEC",
+    category: "ugc",
+    svg: "ugc",
+    title: "TALKING HEAD",
+    ratio: "9:16",
+    lufs: "-14.0 LUFS",
+    status: "placeholder",
+    video: "./examples/ugc-talking-head-demo.mp4",
+    poster: "./examples/ugc-talking-head-demo_poster.jpg",
+    summary: "0.1s split-screen hook, single-pass CFR lip-sync, phrase-boundary trims, 1.0x/1.18x/1.32x punch-ins, and safe-zone captions.",
+    specLeft: "Split Seam y:880",
+    specRight: "Phrase Cuts",
   },
   {
-    metric: "Dual Delivery",
-    title: "Verified Before Ship",
-    desc: "Audits hook & cut-boundary frames via qa-frames and exports both BGM and SFX-only masters.",
+    id: "collab-popup-zine-demo",
+    num: "04 / 4:5 ZINE",
+    metric: "15 SEC",
+    category: "zine",
+    svg: "zine",
+    title: "CRIMSON ZINE",
+    ratio: "4:5",
+    lufs: "-14.0 LUFS",
+    status: "placeholder",
+    video: "./examples/collab-popup-zine-demo.mp4",
+    poster: "./examples/collab-popup-zine-demo_poster.jpg",
+    summary: "6-layer matte crimson editorial teaser with 90/10 partner palette restraint, compact corner co-brand crest, and unboxed dates.",
+    specLeft: "1080×1350 Feed",
+    specRight: "90/10 Collab",
   },
 ];
 
@@ -116,14 +252,6 @@ const QUICK_CLI = [
   { label: "inspect", cmd: "python -B scripts/video_tools.py inspect <media_dir> --out source-inventory.json" },
   { label: "qa-frames", cmd: "python -B scripts/video_tools.py qa-frames <video.mp4> --out qa/v1 --cuts 1.5,4.2 --hook-check" },
   { label: "pack-demo", cmd: "python -B scripts/video_tools.py pack-demo <edit.mp4> --slug apparel-drop-demo --max-mb 5.5" },
-];
-
-const TEMPLATES = [
-  ["apparel-drop", "18s · 9:16", "Snappy beat-sync drop with TextBehind, FlashCut, SpecCard, NumberSpike & LogoLockup."],
-  ["fragrance-mood", "20s · 9:16", "Luxury reveal with 0.8s pre-reveal silence, atomizer mist foley & olfactory SpecCard."],
-  ["cap-accessory-macro", "15s · 9:16", "Rapid macro crops, CalloutPill texture specs & CompareWipe colorway switcher."],
-  ["ugc-talking-head", "35–45s · 9:16", "0.1s split-screen hook, phrase-boundary cuts, 1.0x/1.18x/1.32x punch-ins & boxed captions."],
-  ["collab-popup-zine", "12–15s · 4:5", "Crimson Zine 6-layer teaser with compact corner co-brand lockup & unboxed details."],
 ];
 
 const TWELVE_LAWS = [
@@ -141,60 +269,20 @@ const TWELVE_LAWS = [
   ["12 · Mandatory QA Loop", "Inspect extracted hook/cut frames & LUFS before shipping."],
 ];
 
-const FALLBACK_DEMOS = [
-  {
-    id: "apparel-drop-demo",
-    title: "Apparel Drop Reel",
-    template: "apparel-drop",
-    mode: "Cinema Noir",
-    ratio: "9:16",
-    fps: 30,
-    lufs: "-14.0 LUFS",
-    status: "placeholder",
-    video: "./examples/apparel-drop-demo.mp4",
-    poster: "./examples/apparel-drop-demo_poster.jpg",
-    summary: "18s beat-synced streetwear drop with TextBehind, FlashCut, SpecCard & LogoLockup.",
-  },
-  {
-    id: "fragrance-mood-demo",
-    title: "Fragrance Luxury Reveal",
-    template: "fragrance-mood",
-    mode: "Editorial",
-    ratio: "9:16",
-    fps: 30,
-    lufs: "-14.0 LUFS",
-    status: "placeholder",
-    video: "./examples/fragrance-mood-demo.mp4",
-    poster: "./examples/fragrance-mood-demo_poster.jpg",
-    summary: "20s slow Ken Burns into 0.8s silence, atomizer foley & olfactory pyramid SpecCard.",
-  },
-  {
-    id: "ugc-talking-head-demo",
-    title: "UGC Talking-Head Ad",
-    template: "ugc-talking-head",
-    mode: "Obsidian",
-    ratio: "9:16",
-    fps: 30,
-    lufs: "-14.0 LUFS",
-    status: "placeholder",
-    video: "./examples/ugc-talking-head-demo.mp4",
-    poster: "./examples/ugc-talking-head-demo_poster.jpg",
-    summary: "35s single-pass CFR cut with split-screen hook, punch-ins & safe-zone captions.",
-  },
-];
-
 const state = {
   mode: "cinemaNoir",
-  flowIdx: 0,
+  pipelineFilter: "all",
+  demoFilter: "all",
   zone: "reels916",
+  demos: FALLBACK_DEMOS,
   toastTimer: null,
 };
 
 const els = {
   liveTimecode: document.getElementById("liveTimecode"),
-  flowTrack: document.getElementById("flowTrack"),
-  flowStrip: document.getElementById("flowStrip"),
-  proofGrid: document.getElementById("proofGrid"),
+  pipelineFilters: document.getElementById("pipelineFilters"),
+  pipelineGrid: document.getElementById("pipelineGrid"),
+  demoFilters: document.getElementById("demoFilters"),
   demoGrid: document.getElementById("demoGrid"),
   zoneTabs: document.getElementById("zoneTabs"),
   zoneFrame: document.getElementById("zoneFrame"),
@@ -204,7 +292,6 @@ const els = {
   activeThemeTitle: document.getElementById("activeThemeTitle"),
   swatchRow: document.getElementById("swatchRow"),
   cliList: document.getElementById("cliList"),
-  templateGrid: document.getElementById("templateGrid"),
   lawsGrid: document.getElementById("lawsGrid"),
   toast: document.getElementById("toast"),
 };
@@ -248,6 +335,96 @@ function setBrandMode(mode) {
   renderActiveThemeTokens();
 }
 
+function renderPipeline() {
+  const items =
+    state.pipelineFilter === "all"
+      ? PIPELINE_BLOCKS
+      : PIPELINE_BLOCKS.filter((b) => b.category === state.pipelineFilter);
+
+  els.pipelineGrid.innerHTML = items
+    .map((b) => {
+      const actionBtn =
+        b.action === "link"
+          ? `<a href="${b.href}" class="arch-btn">${b.btnLabel}</a>`
+          : `<button type="button" class="arch-btn" data-copy="${b.copyText.replace(/"/g, "&quot;")}" data-copy-label="${b.title} CLI">${b.btnLabel}</button>`;
+
+      return `
+        <article class="arch-card">
+          <div class="arch-top">
+            <span class="arch-num">${b.num}</span>
+            <span class="arch-metric">${b.metric}</span>
+          </div>
+          <div class="arch-visual">${SVG_SCHEMATICS[b.svg]}</div>
+          <h3 class="arch-card-title">${b.title}</h3>
+          <p class="arch-desc">${b.desc}</p>
+          <div class="arch-specs">
+            <span>${b.specLeft}</span>
+            <span>${b.specRight}</span>
+          </div>
+          ${actionBtn}
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function renderDemos() {
+  const items =
+    state.demoFilter === "all"
+      ? state.demos
+      : state.demos.filter((d) => d.category === state.demoFilter);
+
+  els.demoGrid.innerHTML = items
+    .map((d) => {
+      const isReady = d.status === "ready";
+      const packCmd = `python -B scripts/video_tools.py pack-demo <edit.mp4> --slug ${d.id} --max-mb 5.5`;
+      const visual = isReady
+        ? `<video controls playsinline preload="metadata" poster="${d.poster}"><source src="${d.video}" type="video/mp4" /></video>`
+        : SVG_SCHEMATICS[d.svg] || SVG_SCHEMATICS.apparel;
+
+      const btn = isReady
+        ? `<a href="./assets/styleframe.html" class="arch-btn">OPEN STYLEFRAME</a>`
+        : `<button type="button" class="arch-btn" data-copy="${packCmd.replace(/"/g, "&quot;")}" data-copy-label="pack-demo CLI (${d.id})">PACK &amp; ATTACH MP4</button>`;
+
+      return `
+        <article class="arch-card">
+          <div class="arch-top">
+            <span class="arch-num">${d.num}</span>
+            <span class="arch-metric">${d.metric}</span>
+          </div>
+          <div class="arch-visual${isReady ? " has-video" : ""}">${visual}</div>
+          <h3 class="arch-card-title">${d.title}</h3>
+          <p class="arch-desc">${d.summary}</p>
+          <div class="arch-specs">
+            <span>${d.specLeft}</span>
+            <span>${d.specRight}</span>
+          </div>
+          ${btn}
+        </article>
+      `;
+    })
+    .join("");
+}
+
+async function loadDemos() {
+  try {
+    const res = await fetch("./examples/demos.json", { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.demos) && data.demos.length) {
+        const byId = new Map(data.demos.map((x) => [x.id, x]));
+        state.demos = FALLBACK_DEMOS.map((base) => {
+          const match = byId.get(base.id);
+          return match ? { ...base, ...match } : base;
+        });
+      }
+    }
+  } catch {
+    // Fallback for file:// browsing
+  }
+  renderDemos();
+}
+
 function renderActiveThemeTokens() {
   const active = THEME_TOKENS[state.mode];
   els.activeThemeTitle.textContent = active.name;
@@ -269,100 +446,6 @@ function renderActiveThemeTokens() {
     `
     )
     .join("");
-}
-
-function renderFlowchart() {
-  els.flowTrack.innerHTML = FLOW_STAGES.map(
-    (s, idx) => `
-      <button
-        type="button"
-        class="flow-node${idx === state.flowIdx ? " is-active" : ""}"
-        data-flow-idx="${idx}"
-        role="listitem"
-      >
-        <span class="flow-step-tag">0${idx + 1} / STEP</span>
-        <h3 class="flow-node-title">${s.title}</h3>
-        <p class="flow-node-sub">${s.sub}</p>
-      </button>
-    `
-  ).join("");
-
-  const cur = FLOW_STAGES[state.flowIdx];
-  els.flowStrip.innerHTML = `
-    <span class="flow-kv"><strong>Tool:</strong> ${cur.tool}</span>
-    <span class="flow-kv"><strong>Rule:</strong> ${cur.rule}</span>
-    <span class="flow-kv"><strong>Output:</strong> ${cur.output}</span>
-  `;
-}
-
-function renderProof() {
-  els.proofGrid.innerHTML = PROOF_ITEMS.map(
-    (item) => `
-      <article class="proof-card">
-        <span class="proof-metric">${item.metric}</span>
-        <h3 class="proof-title">${item.title}</h3>
-        <p class="proof-desc">${item.desc}</p>
-      </article>
-    `
-  ).join("");
-}
-
-function renderDemos(demos) {
-  els.demoGrid.innerHTML = demos
-    .map((demo) => {
-      const isReady = demo.status === "ready";
-      const packCmd = `python -B scripts/video_tools.py pack-demo <edit.mp4> --slug ${demo.id} --max-mb 5.5`;
-      const media = isReady
-        ? `<video controls playsinline preload="metadata" poster="${demo.poster}">
-             <source src="${demo.video}" type="video/mp4" />
-           </video>`
-        : `<div class="demo-meta-row">
-             <span>${demo.mode}</span>
-             <span>${demo.ratio} · ${demo.lufs}</span>
-           </div>
-           <div>
-             <h4 class="demo-slot-title">${demo.template}</h4>
-             <p class="demo-slot-sub">Pack clip <= 6 MB into <code>examples/${demo.id}.mp4</code></p>
-           </div>`;
-
-      return `
-        <article class="demo-card">
-          <div class="demo-media${isReady ? " has-video" : ""}">${media}</div>
-          <div class="demo-body">
-            <h3 class="demo-title">${demo.title}</h3>
-            <p class="demo-summary">${demo.summary}</p>
-            <div class="demo-actions">
-              <a href="./assets/styleframe.html" class="copy-btn">LIVE PREVIEW</a>
-              <button
-                type="button"
-                class="copy-btn"
-                data-copy="${packCmd.replace(/"/g, "&quot;")}"
-                data-copy-label="pack-demo CLI"
-              >
-                COPY PACK CLI
-              </button>
-            </div>
-          </div>
-        </article>
-      `;
-    })
-    .join("");
-}
-
-async function loadDemos() {
-  try {
-    const res = await fetch("./examples/demos.json", { cache: "no-store" });
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data.demos) && data.demos.length) {
-        renderDemos(data.demos);
-        return;
-      }
-    }
-  } catch {
-    // Fallback for file:// browsing
-  }
-  renderDemos(FALLBACK_DEMOS);
 }
 
 function renderSafeZone(zoneKey) {
@@ -405,19 +488,7 @@ function renderCli() {
   ).join("");
 }
 
-function renderDrawers() {
-  els.templateGrid.innerHTML = TEMPLATES.map(
-    ([id, dur, desc]) => `
-      <article class="mini-card">
-        <div class="mini-card-top">
-          <h4 class="mini-card-title">${id}</h4>
-          <span class="mono-tag">${dur}</span>
-        </div>
-        <p class="mini-card-sub">${desc}</p>
-      </article>
-    `
-  ).join("");
-
+function renderLaws() {
   els.lawsGrid.innerHTML = TWELVE_LAWS.map(
     ([title, desc]) => `
       <article class="mini-card">
@@ -442,10 +513,23 @@ function startTimecode() {
 
 function bindEvents() {
   document.addEventListener("click", (event) => {
-    const flowBtn = event.target.closest("[data-flow-idx]");
-    if (flowBtn) {
-      state.flowIdx = Number(flowBtn.dataset.flowIdx) || 0;
-      renderFlowchart();
+    const pFilter = event.target.closest("[data-pipeline-filter]");
+    if (pFilter) {
+      state.pipelineFilter = pFilter.dataset.pipelineFilter;
+      els.pipelineFilters.querySelectorAll("[data-pipeline-filter]").forEach((b) => {
+        b.classList.toggle("is-active", b === pFilter);
+      });
+      renderPipeline();
+      return;
+    }
+
+    const dFilter = event.target.closest("[data-demo-filter]");
+    if (dFilter) {
+      state.demoFilter = dFilter.dataset.demoFilter;
+      els.demoFilters.querySelectorAll("[data-demo-filter]").forEach((b) => {
+        b.classList.toggle("is-active", b === dFilter);
+      });
+      renderDemos();
       return;
     }
 
@@ -469,13 +553,12 @@ function bindEvents() {
 }
 
 function init() {
-  renderFlowchart();
-  renderProof();
+  renderPipeline();
   loadDemos();
   renderSafeZone(state.zone);
   renderActiveThemeTokens();
   renderCli();
-  renderDrawers();
+  renderLaws();
   startTimecode();
   bindEvents();
 }

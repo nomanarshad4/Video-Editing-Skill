@@ -28,9 +28,8 @@
 
       <div class="header-right">
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#workflow" class="nav-link">Flowchart</a>
-          <a href="#demos" class="nav-link">Demos</a>
-          <a href="#proof" class="nav-link">Proof</a>
+          <a href="#pipeline" class="nav-link">Pipeline</a>
+          <a href="#demos" class="nav-link">Templates &amp; Demos</a>
           <a href="#toolkit" class="nav-link">Toolkit</a>
         </nav>
         <a href="./assets/styleframe.html" class="header-gold-cta">Styleframe Kit</a>
@@ -39,12 +38,12 @@
   </header>
 
   <main id="top">
-    <!-- Reference-aligned full-viewport editorial hero -->
+    <!-- Full-viewport Cinema Noir editorial hero -->
     <section class="hero-stage" aria-label="Introduction">
       <div class="hero-aura" aria-hidden="true"></div>
       <div class="hero-floor-glow" aria-hidden="true"></div>
 
-      <!-- Ambient crimson monospace telemetry (desktop negative space) -->
+      <!-- Ambient crimson monospace telemetry (kept clear of focal square & text) -->
       <pre class="telemetry telemetry-left" aria-hidden="true">$ video_tools.py inspect
 > scanning raw_media/
 normalizing VFR -> 30fps CFR
@@ -119,74 +118,65 @@ stage.setAttribute("data-mode", "cinemaNoir");</pre>
       </div>
     </section>
 
-    <!-- Compact 5-step architectural flowchart -->
-    <section id="workflow" class="section">
+    <!-- 01 / Architectural 4-Column Pipeline & Proof Blocks -->
+    <section id="pipeline" class="section">
       <div class="container">
-        <div class="section-header">
-          <div class="section-header-left">
-            <p class="eyebrow">01 / PRODUCTION FLOWCHART</p>
-            <div class="crimson-rule" aria-hidden="true"></div>
-            <h2 class="section-title">RAW FOOTAGE TO VERIFIED CUT</h2>
+        <div class="arch-head">
+          <div>
+            <p class="eyebrow">01 / PRODUCTION PIPELINE</p>
+            <h2 class="arch-title">ARCHITECTURAL EDITING STAGES</h2>
           </div>
-          <p class="section-aside">Select a stage to inspect its tool, guardrail, and deliverable.</p>
+          <div class="arch-filters" id="pipelineFilters" role="group" aria-label="Filter pipeline stages">
+            <button type="button" class="arch-tab is-active" data-pipeline-filter="all">ALL</button>
+            <button type="button" class="arch-tab" data-pipeline-filter="prep">PREP</button>
+            <button type="button" class="arch-tab" data-pipeline-filter="motion">MOTION</button>
+            <button type="button" class="arch-tab" data-pipeline-filter="audio">AUDIO</button>
+            <button type="button" class="arch-tab" data-pipeline-filter="qa">QA</button>
+          </div>
         </div>
 
-        <div class="flow-shell">
-          <div id="flowTrack" class="flow-track" role="list" aria-label="Production workflow stages"></div>
-          <div class="flow-strip">
-            <div id="flowStrip" class="flow-strip-items" aria-live="polite"></div>
-            <span class="loop-tag">↺ QA FAIL → FIX v2+ → RE-VERIFY</span>
-          </div>
+        <div id="pipelineGrid" class="arch-grid"></div>
+        <div class="arch-loop-bar">
+          <span class="mono-accent">FLOW:</span>
+          <span>01 HYGIENE → 02 MOTION → 03 AUDIO → 04 QA &amp; EXPORT</span>
+          <span class="mono-accent">↺ QA FAIL LOOPS BACK TO STAGE 02 (v2+)</span>
         </div>
       </div>
     </section>
 
-    <!-- Edited Demo Reels Gallery -->
+    <!-- 02 / Architectural 4-Column Templates & Demo Reels Blocks -->
     <section id="demos" class="section">
       <div class="container">
-        <div class="section-header">
-          <div class="section-header-left">
-            <p class="eyebrow">02 / EDITED PROOF</p>
-            <div class="crimson-rule" aria-hidden="true"></div>
-            <h2 class="section-title">DEMO REELS GALLERY</h2>
+        <div class="arch-head">
+          <div>
+            <p class="eyebrow">02 / TEMPLATES &amp; EDITED DEMOS</p>
+            <h2 class="arch-title">CREATIVE REEL ARCHITECTURES</h2>
           </div>
-          <p class="section-aside">Pack any edited clip ≤ 6 MB into <code>examples/</code> to stream natively here.</p>
+          <div class="arch-filters" id="demoFilters" role="group" aria-label="Filter reel templates">
+            <button type="button" class="arch-tab is-active" data-demo-filter="all">ALL</button>
+            <button type="button" class="arch-tab" data-demo-filter="reels">9:16 REELS</button>
+            <button type="button" class="arch-tab" data-demo-filter="ugc">UGC</button>
+            <button type="button" class="arch-tab" data-demo-filter="zine">4:5 ZINE</button>
+          </div>
         </div>
 
-        <div id="demoGrid" class="demo-grid"></div>
+        <div id="demoGrid" class="arch-grid"></div>
       </div>
     </section>
 
-    <!-- 4-column hairline editorial proof ledger -->
-    <section id="proof" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header-left">
-            <p class="eyebrow">03 / WHY IT WORKS</p>
-            <div class="crimson-rule" aria-hidden="true"></div>
-            <h2 class="section-title">BUILT FOR MEASURABLE CRAFT</h2>
-          </div>
-          <p class="section-aside">Every rule removes a common AI video editing failure mode.</p>
-        </div>
-
-        <div id="proofGrid" class="proof-grid"></div>
-      </div>
-    </section>
-
-    <!-- Compact Toolkit: Themes + Safe Zones + Quick CLI -->
+    <!-- 03 / Compact System Toolkit: Themes + Safe Zones + CLI + 12 Laws -->
     <section id="toolkit" class="section">
       <div class="container">
-        <div class="section-header">
-          <div class="section-header-left">
-            <p class="eyebrow">04 / SYSTEM TOOLKIT</p>
-            <div class="crimson-rule" aria-hidden="true"></div>
-            <h2 class="section-title">THEMES, SAFE ZONES &amp; CLI</h2>
+        <div class="arch-head">
+          <div>
+            <p class="eyebrow">03 / SYSTEM TOOLKIT</p>
+            <h2 class="arch-title">THEMES, SAFE ZONES &amp; CLI</h2>
           </div>
-          <div class="mode-switcher" role="group" aria-label="Switch live theme">
-            <button type="button" class="mode-btn is-active" data-set-mode="cinemaNoir">Cinema Noir</button>
-            <button type="button" class="mode-btn" data-set-mode="obsidian">Obsidian</button>
-            <button type="button" class="mode-btn" data-set-mode="editorial">Editorial</button>
-            <button type="button" class="mode-btn" data-set-mode="crimsonZine">Crimson Zine</button>
+          <div class="arch-filters" role="group" aria-label="Switch live theme">
+            <button type="button" class="arch-tab is-active" data-set-mode="cinemaNoir">CINEMA NOIR</button>
+            <button type="button" class="arch-tab" data-set-mode="obsidian">OBSIDIAN</button>
+            <button type="button" class="arch-tab" data-set-mode="editorial">EDITORIAL</button>
+            <button type="button" class="arch-tab" data-set-mode="crimsonZine">CRIMSON ZINE</button>
           </div>
         </div>
 
@@ -194,10 +184,10 @@ stage.setAttribute("data-mode", "cinemaNoir");</pre>
           <div class="panel">
             <div class="panel-top">
               <h3 class="panel-title">SAFE ZONE VISUALIZER</h3>
-              <div class="zone-tabs" id="zoneTabs" role="group" aria-label="Select aspect ratio">
-                <button type="button" class="zone-btn is-active" data-zone="reels916">9:16</button>
-                <button type="button" class="zone-btn" data-zone="feed45">4:5</button>
-                <button type="button" class="zone-btn" data-zone="landscape169">16:9</button>
+              <div class="arch-filters" id="zoneTabs" role="group" aria-label="Select aspect ratio">
+                <button type="button" class="arch-tab is-active" data-zone="reels916">9:16</button>
+                <button type="button" class="arch-tab" data-zone="feed45">4:5</button>
+                <button type="button" class="arch-tab" data-zone="landscape169">16:9</button>
               </div>
             </div>
 
@@ -222,16 +212,6 @@ stage.setAttribute("data-mode", "cinemaNoir");</pre>
         </div>
 
         <div class="drawer-stack">
-          <details class="ref-drawer">
-            <summary>
-              <span>05 REUSABLE MOTION TEMPLATES</span>
-              <span class="mono-tag">EXPAND +</span>
-            </summary>
-            <div class="drawer-body">
-              <div id="templateGrid" class="compact-grid"></div>
-            </div>
-          </details>
-
           <details class="ref-drawer">
             <summary>
               <span>THE 12 NON-NEGOTIABLE LAWS</span>
