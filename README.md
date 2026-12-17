@@ -1,6 +1,6 @@
-# Video Editing & Brand Creative Skill — Kafka (كافكا)
+# Video Editing & Brand Creative Skill
 
-Production-grade AI video editing, Remotion / HyperFrames motion graphics, FFmpeg short-form cutting, deterministic Python QA tooling, and editorial `4:5` / `9:16` social-post skill tailored for **Kafka (`كافكا`)** — a White / Red / Black streetwear & fragrances brand.
+Production grade Video editing, Remotion, HyperFrames, motion graphics, FFmpeg short form cutting, deterministic Python QA tooling, and editorial `4:5` / `9:16` / `16:9` social posts skill.
 
 **Live Interactive Showcase:** [nomanarshad4.github.io/Video-Editing-Skill](https://nomanarshad4.github.io/Video-Editing-Skill/) — Preview all 3 brand modes live, copy color tokens, inspect `9:16` / `4:5` / `16:9` safe zones, browse motion templates, and copy CLI commands.
 
