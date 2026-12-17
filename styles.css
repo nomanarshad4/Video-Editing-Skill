@@ -258,7 +258,7 @@ html[data-mode="editorial"] .nav-box {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(5.2rem, 11vh, 6.8rem) clamp(1.2rem, 3.2vw, 3rem) clamp(2rem, 4.5vh, 3.4rem);
+  padding: clamp(5.2rem, 11vh, 6.8rem) clamp(1.2rem, 3.2vw, 3rem) clamp(3.2rem, 6.5vh, 4.8rem);
   overflow: hidden;
   border-bottom: 1px solid var(--hairline-soft);
 }
@@ -503,8 +503,9 @@ html[data-mode="editorial"] .overlap-script {
  * Architectural 4-Column Management Blocks (Reference Anatomy + Cinema Noir)
  * -------------------------------------------------------------------------- */
 .section {
-  padding: clamp(2.8rem, 5.5vw, 4.4rem) 0;
+  padding: clamp(4.5rem, 8.5vw, 6.8rem) 0;
   border-bottom: 1px solid var(--hairline-soft);
+  scroll-margin-top: 5.5rem;
 }
 
 .eyebrow {
@@ -1172,7 +1173,7 @@ html[data-mode="editorial"] .arch-tab.is-active {
 
   .hero-stage {
     min-height: auto;
-    padding: 7.4rem 1.25rem 2.6rem;
+    padding: 7.4rem 1.25rem 3.6rem;
     gap: 1.8rem;
   }
 
