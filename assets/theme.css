@@ -122,28 +122,28 @@
 }
 
 /* --------------------------------------------------------------------------
- * 3b. Mode D: Cinema Noir (Pitch Obsidian + Diffused Crimson Aura + Warm Gold)
+ * 3b. Mode D: Cinema Noir (Pitch Obsidian + Diffused Crimson Aura + Soft Gold)
  * -------------------------------------------------------------------------- */
 [data-mode="cinemaNoir"] {
-  --ve-bg: #060506;
-  --ve-bg-alt: #0d0b0c;
-  --ve-surface: #141112;
-  --ve-border: rgba(185, 36, 42, 0.36);
-  --ve-text: #f4f2ee;
-  --ve-text-dim: #9e9794;
-  --ve-gold: #f2d27a;
-  --ve-primary: #d9292e;
-  --ve-primary-deep: #7f1419;
-  --ve-glow: rgba(155, 22, 28, 0.38);
-  --ve-mesh-glow: rgba(155, 22, 28, 0.34);
-  --ve-caption-bg: rgba(6, 5, 6, 0.88);
-  --ve-caption-border: rgba(185, 36, 42, 0.42);
-  --ve-partner-accent: #f2d27a;
+  --ve-bg: #070607;
+  --ve-bg-alt: #0c0b0c;
+  --ve-surface: #141213;
+  --ve-border: rgba(184, 59, 63, 0.34);
+  --ve-text: #eae7e0;
+  --ve-text-dim: #96918d;
+  --ve-gold: #dfc88b;
+  --ve-primary: #b83b3f;
+  --ve-primary-deep: #7a2125;
+  --ve-glow: rgba(140, 26, 32, 0.32);
+  --ve-mesh-glow: rgba(140, 26, 32, 0.28);
+  --ve-caption-bg: rgba(7, 6, 7, 0.88);
+  --ve-caption-border: rgba(184, 59, 63, 0.38);
+  --ve-partner-accent: #dfc88b;
   --ve-grade-gradient: linear-gradient(
     180deg,
-    rgba(6, 5, 6, 0.22) 0%,
-    rgba(155, 22, 28, 0.08) 50%,
-    rgba(6, 5, 6, 0.34) 100%
+    rgba(7, 6, 7, 0.2) 0%,
+    rgba(140, 26, 32, 0.07) 50%,
+    rgba(7, 6, 7, 0.32) 100%
   );
   --ve-vignette-strength: 0.72;
 }
@@ -160,9 +160,9 @@
 }
 
 /* --------------------------------------------------------------------------
- * 4. Aspect Ratio & Safe-Zone Presets
+ * 4. Aspect Ratio & Safe-Zone Presets (scoped to .ve-frame so buttons don't stretch)
  * -------------------------------------------------------------------------- */
-[data-ratio="reels916"] {
+.ve-frame[data-ratio="reels916"] {
   --ve-frame-w: 1080;
   --ve-frame-h: 1920;
   --ve-safe-top: 13.5417%;
@@ -173,7 +173,7 @@
   aspect-ratio: 9 / 16;
 }
 
-[data-ratio="feed45"] {
+.ve-frame[data-ratio="feed45"] {
   --ve-frame-w: 1080;
   --ve-frame-h: 1350;
   --ve-safe-top: 7.4074%;     /* 100 / 1350 */
@@ -184,7 +184,7 @@
   aspect-ratio: 4 / 5;
 }
 
-[data-ratio="landscape169"] {
+.ve-frame[data-ratio="landscape169"] {
   --ve-frame-w: 1920;
   --ve-frame-h: 1080;
   --ve-safe-top: 7.4074%;     /* 80 / 1080 */

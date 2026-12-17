@@ -1,17 +1,36 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="obsidian">
+<html lang="en" data-mode="cinemaNoir">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Styleframe &amp; Motion Kit — Video Editing Skill</title>
+  <title>Styleframe Sandbox — Video Editing Skill</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070607'/%3E%3Crect x='5' y='5' width='10' height='22' fill='%23B83B3F'/%3E%3Cpolygon points='17,8 27,16 17,24' fill='%23DFC88B'/%3E%3C/svg%3E"
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@800&family=Rubik+Mono+One&family=Space+Grotesk:wght@700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@800&family=Rubik+Mono+One&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./theme.css" />
   <style>
+    :root {
+      --ui-bg: #070607;
+      --ui-panel: #0c0b0c;
+      --ui-surface: #141213;
+      --ui-hairline: rgba(255, 255, 255, 0.09);
+      --ui-hairline-soft: rgba(255, 255, 255, 0.055);
+      --ui-rule: rgba(168, 52, 56, 0.42);
+      --ui-text: #eae7e0;
+      --ui-dim: #96918d;
+      --ui-gold: #dfc88b;
+      --ui-gold-ink: #0d0b0a;
+      --ui-crimson: #b83b3f;
+    }
+
     *,
     *::before,
     *::after {
@@ -21,324 +40,476 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: #070709;
-      color: #f5f5f5;
-      font-family: var(--ve-font-body);
-      display: grid;
-      grid-template-columns: minmax(280px, 340px) 1fr;
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      font-family: "Inter", system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
 
-    @media (max-width: 900px) {
-      body {
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Bar matching index.html */
+    .topbar {
+      height: 54px;
+      background: rgba(7, 6, 7, 0.94);
+      border-bottom: 1px solid var(--ui-hairline-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: clamp(1rem, 2.5vw, 2rem);
+    }
+
+    .topbar-brand {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ui-gold);
+    }
+
+    .topbar-back {
+      height: 100%;
+      padding: 0 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      background: var(--ui-gold);
+      color: var(--ui-gold-ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: opacity 0.16s ease;
+    }
+
+    .topbar-back:hover {
+      opacity: 0.9;
+    }
+
+    /* Main Split Workspace */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(300px, 360px) 1fr;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
         grid-template-columns: 1fr;
       }
     }
 
+    /* Sidebar Controls (Sharp 0px Architectural Grammar) */
     .controls {
-      padding: 24px;
-      border-right: 1px solid rgba(255, 255, 255, 0.1);
-      background: #0d0d10;
+      padding: 1.6rem 1.5rem;
+      border-right: 1px solid var(--ui-hairline);
+      background: var(--ui-panel);
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 1.35rem;
     }
 
-    .controls h1 {
+    .ctrl-head h1 {
       margin: 0;
-      font-family: var(--ve-font-display);
-      font-size: 20px;
-      letter-spacing: -0.02em;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: var(--ui-gold);
     }
 
-    .controls p {
-      margin: 6px 0 0;
-      color: #a1a1aa;
-      font-size: 13px;
+    .ctrl-rule {
+      height: 1px;
+      background: var(--ui-rule);
+      margin: 0.55rem 0;
+    }
+
+    .ctrl-head p {
+      margin: 0;
+      font-size: 0.82rem;
       line-height: 1.5;
+      color: var(--ui-dim);
     }
 
     .ctrl-group {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 0.55rem;
     }
 
     .ctrl-label {
-      font-family: var(--ve-font-mono);
-      font-size: 11px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #a1a1aa;
+      color: var(--ui-dim);
     }
 
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+
+    .btn-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .ctrl-btn {
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #141418;
-      color: #f5f5f5;
-      font: 500 12px/1 var(--ve-font-body);
+      height: 36px;
+      padding: 0 0.7rem;
+      border-radius: 0;
+      border: 1px solid var(--ui-hairline);
+      background: var(--ui-surface);
+      color: var(--ui-dim);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
       cursor: pointer;
-      transition: transform 180ms var(--ve-ease-out), border-color 180ms var(--ve-ease-out),
-        background-color 180ms var(--ve-ease-out);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .ctrl-btn:hover {
-      border-color: rgba(255, 255, 255, 0.32);
+      border-color: var(--ui-gold);
+      color: var(--ui-text);
     }
 
     .ctrl-btn.is-active {
-      background: #dc2626;
-      border-color: #dc2626;
-      color: #f5f5f5;
+      background: var(--ui-gold);
+      border-color: var(--ui-gold);
+      color: var(--ui-gold-ink);
+      font-weight: 600;
     }
 
-    .ctrl-btn.is-secondary.is-active {
-      background: #f5f5f5;
-      border-color: #f5f5f5;
-      color: #0a0a0a;
+    .ctrl-btn.is-accent {
+      border-color: var(--ui-rule);
+      color: var(--ui-text);
     }
 
-    .meta-box {
-      padding: 12px;
-      border-radius: 10px;
-      background: #141418;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      font-family: var(--ve-font-mono);
-      font-size: 11px;
-      line-height: 1.65;
-      color: #d4d4d8;
+    .ctrl-btn.is-accent:hover {
+      background: var(--ui-crimson);
+      border-color: var(--ui-crimson);
+      color: #ffffff;
     }
 
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--ui-hairline);
+      background: var(--ui-bg);
+    }
+
+    .meta-cell {
+      padding: 0.6rem 0.7rem;
+      border-right: 1px solid var(--ui-hairline-soft);
+      border-bottom: 1px solid var(--ui-hairline-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .meta-cell:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .meta-cell:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+
+    .meta-k {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ui-dim);
+    }
+
+    .meta-v {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--ui-text);
+    }
+
+    /* Stage Canvas Area */
     .stage-wrap {
-      padding: 28px;
+      padding: clamp(1.4rem, 3vw, 2.5rem);
       display: grid;
       place-items: center;
       background:
-        radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.08), transparent 45%),
-        #070709;
+        radial-gradient(circle at 50% 42%, rgba(140, 26, 32, 0.2), transparent 56%),
+        var(--ui-bg);
     }
 
     .stage-frame {
-      width: min(100%, 390px);
-      border-radius: 16px;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      width: min(100%, 360px);
+      border-radius: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
     }
 
     .stage-frame[data-ratio="feed45"] {
-      width: min(100%, 440px);
+      width: min(100%, 420px);
     }
 
     .stage-frame[data-ratio="landscape169"] {
-      width: min(100%, 760px);
+      width: min(100%, 740px);
     }
 
-    /* Demo editorial composition inside the 5-layer stack */
+    /* Clean textless optical background plate (zero overlap with foreground copy) */
     .demo-asset-plate {
       position: absolute;
       inset: 0;
       display: grid;
       place-items: center;
-      opacity: 0.92;
+      pointer-events: none;
     }
 
-    .demo-silhouette {
-      width: 54%;
-      aspect-ratio: 3 / 4;
-      border-radius: 20px;
-      border: 1px solid var(--ve-border);
-      background:
-        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.16), transparent 55%),
-        linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.35));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    .demo-optical-svg {
+      width: 68%;
+      height: auto;
+      opacity: 0.55;
+    }
+
+    /* Strictly contained inside the safe zone box */
+    .stage-frame .ve-layer-ui {
       gap: 10px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
-    }
-
-    [data-mode="editorial"] .demo-silhouette {
-      background:
-        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.8), transparent 55%),
-        linear-gradient(155deg, #ffffff, #dcd8cf);
-    }
-
-    [data-mode="crimsonZine"] .demo-silhouette {
-      background: var(--ve-ink);
-      border: 4px solid var(--ve-cutout-paper);
-      clip-path: polygon(4% 1%, 96% 0%, 100% 96%, 94% 100%, 2% 99%, 0% 8%);
+      overflow: hidden;
     }
 
     .demo-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
+    }
+
+    .demo-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border: 1px solid var(--ve-border);
+      background: rgba(7, 6, 7, 0.65);
+      color: var(--ve-text);
     }
 
     .demo-hero {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .demo-hero .ve-kicker {
+      font-size: 9px;
+      letter-spacing: 0.13em;
     }
 
     .demo-hero .ve-display {
-      font-size: clamp(28px, 5vw, 44px);
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1;
+      overflow-wrap: break-word;
+    }
+
+    .stage-frame .ve-spec-card {
+      border-radius: 0;
+      padding: 10px 12px;
+      gap: 6px;
+      background: rgba(12, 11, 12, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .stage-frame .ve-spec-row {
+      font-size: 10px;
+    }
+
+    .stage-frame .ve-spec-key {
+      font-size: 9px;
     }
 
     .demo-footer {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
+    }
+
+    .stage-frame .ve-caption-box {
+      border-radius: 0;
+      padding: 5px 12px;
+      font-size: 11px;
     }
 
     .demo-price-line {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
     }
 
     .demo-price-val {
-      font-size: 26px;
+      font-size: 20px;
       font-weight: 700;
+    }
+
+    .stage-frame .ve-cta-pill {
+      padding: 6px 12px;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+    }
+
+    .stage-frame .ve-brand-crest {
+      width: 34px;
+      height: 34px;
+      font-size: 12px;
+    }
+
+    .stage-frame .ve-partner-badge {
+      width: 28px;
+      height: 28px;
+      font-size: 8px;
     }
   </style>
 </head>
 <body>
-  <aside class="controls" aria-label="Styleframe Controls">
-    <div>
-      <h1>HTML Styleframe &amp; Motion Kit</h1>
-      <p>
-        Reusable Guided-mode styleframe &amp; HyperFrames preview powered by
-        <code>assets/theme.css</code> and <code>assets/motion.js</code>.
-      </p>
-    </div>
+  <header class="topbar">
+    <a href="../index.html" class="topbar-brand">Video Editing Skill</a>
+    <a href="../index.html" class="topbar-back">← Back to Showcase</a>
+  </header>
 
-    <div class="ctrl-group">
-      <span class="ctrl-label">1. Brand Mode (60 / 30 / 10)</span>
-      <div class="btn-row" id="modeBtns">
-        <button type="button" class="ctrl-btn is-active" data-mode="cinemaNoir">Cinema Noir</button>
-        <button type="button" class="ctrl-btn" data-mode="obsidian">Obsidian Drop</button>
-        <button type="button" class="ctrl-btn" data-mode="editorial">Editorial Gallery</button>
-        <button type="button" class="ctrl-btn" data-mode="crimsonZine">Crimson Zine</button>
+  <div class="workspace">
+    <aside class="controls" aria-label="Styleframe Controls">
+      <div class="ctrl-head">
+        <h1>Styleframe Sandbox</h1>
+        <div class="ctrl-rule"></div>
+        <p>Preview themes, safe zones, and motion curves before rendering.</p>
       </div>
-    </div>
 
-    <div class="ctrl-group">
-      <span class="ctrl-label">2. Aspect Ratio &amp; Safe Zone</span>
-      <div class="btn-row" id="ratioBtns">
-        <button type="button" class="ctrl-btn is-active" data-ratio="reels916">9:16 Reels</button>
-        <button type="button" class="ctrl-btn" data-ratio="feed45">4:5 Feed</button>
-        <button type="button" class="ctrl-btn" data-ratio="landscape169">16:9 Web</button>
-      </div>
-    </div>
-
-    <div class="ctrl-group">
-      <span class="ctrl-label">3. Motion Preset &amp; QA Overlays</span>
-      <div class="btn-row">
-        <button type="button" class="ctrl-btn is-secondary is-active" data-preset="snappy">Snappy (20f)</button>
-        <button type="button" class="ctrl-btn is-secondary" data-preset="luxury">Luxury (44f)</button>
-        <button type="button" class="ctrl-btn" id="replayBtn">Replay Entrance</button>
-        <button type="button" class="ctrl-btn is-secondary is-active" id="safeToggleBtn">Safe Zones: ON</button>
-      </div>
-    </div>
-
-    <div class="ctrl-group">
-      <span class="ctrl-label">4. Live Beat-Sync &amp; Safe-Zone Readout</span>
-      <div class="meta-box" id="readoutBox">Loading metrics...</div>
-    </div>
-  </aside>
-
-  <main class="stage-wrap">
-    <section
-      id="styleframe"
-      class="ve-frame stage-frame show-safe-zones"
-      data-mode="obsidian"
-      data-ratio="reels916"
-      aria-label="Live Styleframe Canvas"
-    >
-      <!-- Layer 1: BgMesh / Zine Contour -->
-      <div class="ve-layer ve-layer-bg"></div>
-
-      <!-- Layer 2: Assets (Ken Burns product plate placeholder) -->
-      <div class="ve-layer ve-layer-assets">
-        <div class="demo-asset-plate ve-ken-burns-in" id="assetPlate">
-          <div class="demo-silhouette">
-            <span class="ve-kicker">HERO ASSET</span>
-            <span class="ve-editorial-title" style="font-size: 24px;">Drop 04</span>
-          </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">01 / Theme</span>
+        <div class="btn-grid" id="modeBtns">
+          <button type="button" class="ctrl-btn is-active" data-mode="cinemaNoir">Cinema Noir</button>
+          <button type="button" class="ctrl-btn" data-mode="obsidian">Obsidian</button>
+          <button type="button" class="ctrl-btn" data-mode="editorial">Editorial</button>
+          <button type="button" class="ctrl-btn" data-mode="crimsonZine">Crimson Zine</button>
         </div>
       </div>
 
-      <!-- Layer 3: Type & Packaging UI inside Safe Zone -->
-      <div class="ve-layer ve-layer-ui">
-        <div class="demo-top" data-stagger>
-          <div class="ve-collab-lockup">
-            <span class="ve-brand-crest" aria-label="Kafka Crest">كافكا</span>
-            <span id="partnerWrap" hidden>
-              <span>×</span>
-              <span class="ve-partner-badge">PARTNER</span>
-            </span>
+      <div class="ctrl-group">
+        <span class="ctrl-label">02 / Aspect Ratio</span>
+        <div class="btn-grid cols-3" id="ratioBtns">
+          <button type="button" class="ctrl-btn is-active" data-ratio="reels916">9:16</button>
+          <button type="button" class="ctrl-btn" data-ratio="feed45">4:5</button>
+          <button type="button" class="ctrl-btn" data-ratio="landscape169">16:9</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">03 / Motion &amp; Guides</span>
+        <div class="btn-grid">
+          <button type="button" class="ctrl-btn is-active" data-preset="snappy">Snappy (20f)</button>
+          <button type="button" class="ctrl-btn" data-preset="luxury">Luxury (44f)</button>
+          <button type="button" class="ctrl-btn is-accent" id="replayBtn">Replay Motion</button>
+          <button type="button" class="ctrl-btn is-active" id="safeToggleBtn">Safe Guides: ON</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">04 / Frame &amp; Sync Specs</span>
+        <div class="meta-grid" id="readoutBox"></div>
+      </div>
+    </aside>
+
+    <main class="stage-wrap">
+      <section
+        id="styleframe"
+        class="ve-frame stage-frame show-safe-zones"
+        data-mode="cinemaNoir"
+        data-ratio="reels916"
+        aria-label="Live Styleframe Canvas"
+      >
+        <!-- Layer 1: BgMesh / Zine Contour -->
+        <div class="ve-layer ve-layer-bg"></div>
+
+        <!-- Layer 2: Clean textless optical background plate -->
+        <div class="ve-layer ve-layer-assets">
+          <div class="demo-asset-plate ve-ken-burns-in" id="assetPlate">
+            <svg class="demo-optical-svg" viewBox="0 0 240 240" aria-hidden="true">
+              <circle cx="120" cy="120" r="88" fill="none" stroke="rgba(223,200,139,0.22)" stroke-width="1" />
+              <circle cx="120" cy="120" r="56" fill="none" stroke="rgba(184,59,63,0.38)" stroke-width="1" stroke-dasharray="4 4" />
+              <circle cx="120" cy="120" r="20" fill="none" stroke="rgba(234,231,224,0.24)" stroke-width="1" />
+              <line x1="120" y1="16" x2="120" y2="52" stroke="rgba(234,231,224,0.18)" stroke-width="1" />
+              <line x1="120" y1="188" x2="120" y2="224" stroke="rgba(234,231,224,0.18)" stroke-width="1" />
+              <line x1="16" y1="120" x2="52" y2="120" stroke="rgba(234,231,224,0.18)" stroke-width="1" />
+              <line x1="188" y1="120" x2="224" y2="120" stroke="rgba(234,231,224,0.18)" stroke-width="1" />
+            </svg>
           </div>
-          <span class="ve-callout-pill">420 GSM</span>
         </div>
 
-        <div class="demo-hero">
-          <p class="ve-kicker" data-stagger id="kickerText">DROP 04 · APPAREL &amp; SCENTS</p>
-          <h2 class="ve-display" data-stagger id="headlineText">OBSIDIAN<br />EDITION</h2>
-          <div class="ve-spec-card" data-stagger>
-            <div class="ve-spec-row">
-              <span class="ve-spec-key"><span class="ve-red-dot"></span>FABRIC</span>
-              <span class="ve-mono-num">420 GSM COTTON</span>
+        <!-- Layer 3: Type & Packaging UI strictly inside safe zone -->
+        <div class="ve-layer ve-layer-ui">
+          <div class="demo-top" data-stagger>
+            <div class="ve-collab-lockup">
+              <span class="ve-brand-crest" aria-label="Brand Crest">كافكا</span>
+              <span id="partnerWrap" hidden>
+                <span>×</span>
+                <span class="ve-partner-badge">CO</span>
+              </span>
             </div>
-            <div class="ve-spec-row">
-              <span class="ve-spec-key"><span class="ve-red-dot"></span>SCENT</span>
-              <span class="ve-mono-num">12H EXTRAIT</span>
+            <span class="demo-tag">30 FPS CFR</span>
+          </div>
+
+          <div class="demo-hero">
+            <p class="ve-kicker" data-stagger id="kickerText">01 / DROP PREVIEW</p>
+            <h2 class="ve-display" data-stagger id="headlineText">PRECISION CUTS.<br />ON BEAT.</h2>
+            <div class="ve-spec-card" data-stagger>
+              <div class="ve-spec-row">
+                <span class="ve-spec-key"><span class="ve-red-dot"></span>PACE</span>
+                <span class="ve-mono-num">128 BPM</span>
+              </div>
+              <div class="ve-spec-row">
+                <span class="ve-spec-key"><span class="ve-red-dot"></span>AUDIO</span>
+                <span class="ve-mono-num">-14.0 LUFS</span>
+              </div>
+              <div class="ve-spec-row">
+                <span class="ve-spec-key"><span class="ve-red-dot"></span>EDITION</span>
+                <span class="ve-mono-num">100 PCS</span>
+              </div>
             </div>
-            <div class="ve-spec-row">
-              <span class="ve-spec-key"><span class="ve-red-dot"></span>EDITION</span>
-              <span class="ve-mono-num" id="editionRoll">ONLY 100 PCS</span>
+          </div>
+
+          <div class="demo-footer">
+            <div class="ve-caption-box" data-stagger>
+              <span>CRAFTED</span>
+              <span class="is-red">ON BEAT</span>
+            </div>
+            <div class="demo-price-line" data-stagger>
+              <span class="ve-mono-num demo-price-val" id="priceRoll">$120</span>
+              <span class="ve-cta-pill">OUT NOW</span>
             </div>
           </div>
         </div>
 
-        <div class="demo-footer">
-          <div class="ve-caption-box" data-stagger>
-            <span>CRAFTED IN</span>
-            <span class="is-red">OBSIDIAN</span>
+        <!-- Layer 4: Color Grade -->
+        <div class="ve-layer ve-layer-grade"></div>
+
+        <!-- Layer 5: Procedural Grain + Vignette -->
+        <div class="ve-layer ve-layer-grain"></div>
+        <div class="ve-layer ve-layer-vignette"></div>
+
+        <!-- Toggleable QA Safe-Zone Guide -->
+        <div class="ve-safe-overlay" aria-hidden="true">
+          <div class="ve-safe-box">
+            <span class="ve-safe-label" id="safeLabel">SAFE · 1080×1920</span>
           </div>
-          <div class="demo-price-line" data-stagger>
-            <span class="ve-mono-num demo-price-val" id="priceRoll">$120</span>
-            <span class="ve-cta-pill">OUT NOW</span>
-          </div>
+          <div class="ve-split-seam" id="splitSeam"></div>
         </div>
-      </div>
-
-      <!-- Layer 4: Color Grade -->
-      <div class="ve-layer ve-layer-grade"></div>
-
-      <!-- Layer 5: Procedural Grain + Vignette -->
-      <div class="ve-layer ve-layer-grain"></div>
-      <div class="ve-layer ve-layer-vignette"></div>
-
-      <!-- Toggleable QA Safe-Zone Guide -->
-      <div class="ve-safe-overlay" aria-hidden="true">
-        <div class="ve-safe-box">
-          <span class="ve-safe-label" id="safeLabel">SAFE 9:16 · 1080×1920</span>
-        </div>
-        <div class="ve-split-seam" id="splitSeam"></div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <script src="./motion.js"></script>
   <script>
@@ -357,7 +528,7 @@
       var safeToggleBtn = document.getElementById("safeToggleBtn");
 
       var state = {
-        mode: "obsidian",
+        mode: "cinemaNoir",
         ratio: "reels916",
         preset: "snappy",
         showSafe: true,
@@ -365,27 +536,24 @@
       };
 
       var MODE_COPY = {
-        cinemaNoir: { kicker: "A SKILL FOR CREATIVE VIDEO EDITING", headline: "PRECISION CUTS.<br />LIVING MOTION." },
-        obsidian: { kicker: "DROP 04 · APPAREL & SCENTS", headline: "OBSIDIAN<br />EDITION" },
-        editorial: { kicker: "STUDIO LOOKBOOK · EXTRAIT", headline: "GALLERY<br />CAPSULE" },
-        crimsonZine: { kicker: "• POP-UP COLLAB •", headline: "KAFKA<br />POP-UP" },
+        cinemaNoir: { kicker: "01 / CINEMA NOIR", headline: "PRECISION CUTS.<br />ON BEAT." },
+        obsidian: { kicker: "02 / OBSIDIAN DROP", headline: "OBSIDIAN<br />EDITION" },
+        editorial: { kicker: "03 / EDITORIAL", headline: "GALLERY<br />CAPSULE" },
+        crimsonZine: { kicker: "04 / POP-UP COLLAB", headline: "KAFKA<br />POP-UP" },
       };
 
       var clock = M.createBeatClock({ fps: 30, bpm: 128, sourceBeat0: 0.24 });
 
       function updateReadout() {
         var z = M.THEME.safeZones[state.ratio];
-        var beats = [0, 1, 2, 3].map(function (n) { return clock.beatF(n) + "f"; }).join(" / ");
         var sfxCue = M.sfxFrom(clock.beatF(2), 3.6);
         safeLabel.textContent = "SAFE · " + z.width + "×" + z.height;
         splitSeam.hidden = state.ratio !== "reels916";
         readout.innerHTML =
-          "Mode: " + state.mode + "<br />" +
-          "Canvas: " + z.width + "×" + z.height + "<br />" +
-          "Safe Inset (T/R/B/L): " + z.top + " / " + z.right + " / " + z.bottom + " / " + z.left + "px<br />" +
-          "Motion Preset: " + state.preset + " (" + (state.preset === "luxury" ? "44f ease-luxury" : "20f ease-out") + ")<br />" +
-          "128 BPM Beats (0-3): " + beats + "<br />" +
-          "Dual-Offset SFX Cue (beat 2): " + sfxCue + "f";
+          '<div class="meta-cell"><span class="meta-k">Canvas</span><span class="meta-v">' + z.width + '×' + z.height + '</span></div>' +
+          '<div class="meta-cell"><span class="meta-k">Curve</span><span class="meta-v">' + (state.preset === "luxury" ? "44f Luxury" : "20f Snappy") + '</span></div>' +
+          '<div class="meta-cell"><span class="meta-k">Safe Inset</span><span class="meta-v">' + z.top + '/' + z.right + '/' + z.bottom + '/' + z.left + '</span></div>' +
+          '<div class="meta-cell"><span class="meta-k">Beat 2 SFX</span><span class="meta-v">' + sfxCue + 'f (128 BPM)</span></div>';
       }
 
       function replayMotion() {
@@ -453,7 +621,7 @@
         state.showSafe = !state.showSafe;
         frame.classList.toggle("show-safe-zones", state.showSafe);
         safeToggleBtn.classList.toggle("is-active", state.showSafe);
-        safeToggleBtn.textContent = "Safe Zones: " + (state.showSafe ? "ON" : "OFF");
+        safeToggleBtn.textContent = "Safe Guides: " + (state.showSafe ? "ON" : "OFF");
       });
 
       M.driveAmbientStack(frame, 30);
