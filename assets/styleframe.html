@@ -413,7 +413,7 @@
           <button type="button" class="ctrl-btn is-active" data-preset="snappy">Snappy (20f)</button>
           <button type="button" class="ctrl-btn" data-preset="luxury">Luxury (44f)</button>
           <button type="button" class="ctrl-btn is-accent" id="replayBtn">Replay Motion</button>
-          <button type="button" class="ctrl-btn is-active" id="safeToggleBtn">Safe Guides: ON</button>
+          <button type="button" class="ctrl-btn" id="safeToggleBtn">Safe Guides: OFF</button>
         </div>
       </div>
 
@@ -426,7 +426,7 @@
     <main class="stage-wrap">
       <section
         id="styleframe"
-        class="ve-frame stage-frame show-safe-zones"
+        class="ve-frame stage-frame"
         data-mode="cinemaNoir"
         data-ratio="reels916"
         aria-label="Live Styleframe Canvas"
@@ -531,7 +531,7 @@
         mode: "cinemaNoir",
         ratio: "reels916",
         preset: "snappy",
-        showSafe: true,
+        showSafe: false,
         cancelPrice: null,
       };
 
