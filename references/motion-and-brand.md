@@ -19,8 +19,9 @@ graphics, drop reels, or cover frames.
 - Always load fonts via `@remotion/google-fonts` or `@font-face` + `staticFile()`.
 - Use **pixel `gap`** (`gap: 36`) around large headlines—never `em` (resolves to parent `16px`).
 - Animate `transform` and `opacity` only—never `top`/`left`/`width`/`height`.
+- **HyperFrames & HTML Styleframe Kit**: For browser/HyperFrames compositions or Guided-mode styleframe sign-off, load `../assets/theme.css` (3-mode CSS variables, 5-layer visual stack, safe zones, packaging components, GPU-only keyframes) and `../assets/motion.js` (`THEME`, `mulberry32`, non-linear `interpolate`/`springValue`, `createBeatClock`, `sfxFrom`, `animateEntrance`, `animatePriceRoll`, `hyperframesSlotGuard`), starting from `../assets/styleframe.html`.
 - **HyperFrames Slot Guard**: End every GSAP sub-composition timeline with
-  `tl.to({}, { duration: SLOT_DURATION }, 0)` to prevent 1-frame black flashes.
+  `tl.to({}, { duration: SLOT_DURATION }, 0)` (or `VideoSkillMotion.hyperframesSlotGuard(tl, SLOT_DURATION)`) to prevent 1-frame black flashes.
 
 ---
 

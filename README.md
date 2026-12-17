@@ -15,7 +15,10 @@ Video-Editing-Skill/
 ├── styles.css                     # 3-mode brand theme stylesheet (Obsidian, Editorial, Crimson Zine)
 ├── script.js                      # Live mode switcher, safe-zone visualizer, template & CLI explorer
 ├── assets/
-│   └── theme.ts                   # Single source of truth for colors, fonts, easings, springs, and safe zones
+│   ├── theme.ts                   # Single source of truth for Remotion (colors, fonts, easings, springs, safe zones)
+│   ├── theme.css                  # CSS variables for all 3 brand modes, 5-layer stack, safe zones & GPU keyframes
+│   ├── motion.js                  # Zero-dependency JS motion physics, mulberry32 PRNG, beat-sync & SFX timing kit
+│   └── styleframe.html            # Interactive Guided-mode styleframe & HyperFrames motion sandbox
 ├── references/
 │   ├── brand-and-collabs.md       # Kafka identity, 90/10 collab rules, Crimson Zine 6-layer poster system, 4:5 QA
 │   ├── motion-and-brand.md        # Remotion components, packaging kit, 5 brand templates, cover & plate specs
@@ -28,7 +31,7 @@ Video-Editing-Skill/
 
 ## Brand Modes (60 / 30 / 10 System)
 
-Defined in [`assets/theme.ts`](./assets/theme.ts) (copy into `src/theme.ts` for every project):
+Defined in [`assets/theme.ts`](./assets/theme.ts) for Remotion (`src/theme.ts`) and mirrored in [`assets/theme.css`](./assets/theme.css) + [`assets/motion.js`](./assets/motion.js) for HTML styleframes ([`assets/styleframe.html`](./assets/styleframe.html)) and HyperFrames:
 
 | Mode | Use Case | Canvas (60%) | Surface (30%) | Primary Ink | Accent (10%) |
 | :--- | :--- | :--- | :--- | :--- | :--- |

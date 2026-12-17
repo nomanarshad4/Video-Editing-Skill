@@ -1,0 +1,574 @@
+/*
+ * assets/theme.css — Single source of truth CSS token, 5-layer visual stack,
+ * safe-zone, and motion-craft stylesheet for HTML styleframes & HyperFrames.
+ *
+ * Parity target: assets/theme.ts (Kafka / كافكا 60-30-10 brand system).
+ * Rules enforced:
+ *   - Never inline hex colors or easings in templates; use var(--ve-*).
+ *   - Animate transform & opacity only (never top/left/width/height).
+ *   - Zero linear easing on UI entrances/exits.
+ *   - Max 1 bright Brand Red (#DC2626) focal/glow element per frame.
+ */
+
+/* --------------------------------------------------------------------------
+ * 1. Core Tokens & Mode A: Obsidian Drop (default)
+ * -------------------------------------------------------------------------- */
+:root,
+[data-mode="obsidian"] {
+  --ve-bg: #0a0a0a;
+  --ve-bg-alt: #141416;
+  --ve-surface: #1c1c20;
+  --ve-border: rgba(255, 255, 255, 0.12);
+  --ve-text: #f5f5f5;
+  --ve-text-dim: #a1a1aa;
+  --ve-primary: #dc2626;
+  --ve-primary-deep: #991b1b;
+  --ve-glow: rgba(220, 38, 38, 0.36);
+  --ve-mesh-glow: rgba(220, 38, 38, 0.16);
+  --ve-caption-bg: rgba(10, 10, 10, 0.84);
+  --ve-caption-border: rgba(255, 255, 255, 0.16);
+  --ve-cutout-paper: #f3ede0;
+  --ve-ink: #1a1817;
+  --ve-partner-accent: #dc2626;
+  --ve-grade-gradient: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.18) 0%,
+    rgba(220, 38, 38, 0.05) 50%,
+    rgba(10, 10, 10, 0.28) 100%
+  );
+  --ve-vignette-strength: 0.65;
+
+  /* Typography */
+  --ve-font-display: "Clash Display", "Space Grotesk", "Bebas Neue", system-ui, sans-serif;
+  --ve-font-display-zine: "Rubik Mono One", "Bowlby One", Impact, sans-serif;
+  --ve-font-editorial: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --ve-font-body: "Inter", "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --ve-font-caption: "Montserrat", "Inter", system-ui, sans-serif;
+  --ve-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Non-linear easings only (linear interpolation is forbidden) */
+  --ve-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ve-ease-luxury: cubic-bezier(0.4, 0, 0.2, 1);
+  --ve-ease-in-out: cubic-bezier(0.83, 0, 0.17, 1);
+  --ve-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+
+  /* Category pacing @30fps */
+  --ve-dur-snappy: 667ms; /* 20f @30fps (18-22f range) */
+  --ve-dur-luxury: 1467ms; /* 44f @30fps (40-48f range) */
+  --ve-dur-exit: 333ms; /* 10f @30fps (~8-12f fast exit) */
+  --ve-stagger: 133ms; /* 4f @30fps (3-6f sibling stagger) */
+
+  /* Active frame safe-zone defaults (9:16 Reels 1080x1920) */
+  --ve-frame-w: 1080;
+  --ve-frame-h: 1920;
+  --ve-safe-top: 13.5417%;    /* 260 / 1920 */
+  --ve-safe-bottom: 22.9167%; /* 440 / 1920 */
+  --ve-safe-left: 6.6667%;    /* 72 / 1080 */
+  --ve-safe-right: 14.8148%;  /* 160 / 1080 */
+  --ve-split-seam-y: 45.8333%; /* 880 / 1920 */
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Mode B: Editorial Gallery
+ * -------------------------------------------------------------------------- */
+[data-mode="editorial"] {
+  --ve-bg: #f7f6f3;
+  --ve-bg-alt: #eae8e3;
+  --ve-surface: #111111;
+  --ve-border: rgba(13, 13, 13, 0.14);
+  --ve-text: #0d0d0d;
+  --ve-text-dim: #52525b;
+  --ve-primary: #dc2626;
+  --ve-primary-deep: #991b1b;
+  --ve-glow: rgba(220, 38, 38, 0.24);
+  --ve-mesh-glow: rgba(220, 38, 38, 0.08);
+  --ve-caption-bg: rgba(10, 10, 10, 0.88);
+  --ve-caption-border: rgba(255, 255, 255, 0.18);
+  --ve-partner-accent: #dc2626;
+  --ve-grade-gradient: linear-gradient(
+    180deg,
+    rgba(247, 246, 243, 0.08) 0%,
+    rgba(13, 13, 13, 0.06) 100%
+  );
+  --ve-vignette-strength: 0.22;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Mode C: Crimson Zine (90/10 Collab & 4:5 Poster System)
+ * -------------------------------------------------------------------------- */
+[data-mode="crimsonZine"] {
+  --ve-bg: #9e111b;
+  --ve-bg-alt: #8a0d16;
+  --ve-surface: #f3ede0;
+  --ve-border: rgba(243, 237, 224, 0.24);
+  --ve-text: #f3ede0;
+  --ve-text-dim: rgba(243, 237, 224, 0.78);
+  --ve-primary: #dc2626;
+  --ve-primary-deep: #8a0d16;
+  --ve-glow: rgba(243, 237, 224, 0.18);
+  --ve-mesh-glow: rgba(138, 13, 22, 0.55);
+  --ve-caption-bg: rgba(26, 24, 23, 0.86);
+  --ve-caption-border: rgba(243, 237, 224, 0.22);
+  --ve-cutout-paper: #f3ede0;
+  --ve-ink: #1a1817;
+  --ve-partner-accent: #325a96;
+  --ve-grade-gradient: linear-gradient(
+    180deg,
+    rgba(26, 24, 23, 0.08) 0%,
+    rgba(158, 17, 27, 0.06) 55%,
+    rgba(26, 24, 23, 0.24) 100%
+  );
+  --ve-vignette-strength: 0.38;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Aspect Ratio & Safe-Zone Presets
+ * -------------------------------------------------------------------------- */
+[data-ratio="reels916"] {
+  --ve-frame-w: 1080;
+  --ve-frame-h: 1920;
+  --ve-safe-top: 13.5417%;
+  --ve-safe-bottom: 22.9167%;
+  --ve-safe-left: 6.6667%;
+  --ve-safe-right: 14.8148%;
+  --ve-split-seam-y: 45.8333%;
+  aspect-ratio: 9 / 16;
+}
+
+[data-ratio="feed45"] {
+  --ve-frame-w: 1080;
+  --ve-frame-h: 1350;
+  --ve-safe-top: 7.4074%;     /* 100 / 1350 */
+  --ve-safe-bottom: 7.4074%;  /* 100 / 1350 */
+  --ve-safe-left: 6.6667%;    /* 72 / 1080 */
+  --ve-safe-right: 6.6667%;   /* 72 / 1080 */
+  --ve-split-seam-y: 50%;
+  aspect-ratio: 4 / 5;
+}
+
+[data-ratio="landscape169"] {
+  --ve-frame-w: 1920;
+  --ve-frame-h: 1080;
+  --ve-safe-top: 7.4074%;     /* 80 / 1080 */
+  --ve-safe-bottom: 9.2593%;  /* 100 / 1080 */
+  --ve-safe-left: 6.25%;      /* 120 / 1920 */
+  --ve-safe-right: 6.25%;     /* 120 / 1920 */
+  --ve-split-seam-y: 50%;
+  aspect-ratio: 16 / 9;
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Five-Layer Visual Stack (Law #3: Never flat solid backgrounds)
+ *    Layer 1: .ve-layer-bg      (BgMesh / organic zine contour)
+ *    Layer 2: .ve-layer-assets  (Video / product imagery / Ken Burns)
+ *    Layer 3: .ve-layer-ui      (Typography / SpecCard / Captions / Lockups)
+ *    Layer 4: .ve-layer-grade   (Color Grade multiply wash)
+ *    Layer 5: .ve-layer-grain + .ve-layer-vignette (Tactile film grain + edge framing)
+ * -------------------------------------------------------------------------- */
+.ve-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--ve-bg);
+  color: var(--ve-text);
+  font-family: var(--ve-font-body);
+  isolation: isolate;
+}
+
+.ve-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.ve-layer-bg {
+  z-index: 1;
+  background-color: var(--ve-bg);
+  background-image: radial-gradient(
+    circle at 50% 35%,
+    var(--ve-mesh-glow) 0%,
+    transparent 56%
+  );
+}
+
+[data-mode="crimsonZine"] .ve-layer-bg {
+  background-image:
+    radial-gradient(ellipse 90% 42% at 22% 18%, rgba(138, 13, 22, 0.72) 0%, transparent 64%),
+    radial-gradient(ellipse 85% 48% at 84% 78%, rgba(120, 11, 19, 0.62) 0%, transparent 66%),
+    linear-gradient(160deg, var(--ve-bg) 0%, var(--ve-bg-alt) 100%);
+}
+
+.ve-layer-assets {
+  z-index: 2;
+  overflow: hidden;
+}
+
+.ve-layer-ui {
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--ve-safe-top) var(--ve-safe-right) var(--ve-safe-bottom) var(--ve-safe-left);
+}
+
+.ve-layer-grade {
+  z-index: 4;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background: var(--ve-grade-gradient);
+}
+
+.ve-layer-grain {
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+.ve-layer-vignette {
+  z-index: 6;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 42%,
+    rgba(0, 0, 0, var(--ve-vignette-strength)) 100%
+  );
+}
+
+/* Optional QA Safe-Zone Overlay (z-index above visual stack, toggleable) */
+.ve-safe-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms var(--ve-ease-out);
+}
+
+.ve-frame.show-safe-zones .ve-safe-overlay {
+  opacity: 1;
+}
+
+.ve-safe-box {
+  position: absolute;
+  top: var(--ve-safe-top);
+  right: var(--ve-safe-right);
+  bottom: var(--ve-safe-bottom);
+  left: var(--ve-safe-left);
+  border: 1.5px dashed rgba(220, 38, 38, 0.85);
+  background: rgba(220, 38, 38, 0.06);
+}
+
+.ve-safe-label {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: rgba(10, 10, 10, 0.84);
+  color: #f5f5f5;
+  font-family: var(--ve-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ve-split-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--ve-split-seam-y);
+  border-top: 1px dashed rgba(245, 245, 245, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Typography Roles (Pixel gaps around large display type — never em)
+ * -------------------------------------------------------------------------- */
+.ve-kicker {
+  margin: 0;
+  font-family: var(--ve-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ve-text-dim);
+}
+
+.ve-display {
+  margin: 0;
+  font-family: var(--ve-font-display);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--ve-text);
+  text-transform: uppercase;
+}
+
+[data-mode="crimsonZine"] .ve-display {
+  font-family: var(--ve-font-display-zine);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+}
+
+.ve-editorial-title {
+  margin: 0;
+  font-family: var(--ve-font-editorial);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ve-text);
+}
+
+.ve-mono-num {
+  font-family: var(--ve-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+/* --------------------------------------------------------------------------
+ * 7. Packaging & Editorial Components
+ * -------------------------------------------------------------------------- */
+.ve-spec-card {
+  background: rgba(20, 20, 22, 0.88);
+  color: #f5f5f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 14px 16px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ve-spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.ve-spec-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a1a1aa;
+  text-transform: uppercase;
+  font-family: var(--ve-font-mono);
+  font-size: 11px;
+}
+
+.ve-red-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ve-primary);
+  flex-shrink: 0;
+}
+
+.ve-caption-box {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ve-caption-bg);
+  border: 1px solid var(--ve-caption-border);
+  border-radius: 10px;
+  padding: 8px 18px;
+  color: #f5f5f5;
+  font-family: var(--ve-font-caption);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.ve-caption-box .is-red {
+  color: var(--ve-primary);
+}
+
+.ve-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--ve-primary);
+  color: #f5f5f5;
+  font-family: var(--ve-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 0 28px var(--ve-glow);
+}
+
+[data-mode="crimsonZine"] .ve-cta-pill {
+  background: var(--ve-cutout-paper);
+  color: var(--ve-ink);
+  box-shadow: none;
+}
+
+.ve-callout-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f5f5f5;
+  font-family: var(--ve-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ve-brand-crest {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--ve-primary);
+  color: #f5f5f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(243, 237, 224, 0.4);
+}
+
+.ve-collab-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ve-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ve-partner-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--ve-partner-accent);
+  color: #f3ede0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1.5px solid rgba(243, 237, 224, 0.45);
+}
+
+.ve-zine-cutout {
+  background: var(--ve-ink);
+  color: var(--ve-cutout-paper);
+  border: 4px solid var(--ve-cutout-paper);
+  clip-path: polygon(4% 1%, 96% 0%, 100% 96%, 94% 100%, 2% 99%, 0% 8%);
+  padding: 16px;
+}
+
+/* --------------------------------------------------------------------------
+ * 8. GPU-Only Motion Keyframes (Transform + Opacity only, zero linear UI)
+ * -------------------------------------------------------------------------- */
+@keyframes ve-enter-snappy {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ve-enter-luxury {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ve-exit-fast {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.97);
+  }
+}
+
+@keyframes ve-ken-burns-in {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-18px, 0, 0) scale(1.08);
+  }
+}
+
+@keyframes ve-ken-burns-out {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.08);
+  }
+  to {
+    transform: translate3d(18px, 0, 0) scale(1);
+  }
+}
+
+@keyframes ve-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0) scale(1.015);
+  }
+}
+
+.ve-anim-snappy {
+  animation: ve-enter-snappy var(--ve-dur-snappy) var(--ve-ease-out) both;
+}
+
+.ve-anim-luxury {
+  animation: ve-enter-luxury var(--ve-dur-luxury) var(--ve-ease-luxury) both;
+}
+
+.ve-anim-exit {
+  animation: ve-exit-fast var(--ve-dur-exit) var(--ve-ease-in) both;
+}
+
+.ve-ken-burns-in {
+  animation: ve-ken-burns-in 6s var(--ve-ease-in-out) both;
+}
+
+.ve-ken-burns-out {
+  animation: ve-ken-burns-out 6s var(--ve-ease-in-out) both;
+}
+
+.ve-breathe {
+  animation: ve-breathe 3.6s var(--ve-ease-in-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ve-anim-snappy,
+  .ve-anim-luxury,
+  .ve-anim-exit,
+  .ve-ken-burns-in,
+  .ve-ken-burns-out,
+  .ve-breathe {
+    animation: none !important;
+  }
+}

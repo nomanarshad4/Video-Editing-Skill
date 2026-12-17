@@ -18,7 +18,7 @@ Lean, production-grade editing, motion-graphics, and editorial social-post workf
 
 ## 1. Brand System (60 / 30 / 10 — Always Enforced)
 
-Copy [theme.ts](./assets/theme.ts) into `src/theme.ts` for every project. Never inline hex colors or easings.
+Copy [theme.ts](./assets/theme.ts) into `src/theme.ts` for every Remotion project (or import [theme.css](./assets/theme.css) + [motion.js](./assets/motion.js) for HyperFrames / HTML styleframes). Never inline hex colors or easings.
 
 | Mode | Canvas (60%) | Surface (30%) | Primary Ink | Accent (10% — Restrained) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -56,7 +56,7 @@ Copy [theme.ts](./assets/theme.ts) into `src/theme.ts` for every project. Never 
 
 ## 3. Workflow & Modes
 
-Pick mode from user intent: **Template** (use a preset from [motion-and-brand.md](./references/motion-and-brand.md)), **Autonomous** (run end-to-end without pausing except on paid APIs), or **Guided** (confirm brief → static HTML styleframe → storyboard before coding).
+Pick mode from user intent: **Template** (use a preset from [motion-and-brand.md](./references/motion-and-brand.md)), **Autonomous** (run end-to-end without pausing except on paid APIs), or **Guided** (confirm brief → copy & customize [assets/styleframe.html](./assets/styleframe.html) → storyboard before coding).
 
 1. **Preflight & Media Hygiene**:
    ```powershell
@@ -81,7 +81,10 @@ Pick mode from user intent: **Template** (use a preset from [motion-and-brand.md
 
 ## 4. Managed Files
 
-- [assets/theme.ts](./assets/theme.ts) — Kafka (`كافكا`) Obsidian, Editorial & Crimson Zine tokens, fonts, springs, easings, safe zones.
+- [assets/theme.ts](./assets/theme.ts) — Kafka (`كافكا`) Obsidian, Editorial & Crimson Zine tokens, fonts, springs, easings, safe zones (Remotion / TypeScript).
+- [assets/theme.css](./assets/theme.css) — CSS custom properties for all 3 brand modes, 5-layer visual stack, safe-zone presets, packaging UI, and GPU-only keyframes (HTML / HyperFrames).
+- [assets/motion.js](./assets/motion.js) — Zero-dependency JS theme tokens, `mulberry32`, non-linear bezier & spring solvers, beat-sync & dual-offset SFX clock, and DOM motion helpers.
+- [assets/styleframe.html](./assets/styleframe.html) — Interactive Guided-mode static styleframe & HyperFrames motion sandbox (`9:16` / `4:5` / `16:9`).
 - [references/brand-and-collabs.md](./references/brand-and-collabs.md) — Kafka identity, collab restraint rules, 6-layer Crimson Zine poster system, `4:5` pipeline, active partner log.
 - [references/motion-and-brand.md](./references/motion-and-brand.md) — Copy-paste Remotion components, packaging kit, 5 product/collab templates, cover spec.
 - [references/editing-and-audio.md](./references/editing-and-audio.md) — Talking-head cutting, captions, beat-sync math, foley palette, loudness & QA checklist (video + static).

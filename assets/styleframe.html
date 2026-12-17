@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Styleframe &amp; Motion Kit — Video Editing Skill</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@800&family=Rubik+Mono+One&family=Space+Grotesk:wght@700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./theme.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #070709;
+      color: #f5f5f5;
+      font-family: var(--ve-font-body);
+      display: grid;
+      grid-template-columns: minmax(280px, 340px) 1fr;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .controls {
+      padding: 24px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0d0d10;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .controls h1 {
+      margin: 0;
+      font-family: var(--ve-font-display);
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .controls p {
+      margin: 6px 0 0;
+      color: #a1a1aa;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ctrl-label {
+      font-family: var(--ve-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a1a1aa;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #141418;
+      color: #f5f5f5;
+      font: 500 12px/1 var(--ve-font-body);
+      cursor: pointer;
+      transition: transform 180ms var(--ve-ease-out), border-color 180ms var(--ve-ease-out),
+        background-color 180ms var(--ve-ease-out);
+    }
+
+    .ctrl-btn:hover {
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .ctrl-btn.is-active {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #f5f5f5;
+    }
+
+    .ctrl-btn.is-secondary.is-active {
+      background: #f5f5f5;
+      border-color: #f5f5f5;
+      color: #0a0a0a;
+    }
+
+    .meta-box {
+      padding: 12px;
+      border-radius: 10px;
+      background: #141418;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--ve-font-mono);
+      font-size: 11px;
+      line-height: 1.65;
+      color: #d4d4d8;
+    }
+
+    .stage-wrap {
+      padding: 28px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.08), transparent 45%),
+        #070709;
+    }
+
+    .stage-frame {
+      width: min(100%, 390px);
+      border-radius: 16px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .stage-frame[data-ratio="feed45"] {
+      width: min(100%, 440px);
+    }
+
+    .stage-frame[data-ratio="landscape169"] {
+      width: min(100%, 760px);
+    }
+
+    /* Demo editorial composition inside the 5-layer stack */
+    .demo-asset-plate {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0.92;
+    }
+
+    .demo-silhouette {
+      width: 54%;
+      aspect-ratio: 3 / 4;
+      border-radius: 20px;
+      border: 1px solid var(--ve-border);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.16), transparent 55%),
+        linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.35));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    }
+
+    [data-mode="editorial"] .demo-silhouette {
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.8), transparent 55%),
+        linear-gradient(155deg, #ffffff, #dcd8cf);
+    }
+
+    [data-mode="crimsonZine"] .demo-silhouette {
+      background: var(--ve-ink);
+      border: 4px solid var(--ve-cutout-paper);
+      clip-path: polygon(4% 1%, 96% 0%, 100% 96%, 94% 100%, 2% 99%, 0% 8%);
+    }
+
+    .demo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .demo-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .demo-hero .ve-display {
+      font-size: clamp(28px, 5vw, 44px);
+    }
+
+    .demo-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .demo-price-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .demo-price-val {
+      font-size: 26px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <aside class="controls" aria-label="Styleframe Controls">
+    <div>
+      <h1>HTML Styleframe &amp; Motion Kit</h1>
+      <p>
+        Reusable Guided-mode styleframe &amp; HyperFrames preview powered by
+        <code>assets/theme.css</code> and <code>assets/motion.js</code>.
+      </p>
+    </div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">1. Brand Mode (60 / 30 / 10)</span>
+      <div class="btn-row" id="modeBtns">
+        <button type="button" class="ctrl-btn is-active" data-mode="obsidian">Obsidian Drop</button>
+        <button type="button" class="ctrl-btn" data-mode="editorial">Editorial Gallery</button>
+        <button type="button" class="ctrl-btn" data-mode="crimsonZine">Crimson Zine</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">2. Aspect Ratio &amp; Safe Zone</span>
+      <div class="btn-row" id="ratioBtns">
+        <button type="button" class="ctrl-btn is-active" data-ratio="reels916">9:16 Reels</button>
+        <button type="button" class="ctrl-btn" data-ratio="feed45">4:5 Feed</button>
+        <button type="button" class="ctrl-btn" data-ratio="landscape169">16:9 Web</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">3. Motion Preset &amp; QA Overlays</span>
+      <div class="btn-row">
+        <button type="button" class="ctrl-btn is-secondary is-active" data-preset="snappy">Snappy (20f)</button>
+        <button type="button" class="ctrl-btn is-secondary" data-preset="luxury">Luxury (44f)</button>
+        <button type="button" class="ctrl-btn" id="replayBtn">Replay Entrance</button>
+        <button type="button" class="ctrl-btn is-secondary is-active" id="safeToggleBtn">Safe Zones: ON</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">4. Live Beat-Sync &amp; Safe-Zone Readout</span>
+      <div class="meta-box" id="readoutBox">Loading metrics...</div>
+    </div>
+  </aside>
+
+  <main class="stage-wrap">
+    <section
+      id="styleframe"
+      class="ve-frame stage-frame show-safe-zones"
+      data-mode="obsidian"
+      data-ratio="reels916"
+      aria-label="Live Styleframe Canvas"
+    >
+      <!-- Layer 1: BgMesh / Zine Contour -->
+      <div class="ve-layer ve-layer-bg"></div>
+
+      <!-- Layer 2: Assets (Ken Burns product plate placeholder) -->
+      <div class="ve-layer ve-layer-assets">
+        <div class="demo-asset-plate ve-ken-burns-in" id="assetPlate">
+          <div class="demo-silhouette">
+            <span class="ve-kicker">HERO ASSET</span>
+            <span class="ve-editorial-title" style="font-size: 24px;">Drop 04</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer 3: Type & Packaging UI inside Safe Zone -->
+      <div class="ve-layer ve-layer-ui">
+        <div class="demo-top" data-stagger>
+          <div class="ve-collab-lockup">
+            <span class="ve-brand-crest" aria-label="Kafka Crest">كافكا</span>
+            <span id="partnerWrap" hidden>
+              <span>×</span>
+              <span class="ve-partner-badge">PARTNER</span>
+            </span>
+          </div>
+          <span class="ve-callout-pill">420 GSM</span>
+        </div>
+
+        <div class="demo-hero">
+          <p class="ve-kicker" data-stagger id="kickerText">DROP 04 · APPAREL &amp; SCENTS</p>
+          <h2 class="ve-display" data-stagger id="headlineText">OBSIDIAN<br />EDITION</h2>
+          <div class="ve-spec-card" data-stagger>
+            <div class="ve-spec-row">
+              <span class="ve-spec-key"><span class="ve-red-dot"></span>FABRIC</span>
+              <span class="ve-mono-num">420 GSM COTTON</span>
+            </div>
+            <div class="ve-spec-row">
+              <span class="ve-spec-key"><span class="ve-red-dot"></span>SCENT</span>
+              <span class="ve-mono-num">12H EXTRAIT</span>
+            </div>
+            <div class="ve-spec-row">
+              <span class="ve-spec-key"><span class="ve-red-dot"></span>EDITION</span>
+              <span class="ve-mono-num" id="editionRoll">ONLY 100 PCS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-footer">
+          <div class="ve-caption-box" data-stagger>
+            <span>CRAFTED IN</span>
+            <span class="is-red">OBSIDIAN</span>
+          </div>
+          <div class="demo-price-line" data-stagger>
+            <span class="ve-mono-num demo-price-val" id="priceRoll">$120</span>
+            <span class="ve-cta-pill">OUT NOW</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer 4: Color Grade -->
+      <div class="ve-layer ve-layer-grade"></div>
+
+      <!-- Layer 5: Procedural Grain + Vignette -->
+      <div class="ve-layer ve-layer-grain"></div>
+      <div class="ve-layer ve-layer-vignette"></div>
+
+      <!-- Toggleable QA Safe-Zone Guide -->
+      <div class="ve-safe-overlay" aria-hidden="true">
+        <div class="ve-safe-box">
+          <span class="ve-safe-label" id="safeLabel">SAFE 9:16 · 1080×1920</span>
+        </div>
+        <div class="ve-split-seam" id="splitSeam"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./motion.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var M = window.VideoSkillMotion;
+      var frame = document.getElementById("styleframe");
+      var readout = document.getElementById("readoutBox");
+      var safeLabel = document.getElementById("safeLabel");
+      var splitSeam = document.getElementById("splitSeam");
+      var partnerWrap = document.getElementById("partnerWrap");
+      var headlineText = document.getElementById("headlineText");
+      var kickerText = document.getElementById("kickerText");
+      var priceRollEl = document.getElementById("priceRoll");
+      var assetPlate = document.getElementById("assetPlate");
+      var safeToggleBtn = document.getElementById("safeToggleBtn");
+
+      var state = {
+        mode: "obsidian",
+        ratio: "reels916",
+        preset: "snappy",
+        showSafe: true,
+        cancelPrice: null,
+      };
+
+      var MODE_COPY = {
+        obsidian: { kicker: "DROP 04 · APPAREL & SCENTS", headline: "OBSIDIAN<br />EDITION" },
+        editorial: { kicker: "STUDIO LOOKBOOK · EXTRAIT", headline: "GALLERY<br />CAPSULE" },
+        crimsonZine: { kicker: "• POP-UP COLLAB •", headline: "KAFKA<br />POP-UP" },
+      };
+
+      var clock = M.createBeatClock({ fps: 30, bpm: 128, sourceBeat0: 0.24 });
+
+      function updateReadout() {
+        var z = M.THEME.safeZones[state.ratio];
+        var beats = [0, 1, 2, 3].map(function (n) { return clock.beatF(n) + "f"; }).join(" / ");
+        var sfxCue = M.sfxFrom(clock.beatF(2), 3.6);
+        safeLabel.textContent = "SAFE · " + z.width + "×" + z.height;
+        splitSeam.hidden = state.ratio !== "reels916";
+        readout.innerHTML =
+          "Mode: " + state.mode + "<br />" +
+          "Canvas: " + z.width + "×" + z.height + "<br />" +
+          "Safe Inset (T/R/B/L): " + z.top + " / " + z.right + " / " + z.bottom + " / " + z.left + "px<br />" +
+          "Motion Preset: " + state.preset + " (" + (state.preset === "luxury" ? "44f ease-luxury" : "20f ease-out") + ")<br />" +
+          "128 BPM Beats (0-3): " + beats + "<br />" +
+          "Dual-Offset SFX Cue (beat 2): " + sfxCue + "f";
+      }
+
+      function replayMotion() {
+        var nodes = frame.querySelectorAll("[data-stagger]");
+        M.animateEntrance(nodes, { preset: state.preset, staggerMs: 133 });
+
+        if (state.cancelPrice) state.cancelPrice();
+        state.cancelPrice = M.animatePriceRoll(priceRollEl, {
+          fromValue: 0,
+          toValue: 120,
+          durationMs: 800,
+          prefix: "$",
+          easing: state.preset === "luxury" ? "luxury" : "out",
+        });
+
+        assetPlate.classList.remove("ve-ken-burns-in");
+        void assetPlate.offsetWidth;
+        assetPlate.classList.add("ve-ken-burns-in");
+      }
+
+      function setMode(mode) {
+        state.mode = M.applyBrandMode(mode, frame);
+        M.applyBrandMode(mode, document.documentElement);
+        partnerWrap.hidden = state.mode !== "crimsonZine";
+        kickerText.textContent = MODE_COPY[state.mode].kicker;
+        headlineText.innerHTML = MODE_COPY[state.mode].headline;
+        document.querySelectorAll("#modeBtns .ctrl-btn").forEach(function (b) {
+          b.classList.toggle("is-active", b.dataset.mode === state.mode);
+        });
+        updateReadout();
+        replayMotion();
+      }
+
+      function setRatio(ratio) {
+        state.ratio = ratio;
+        M.applyAspectRatio(ratio, frame);
+        document.querySelectorAll("#ratioBtns .ctrl-btn").forEach(function (b) {
+          b.classList.toggle("is-active", b.dataset.ratio === state.ratio);
+        });
+        updateReadout();
+      }
+
+      document.querySelectorAll("#modeBtns .ctrl-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { setMode(btn.dataset.mode); });
+      });
+
+      document.querySelectorAll("#ratioBtns .ctrl-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { setRatio(btn.dataset.ratio); });
+      });
+
+      document.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.preset = btn.dataset.preset;
+          document.querySelectorAll("[data-preset]").forEach(function (b) {
+            b.classList.toggle("is-active", b.dataset.preset === state.preset);
+          });
+          updateReadout();
+          replayMotion();
+        });
+      });
+
+      document.getElementById("replayBtn").addEventListener("click", replayMotion);
+
+      safeToggleBtn.addEventListener("click", function () {
+        state.showSafe = !state.showSafe;
+        frame.classList.toggle("show-safe-zones", state.showSafe);
+        safeToggleBtn.classList.toggle("is-active", state.showSafe);
+        safeToggleBtn.textContent = "Safe Zones: " + (state.showSafe ? "ON" : "OFF");
+      });
+
+      M.driveAmbientStack(frame, 30);
+      setMode("obsidian");
+      setRatio("reels916");
+    })();
+  </script>
+</body>
+</html>
