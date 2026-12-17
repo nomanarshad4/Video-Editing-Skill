@@ -516,7 +516,8 @@ function startTimecode() {
 function initFireFX() {
   const canvas = els.fireCanvas;
   const trigger = els.focalFrame;
-  if (!canvas || !trigger) return;
+  const stage = canvas ? canvas.closest(".hero-stage") : null;
+  if (!canvas || !trigger || !stage) return;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
@@ -526,12 +527,21 @@ function initFireFX() {
   let rafId = 0;
   let igniteTimer = null;
   let seed = 1337;
+  let dragging = false;
+  let lastDragX = 0;
+  let lastDragY = 0;
 
   function rand() {
     seed = (seed + 0x6d2b79f5) | 0;
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  function prefersReducedMotion() {
+    return Boolean(
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
   }
 
   function resize() {
@@ -542,62 +552,113 @@ function initFireFX() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  function ensureRunning() {
+    if (!rafId) {
+      rafId = requestAnimationFrame(step);
+    }
+  }
+
+  /* Subtle compact fluid fire trail while dragging pointer */
+  function spawnDragTrail(x1, y1, x2, y2) {
+    if (prefersReducedMotion()) return;
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 2) return;
+
+    const steps = Math.min(8, Math.max(1, Math.ceil(dist / 7)));
+    const velX = Math.max(-3.5, Math.min(3.5, dx * 0.14));
+    const velY = Math.max(-3.5, Math.min(3.5, dy * 0.14));
+
+    for (let s = 0; s < steps; s += 1) {
+      const t = (s + 1) / steps;
+      const px = x1 + dx * t;
+      const py = y1 + dy * t;
+
+      flames.push({
+        x: px + (rand() - 0.5) * 4,
+        y: py + (rand() - 0.5) * 4,
+        vx: velX * 0.35 + (rand() - 0.5) * 0.7,
+        vy: velY * 0.25 - (0.7 + rand() * 1.4),
+        r: 7 + rand() * 7, // intentionally small & subtle
+        life: 0.92,
+        decay: 0.032 + rand() * 0.02,
+        wobble: rand() * Math.PI * 2,
+        subtle: true,
+      });
+
+      if (rand() > 0.62) {
+        embers.push({
+          x: px,
+          y: py,
+          px,
+          py,
+          vx: velX * 0.5 + (rand() - 0.5) * 1.8,
+          vy: velY * 0.4 - (0.9 + rand() * 1.6),
+          size: 0.9 + rand() * 1.1,
+          life: 0.85,
+          decay: 0.028 + rand() * 0.02,
+          hot: rand() > 0.4,
+        });
+      }
+    }
+
+    // Keep particle count bounded for silky 60fps dragging
+    if (flames.length > 220) flames.splice(0, flames.length - 220);
+    if (embers.length > 160) embers.splice(0, embers.length - 160);
+    ensureRunning();
+  }
+
+  /* Focal square click burst */
   function spawnFire(clientX, clientY) {
     resize();
     const rect = canvas.getBoundingClientRect();
     const x = clientX - rect.left;
     const y = clientY - rect.top;
 
-    // Tactile aperture recoil & glow
     trigger.classList.remove("is-ignited");
     void trigger.offsetWidth;
     trigger.classList.add("is-ignited");
     clearTimeout(igniteTimer);
-    igniteTimer = setTimeout(() => trigger.classList.remove("is-ignited"), 260);
+    igniteTimer = setTimeout(() => trigger.classList.remove("is-ignited"), 240);
 
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
+    if (prefersReducedMotion()) return;
 
-    // 1. Expanding heat shockwave ring
-    rings.push({ x, y, r: 10, maxR: 155, life: 1 });
+    rings.push({ x, y, r: 10, maxR: 135, life: 1 });
 
-    // 2. Rising layered flame plumes
-    for (let i = 0; i < 28; i += 1) {
-      const spread = (rand() - 0.5) * 46;
+    for (let i = 0; i < 22; i += 1) {
+      const spread = (rand() - 0.5) * 34;
       flames.push({
-        x: x + spread * 0.65,
-        y: y + (rand() - 0.5) * 24,
-        vx: (rand() - 0.5) * 2.2,
-        vy: -(2.2 + rand() * 4.4),
-        r: 18 + rand() * 26,
+        x: x + spread * 0.6,
+        y: y + (rand() - 0.5) * 18,
+        vx: (rand() - 0.5) * 1.8,
+        vy: -(1.9 + rand() * 3.6),
+        r: 12 + rand() * 16,
         life: 1,
-        decay: 0.018 + rand() * 0.018,
+        decay: 0.022 + rand() * 0.018,
         wobble: rand() * Math.PI * 2,
+        subtle: false,
       });
     }
 
-    // 3. High-velocity thrown embers & sparks
-    for (let i = 0; i < 46; i += 1) {
+    for (let i = 0; i < 34; i += 1) {
       const angle = rand() * Math.PI * 2;
-      const speed = 2.4 + rand() * 7.8;
+      const speed = 2.0 + rand() * 6.2;
       embers.push({
         x,
         y,
         px: x,
         py: y,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - (1.4 + rand() * 2.4),
-        size: 1.2 + rand() * 2.2,
+        vy: Math.sin(angle) * speed - (1.2 + rand() * 2.0),
+        size: 1.0 + rand() * 1.7,
         life: 1,
-        decay: 0.013 + rand() * 0.018,
+        decay: 0.016 + rand() * 0.018,
         hot: rand() > 0.35,
       });
     }
 
-    if (!rafId) {
-      rafId = requestAnimationFrame(step);
-    }
+    ensureRunning();
   }
 
   function step() {
@@ -606,10 +667,9 @@ function initFireFX() {
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
 
-    // Draw shockwave rings
     for (let i = rings.length - 1; i >= 0; i -= 1) {
       const rg = rings[i];
-      rg.life -= 0.045;
+      rg.life -= 0.048;
       if (rg.life <= 0) {
         rings.splice(i, 1);
         continue;
@@ -618,12 +678,11 @@ function initFireFX() {
       const radius = rg.r + (rg.maxR - rg.r) * ease;
       ctx.beginPath();
       ctx.arc(rg.x, rg.y, radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(223, 200, 139, ${(rg.life * 0.5).toFixed(3)})`;
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = `rgba(223, 200, 139, ${(rg.life * 0.45).toFixed(3)})`;
+      ctx.lineWidth = 1.4;
       ctx.stroke();
     }
 
-    // Draw flame tongues
     for (let i = flames.length - 1; i >= 0; i -= 1) {
       const f = flames[i];
       f.life -= f.decay;
@@ -631,32 +690,33 @@ function initFireFX() {
         flames.splice(i, 1);
         continue;
       }
-      f.wobble += 0.14;
-      f.x += f.vx + Math.sin(f.wobble) * 0.85;
+      f.wobble += 0.16;
+      f.x += f.vx + Math.sin(f.wobble) * (f.subtle ? 0.55 : 0.8);
       f.y += f.vy;
-      f.vy *= 0.985;
-      f.r *= 0.982;
+      f.vx *= 0.96;
+      f.vy *= 0.982;
+      f.r *= f.subtle ? 0.968 : 0.98;
 
-      const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, Math.max(2, f.r));
-      const a = f.life;
-      if (a > 0.65) {
-        grad.addColorStop(0, `rgba(255, 244, 212, ${(a * 0.72).toFixed(3)})`);
-        grad.addColorStop(0.35, `rgba(223, 200, 139, ${(a * 0.52).toFixed(3)})`);
-        grad.addColorStop(0.7, `rgba(217, 104, 40, ${(a * 0.34).toFixed(3)})`);
+      const rad = Math.max(1.5, f.r);
+      const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, rad);
+      const a = f.life * (f.subtle ? 0.78 : 1);
+      if (f.life > 0.6) {
+        grad.addColorStop(0, `rgba(255, 244, 212, ${(a * 0.68).toFixed(3)})`);
+        grad.addColorStop(0.38, `rgba(223, 200, 139, ${(a * 0.46).toFixed(3)})`);
+        grad.addColorStop(0.72, `rgba(217, 104, 40, ${(a * 0.3).toFixed(3)})`);
         grad.addColorStop(1, "rgba(184, 46, 46, 0)");
       } else {
-        grad.addColorStop(0, `rgba(224, 118, 44, ${(a * 0.65).toFixed(3)})`);
-        grad.addColorStop(0.5, `rgba(184, 46, 46, ${(a * 0.38).toFixed(3)})`);
+        grad.addColorStop(0, `rgba(224, 118, 44, ${(a * 0.58).toFixed(3)})`);
+        grad.addColorStop(0.5, `rgba(184, 46, 46, ${(a * 0.34).toFixed(3)})`);
         grad.addColorStop(1, "rgba(110, 18, 22, 0)");
       }
 
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.arc(f.x, f.y, Math.max(2, f.r), 0, Math.PI * 2);
+      ctx.arc(f.x, f.y, rad, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Draw ember streaks
     for (let i = embers.length - 1; i >= 0; i -= 1) {
       const e = embers[i];
       e.life -= e.decay;
@@ -666,8 +726,8 @@ function initFireFX() {
       }
       e.px = e.x;
       e.py = e.y;
-      e.vx *= 0.965;
-      e.vy = e.vy * 0.965 - 0.09; // warm upward thermal draft
+      e.vx *= 0.96;
+      e.vy = e.vy * 0.96 - 0.08;
       e.x += e.vx;
       e.y += e.vy;
 
@@ -677,7 +737,7 @@ function initFireFX() {
       ctx.strokeStyle = e.hot
         ? `rgba(245, 224, 162, ${e.life.toFixed(3)})`
         : `rgba(217, 94, 40, ${e.life.toFixed(3)})`;
-      ctx.lineWidth = e.size * e.life;
+      ctx.lineWidth = Math.max(0.6, e.size * e.life);
       ctx.lineCap = "round";
       ctx.stroke();
     }
@@ -691,6 +751,7 @@ function initFireFX() {
     }
   }
 
+  // Click burst inside focal square
   trigger.addEventListener("click", (event) => {
     spawnFire(event.clientX, event.clientY);
   });
@@ -703,6 +764,32 @@ function initFireFX() {
     }
   });
 
+  // Subtle fire trail while dragging pointer across hero stage
+  stage.addEventListener("pointerdown", (event) => {
+    if (event.target.closest("a, button")) return;
+    resize();
+    const rect = canvas.getBoundingClientRect();
+    dragging = true;
+    lastDragX = event.clientX - rect.left;
+    lastDragY = event.clientY - rect.top;
+  });
+
+  stage.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    spawnDragTrail(lastDragX, lastDragY, x, y);
+    lastDragX = x;
+    lastDragY = y;
+  });
+
+  function stopDrag() {
+    dragging = false;
+  }
+
+  window.addEventListener("pointerup", stopDrag);
+  window.addEventListener("pointercancel", stopDrag);
   window.addEventListener("resize", resize);
   resize();
 }
