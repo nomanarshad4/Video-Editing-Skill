@@ -1,15 +1,15 @@
 ---
 name: video-editing-skill
 description: >-
-  End-to-end AI video editing, motion graphics, short-form Reels/Shorts/TikTok,
-  product promos, and editorial 4:5/9:16 social posts tailored for Kafka (كافكا)
-  — a White/Red/Black clothing (jackets, caps, pants, tees, sweatshirts) and
-  accessories (fragrances, testers, totes) brand. Use whenever the user asks to
-  edit raw footage, build a product promo, drop reel, or pop-up/collab launch
-  post, create stylized illustrated teasers or fragrance/accessory showcases,
-  add beat-synced motion graphics or word-synced captions in Remotion/HyperFrames/FFmpeg,
-  design sound effects and BGM sync, produce talking-head/UGC ads or covers, or
-  fix a video or social post that looks generic, cluttered, or out of sync.
+  End-to-end AI video editing, Remotion/HyperFrames motion graphics, FFmpeg
+  short-form cutting, interactive HTML styleframes and brand showcases, and
+  editorial 4:5/9:16/16:9 creative production (Obsidian, Editorial, Crimson Zine,
+  and Cinema Noir themes). Use whenever the user asks to edit raw footage, build
+  a product promo, drop reel, talking-head/UGC ad, or pop-up/collab post, create
+  beat-synced motion graphics or word-synced captions, design foley/BGM mixes,
+  build or polish a video skill showcase or HTML styleframe sandbox, pack web
+  demo reels, or fix videos and creative pages that look generic, cluttered,
+  oversaturated, or out of sync.
 ---
 
 # Video Editing & Brand Creative Skill — Kafka (كافكا)
@@ -65,7 +65,7 @@ Pick mode from user intent: **Template** (use a preset from [motion-and-brand.md
    python -B .agents/skills/video-editing-skill/scripts/video_tools.py inspect <raw_media_dir> --out <project>/source-inventory.json
    ```
    Normalize any flagged mobile VFR clips to CFR (`30`/`60fps`, `48 kHz` stereo) before cutting. Track used clips in `footage-ledger.json` so no B-roll repeats.
-2. **Storyboard & Style**: Load [motion-and-brand.md](./references/motion-and-brand.md) for product presets, components, and cover rules. For pop-up/collab announcements, stylized illustrated `4:5` posters, or partner guidelines, load [brand-and-collabs.md](./references/brand-and-collabs.md). For talking-head/UGC or audio/beat-sync, load [editing-and-audio.md](./references/editing-and-audio.md).
+2. **Storyboard & Style**: Load [motion-and-brand.md](./references/motion-and-brand.md) for product presets, components, and cover rules. For pop-up/collab announcements, stylized illustrated `4:5` posters, or partner guidelines, load [brand-and-collabs.md](./references/brand-and-collabs.md). For talking-head/UGC or audio/beat-sync, load [editing-and-audio.md](./references/editing-and-audio.md). For interactive HTML styleframes, GitHub Pages showcases, fanned card decks, cursor fire FX, or visual READMEs, load [showcase-and-ui.md](./references/showcase-and-ui.md).
 3. **Build**: Keep one `src/theme.ts` and one `src/timeline.ts` (`SHOTS`, `CAPTIONS`, `SFX_CUES`). Check 2 stills per shot via `npx remotion still` while building.
 4. **Sound & Mix**: Prefer real foley/SFX. Need clean placeholder WAVs?
    ```powershell
@@ -76,17 +76,23 @@ Pick mode from user intent: **Template** (use a preset from [motion-and-brand.md
    python -B .agents/skills/video-editing-skill/scripts/video_tools.py qa-frames <video.mp4> --out <project>/qa/v1 --cuts 1.5,4.2 --hook-check
    ```
    Inspect every PNG with `read_file` against the checklist in [editing-and-audio.md](./references/editing-and-audio.md). For full campaign promos, run a fresh-context subagent QA pass.
-6. **Deliver & Learn**: Export `final_with_bgm.mp4`, `final_no_bgm_sfx_only.mp4`, `sfx_track.wav`, and `cover_9x16.jpg`. Log any user edit preferences into `<project>/brand-notes.md` so notes never repeat.
+6. **Deliver, Showcase & Learn**: Export `final_with_bgm.mp4`, `final_no_bgm_sfx_only.mp4`, `sfx_track.wav`, and `cover_9x16.jpg`. To attach a web-ready demo reel (`<= 6 MB` + poster JPG) to the showcase gallery (`examples/demos.json`), run:
+   ```powershell
+   python -B scripts/video_tools.py pack-demo <edit.mp4> --slug <demo-slug> --max-mb 5.5
+   ```
+   Log any user edit preferences into `<project>/brand-notes.md` so notes never repeat.
 
 ---
 
 ## 4. Managed Files
 
-- [assets/theme.ts](./assets/theme.ts) — Kafka (`كافكا`) Obsidian, Editorial & Crimson Zine tokens, fonts, springs, easings, safe zones (Remotion / TypeScript).
-- [assets/theme.css](./assets/theme.css) — CSS custom properties for all 3 brand modes, 5-layer visual stack, safe-zone presets, packaging UI, and GPU-only keyframes (HTML / HyperFrames).
-- [assets/motion.js](./assets/motion.js) — Zero-dependency JS theme tokens, `mulberry32`, non-linear bezier & spring solvers, beat-sync & dual-offset SFX clock, and DOM motion helpers.
-- [assets/styleframe.html](./assets/styleframe.html) — Interactive Guided-mode static styleframe & HyperFrames motion sandbox (`9:16` / `4:5` / `16:9`).
-- [references/brand-and-collabs.md](./references/brand-and-collabs.md) — Kafka identity, collab restraint rules, 6-layer Crimson Zine poster system, `4:5` pipeline, active partner log.
+- [assets/theme.ts](./assets/theme.ts) — Obsidian, Editorial, Crimson Zine & Cinema Noir tokens, fonts, springs, easings, safe zones (Remotion / TypeScript).
+- [assets/theme.css](./assets/theme.css) — CSS custom properties for all 4 modes, 5-layer visual stack, scoped safe-zone presets, overlapping display titles, and GPU-only keyframes.
+- [assets/motion.js](./assets/motion.js) — Zero-dependency JS theme tokens, `mulberry32`, non-linear bezier & spring solvers, beat-sync & dual-offset SFX clock, DOM helpers, and full-page theme-aware `mountCursorFireFX()`.
+- [assets/styleframe.html](./assets/styleframe.html) — Interactive Guided-mode styleframe & motion sandbox (`9:16` / `4:5` / `16:9`, Safe Guides OFF by default).
 - [references/motion-and-brand.md](./references/motion-and-brand.md) — Copy-paste Remotion components, packaging kit, 5 product/collab templates, cover spec.
-- [references/editing-and-audio.md](./references/editing-and-audio.md) — Talking-head cutting, captions, beat-sync math, foley palette, loudness & QA checklist (video + static).
-- [scripts/video_tools.py](./scripts/video_tools.py) — Unified CLI (`preflight`, `inspect`, `qa-frames`, `starter-sfx`).
+- [references/brand-and-collabs.md](./references/brand-and-collabs.md) — Kafka identity, collab restraint rules, 6-layer Crimson Zine poster system, `4:5` pipeline, active partner log.
+- [references/editing-and-audio.md](./references/editing-and-audio.md) — Talking-head cutting, captions, beat-sync math, foley palette, loudness & QA checklist.
+- [references/showcase-and-ui.md](./references/showcase-and-ui.md) — Calm Cinema Noir web showcase, overlapping typography, floating frosted nav boxes, fanned 2-stage card deck, cursor fire FX, and visual README workflow.
+- [examples/demos.json](./examples/demos.json) — Web demo reel manifest (`<= 6 MB` H.264 `+faststart` clips + posters).
+- [scripts/video_tools.py](./scripts/video_tools.py) — Unified CLI (`preflight`, `inspect`, `qa-frames`, `starter-sfx`, `pack-demo`).
