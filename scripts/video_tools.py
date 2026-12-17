@@ -7,6 +7,7 @@ Subcommands:
   inspect      Scan raw media folder -> source-inventory.json (hashes, fps, VFR flags).
   qa-frames    Extract overview, 0-2.5s hook, and cut-boundary PNG frames via ffmpeg.
   starter-sfx  Generate deterministic 48kHz stereo starter SFX WAVs + sfx-peaks.json.
+  pack-demo    Compress an edited video to <= 6 MB web MP4 + poster JPG for examples/.
 """
 
 from __future__ import annotations
@@ -332,6 +333,69 @@ def cmd_starter_sfx(args: argparse.Namespace) -> int:
     return 0
 
 
+# --- 5. WEB DEMO PACKER (<= 6 MB FOR GITHUB PAGES) ---------------------------
+
+def cmd_pack_demo(args: argparse.Namespace) -> int:
+    ffmpeg, ffprobe = shutil.which("ffmpeg"), shutil.which("ffprobe")
+    if not ffmpeg or not ffprobe:
+        print("ERROR: ffmpeg/ffprobe not found. Install FFmpeg to pack demo videos.", file=sys.stderr)
+        return 1
+
+    src = Path(args.video).resolve()
+    if not src.exists():
+        print(f"ERROR: Video not found: {src}", file=sys.stderr)
+        return 1
+
+    probe = subprocess.run(
+        [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "json", str(src)],
+        capture_output=True, text=True, timeout=20, check=True,
+    )
+    duration = max(1.0, float(json.loads(probe.stdout)["format"]["duration"]))
+
+    out_dir = Path(args.out_dir).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    slug = "".join(c if c.isalnum() or c in ("-", "_") else "-" for c in args.slug.strip()).strip("-") or src.stem
+    out_mp4 = out_dir / f"{slug}.mp4"
+    out_poster = out_dir / f"{slug}_poster.jpg"
+
+    audio_kbps = 128
+    # Reserve ~10% container/overhead margin to stay reliably under --max-mb
+    total_kbps = (args.max_mb * 8192.0 * 0.90) / duration
+    video_kbps = int(max(350, min(3200, total_kbps - audio_kbps)))
+
+    scale_filter = (
+        f"scale='if(gt(iw,ih),min({args.max_edge},iw),-2)':'if(gt(iw,ih),-2,min({args.max_edge},ih))'"
+    )
+    cmd = [
+        ffmpeg, "-y", "-v", "error", "-i", str(src),
+        "-vf", scale_filter,
+        "-c:v", "libx264", "-preset", "slow", "-pix_fmt", "yuv420p",
+        "-b:v", f"{video_kbps}k", "-maxrate", f"{int(video_kbps * 1.25)}k", "-bufsize", f"{video_kbps * 2}k",
+        "-c:a", "aac", "-b:a", f"{audio_kbps}k", "-ar", str(SR), "-ac", "2",
+        "-movflags", "+faststart",
+        str(out_mp4),
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if res.returncode != 0:
+        print(f"ERROR: ffmpeg encode failed:\n{res.stderr}", file=sys.stderr)
+        return res.returncode
+
+    poster_t = min(max(0.5, args.poster_sec), max(0.1, duration - 0.1))
+    subprocess.run(
+        [ffmpeg, "-y", "-v", "error", "-ss", f"{poster_t:.3f}", "-i", str(out_mp4),
+         "-frames:v", "1", "-q:v", "3", str(out_poster)],
+        capture_output=True, text=True, check=False,
+    )
+
+    size_mb = out_mp4.stat().st_size / (1024 * 1024)
+    print(f"Packed demo ({size_mb:.2f} MB, {video_kbps}k video) -> {out_mp4}")
+    if out_poster.exists():
+        print(f"Extracted poster -> {out_poster}")
+    if size_mb > args.max_mb:
+        print(f"WARNING: Output ({size_mb:.2f} MB) exceeded target {args.max_mb:.2f} MB; lower --max-edge or --max-mb.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="video-editing-skill helper CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -356,6 +420,15 @@ def main() -> int:
     p_sfx = sub.add_parser("starter-sfx", help="Generate deterministic starter SFX WAV kit + peak map.")
     p_sfx.add_argument("--out", required=True)
     p_sfx.set_defaults(func=cmd_starter_sfx)
+
+    p_demo = sub.add_parser("pack-demo", help="Compress an edited video to <= 6 MB web MP4 + poster JPG.")
+    p_demo.add_argument("video", help="Path to source edited MP4/MOV.")
+    p_demo.add_argument("--slug", required=True, help="Output filename slug (e.g. apparel-drop-demo).")
+    p_demo.add_argument("--out-dir", default="examples", help="Output directory (default: examples).")
+    p_demo.add_argument("--max-mb", type=float, default=5.5, help="Target max file size in MB (default: 5.5).")
+    p_demo.add_argument("--max-edge", type=int, default=1280, help="Max width/height in px (default: 1280).")
+    p_demo.add_argument("--poster-sec", type=float, default=1.2, help="Timestamp in sec for poster JPG.")
+    p_demo.set_defaults(func=cmd_pack_demo)
 
     args = parser.parse_args()
     return args.func(args)

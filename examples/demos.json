@@ -1,0 +1,59 @@
+{
+  "maxFileSizeMB": 6,
+  "demos": [
+    {
+      "id": "apparel-drop-demo",
+      "title": "Apparel Drop Reel (18s)",
+      "template": "apparel-drop",
+      "mode": "Obsidian Drop",
+      "ratio": "9:16",
+      "fps": 30,
+      "lufs": "-14.0 LUFS",
+      "status": "placeholder",
+      "video": "./examples/apparel-drop-demo.mp4",
+      "poster": "./examples/apparel-drop-demo_poster.jpg",
+      "summary": "Beat-synced 128 BPM streetwear drop featuring TextBehind intro, 3 FlashCut fit switches, 420 GSM SpecCard, 0.6s pre-reveal silence + NumberSpike, and LogoLockup.",
+      "proofPoints": [
+        "5-layer Obsidian stack + subtle grain",
+        "20f snappy cubic-bezier(0.16, 1, 0.3, 1)",
+        "Dual-offset SFX pinned at 1.28f priming"
+      ]
+    },
+    {
+      "id": "fragrance-mood-demo",
+      "title": "Fragrance Luxury Reveal (20s)",
+      "template": "fragrance-mood",
+      "mode": "Editorial Gallery",
+      "ratio": "9:16",
+      "fps": 30,
+      "lufs": "-14.0 LUFS",
+      "status": "placeholder",
+      "video": "./examples/fragrance-mood-demo.mp4",
+      "poster": "./examples/fragrance-mood-demo_poster.jpg",
+      "summary": "Slow Ken Burns bottle silhouette into 0.8s pre-reveal silence, atomizer mist foley cue, olfactory pyramid SpecCard, and italic serif lockup.",
+      "proofPoints": [
+        "44f luxury easing (overshoot <= 1.02)",
+        "0.8s pre-reveal audio drop before spray",
+        "Single focal Brand Red accent discipline"
+      ]
+    },
+    {
+      "id": "ugc-talking-head-demo",
+      "title": "UGC Talking-Head Ad (35s)",
+      "template": "ugc-talking-head",
+      "mode": "Obsidian Drop",
+      "ratio": "9:16",
+      "fps": 30,
+      "lufs": "-14.0 LUFS",
+      "status": "placeholder",
+      "video": "./examples/ugc-talking-head-demo.mp4",
+      "poster": "./examples/ugc-talking-head-demo_poster.jpg",
+      "summary": "Direct-cut 0.1s opening split-screen hook, VFR-normalized CFR timeline, phrase-boundary dead-air trims, 1.0x / 1.18x / 1.32x punch-ins, and dark-boxed captions.",
+      "proofPoints": [
+        "Zero lip-sync drift (single-pass CFR)",
+        "Phrase-boundary cuts + 60ms consonant decay",
+        "Captions locked clear of mouth/chin"
+      ]
+    }
+  ]
+}

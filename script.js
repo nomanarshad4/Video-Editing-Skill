@@ -156,6 +156,167 @@ const CLI_COMMANDS = [
     desc: "Extract overview, 0–2.5s hook frames, and exact cut-boundary PNGs for frame-by-frame review.",
     cmd: "python -B scripts/video_tools.py qa-frames <video.mp4> --out <project>/qa/v1 --cuts 1.5,4.2 --hook-check",
   },
+  {
+    title: "5. Pack Web Demo (<= 6 MB)",
+    desc: "Compress any finished edit to H.264 +faststart <= 6 MB and auto-extract a poster JPG for examples/.",
+    cmd: "python -B scripts/video_tools.py pack-demo <edit.mp4> --slug apparel-drop-demo --max-mb 5.5",
+  },
+];
+
+const FLOW_STAGES = [
+  {
+    step: "01",
+    title: "Preflight & Media Hygiene",
+    sub: "Audit tools, hash assets & flag VFR phone clips",
+    input: "Raw phone/studio footage, voiceover stems, BGM tracks",
+    tool: "video_tools.py preflight + inspect + FFmpeg CFR normalization",
+    laws: "Single-pass CFR (30/60fps, 48 kHz) · No duplicate B-roll (footage-ledger.json)",
+    output: "source-inventory.json + clean CFR working clips",
+  },
+  {
+    step: "02",
+    title: "Brand Mode & Styleframe",
+    sub: "Lock 60/30/10 palette & safe zones before coding",
+    input: "Creative brief, product category (apparel / fragrance / UGC / collab)",
+    tool: "assets/theme.ts + assets/theme.css + assets/styleframe.html",
+    laws: "Max 1 Brand Red focal glow · 90/10 collab restraint · Zero raw emojis",
+    output: "Approved static/interactive styleframe + src/theme.ts",
+  },
+  {
+    step: "03",
+    title: "Storyboard & Beat Grid",
+    sub: "Anchor every cut to FPS & measured downbeats",
+    input: "Selected BGM track (BPM + SOURCE_BEAT0) & shot list",
+    tool: "src/timeline.ts + assets/motion.js createBeatClock()",
+    laws: "Derived fps/beatF(n) timing · 0.1s opening · Phrase-boundary speech cuts",
+    output: "SHOTS, CAPTIONS & SFX_CUES timeline blueprint",
+  },
+  {
+    step: "04",
+    title: "Motion & Cut Assembly",
+    sub: "Build 5-layer stack with non-linear physics",
+    input: "Normalized CFR clips, product plates & timeline config",
+    tool: "Remotion / HyperFrames / FFmpeg + mulberry32 PRNG",
+    laws: "Zero linear easing · 2-3 property entrances · Ken Burns on stills",
+    output: "Versioned draft renders/v1_draft.mp4 (non-destructive)",
+  },
+  {
+    step: "05",
+    title: "Foley & Loudness Mix",
+    sub: "Pin dual-offset SFX & master stereo loudness",
+    input: "Locked visual cuts + real foley or starter-sfx WAV kit",
+    tool: "sfx-peaks.json + sfxFrom(1.28f offset) + FFmpeg loudnorm",
+    laws: "Visuals locked before SFX · 11-18 dB BGM ducking · -14 / -16 LUFS",
+    output: "Synced stereo mix (<= -1.5 dBTP) + isolated sfx_track.wav",
+  },
+  {
+    step: "06",
+    title: "Frame QA & Dual Delivery",
+    sub: "Inspect cut boundaries, hooks & ship dual renders",
+    input: "Candidate MP4 + cut timestamps",
+    tool: "video_tools.py qa-frames + read_file visual audit",
+    laws: "Zero 1-frame black flashes · Safe zones clear · Non-destructive v2+ fixes",
+    output: "final_with_bgm.mp4 + final_no_bgm_sfx_only.mp4 + sfx_track.wav + cover_9x16.jpg",
+  },
+];
+
+const PROOF_ITEMS = [
+  {
+    title: "Lip-Sync & Frame Stability",
+    metric: "0ms VFR Drift",
+    generic: "Cuts raw mobile VFR footage directly and concats clips — audio drifts out of sync after 2–3 joins.",
+    skill: "inspect flags VFR first; single-pass CFR (30/60fps, 48 kHz) keeps mouth & audio frame-accurate.",
+  },
+  {
+    title: "Cinematic Motion Physics",
+    metric: "Zero Linear Curves",
+    generic: "Linear fades, single-property slides, and flat solid #000 backgrounds that look auto-generated.",
+    skill: "Named cubic-beziers & springs, 2–3 property staggered entrances, and a 5-layer grain/grade stack.",
+  },
+  {
+    title: "Social Safe-Zone Discipline",
+    metric: "9:16 · 4:5 · 16:9",
+    generic: "Captions get buried behind Reels/TikTok buttons or sit directly over the speaker's mouth.",
+    skill: "Hard pixel safe zones enforced in theme.ts, theme.css, and styleframe.html with visual QA checks.",
+  },
+  {
+    title: "Natural Speech Rhythm",
+    metric: "+50–80ms Decay",
+    generic: "Abrupt mid-word jump cuts clip final consonants and fade awkwardly on the closing word.",
+    skill: "Phrase-boundary trims only, preserving 0.20–0.40s natural beats and unclipped trailing consonants.",
+  },
+  {
+    title: "Frame-Accurate SFX Hits",
+    metric: "1.28f Priming Fix",
+    generic: "Sound effects land 2–5 frames late because attack peaks and AAC encoder priming are ignored.",
+    skill: "sfx-peaks.json + dual-offset sfxFrom() compensates both peak lag and AAC priming automatically.",
+  },
+  {
+    title: "Verified Dual Delivery",
+    metric: "-14 / -16 LUFS",
+    generic: "Ships the first blind render with clipping audio and no BGM-free track for trending platform audio.",
+    skill: "Mandatory qa-frames visual audit, measured LUFS/dBTP, plus both BGM and SFX-only master exports.",
+  },
+];
+
+const FALLBACK_DEMOS = [
+  {
+    id: "apparel-drop-demo",
+    title: "Apparel Drop Reel (18s)",
+    template: "apparel-drop",
+    mode: "Obsidian Drop",
+    ratio: "9:16",
+    fps: 30,
+    lufs: "-14.0 LUFS",
+    status: "placeholder",
+    video: "./examples/apparel-drop-demo.mp4",
+    poster: "./examples/apparel-drop-demo_poster.jpg",
+    summary:
+      "Beat-synced 128 BPM streetwear drop featuring TextBehind intro, 3 FlashCut fit switches, 420 GSM SpecCard, 0.6s pre-reveal silence + NumberSpike, and LogoLockup.",
+    proofPoints: [
+      "5-layer Obsidian stack + subtle grain",
+      "20f snappy cubic-bezier(0.16, 1, 0.3, 1)",
+      "Dual-offset SFX pinned at 1.28f priming",
+    ],
+  },
+  {
+    id: "fragrance-mood-demo",
+    title: "Fragrance Luxury Reveal (20s)",
+    template: "fragrance-mood",
+    mode: "Editorial Gallery",
+    ratio: "9:16",
+    fps: 30,
+    lufs: "-14.0 LUFS",
+    status: "placeholder",
+    video: "./examples/fragrance-mood-demo.mp4",
+    poster: "./examples/fragrance-mood-demo_poster.jpg",
+    summary:
+      "Slow Ken Burns bottle silhouette into 0.8s pre-reveal silence, atomizer mist foley cue, olfactory pyramid SpecCard, and italic serif lockup.",
+    proofPoints: [
+      "44f luxury easing (overshoot <= 1.02)",
+      "0.8s pre-reveal audio drop before spray",
+      "Single focal Brand Red accent discipline",
+    ],
+  },
+  {
+    id: "ugc-talking-head-demo",
+    title: "UGC Talking-Head Ad (35s)",
+    template: "ugc-talking-head",
+    mode: "Obsidian Drop",
+    ratio: "9:16",
+    fps: 30,
+    lufs: "-14.0 LUFS",
+    status: "placeholder",
+    video: "./examples/ugc-talking-head-demo.mp4",
+    poster: "./examples/ugc-talking-head-demo_poster.jpg",
+    summary:
+      "Direct-cut 0.1s opening split-screen hook, VFR-normalized CFR timeline, phrase-boundary dead-air trims, 1.0x / 1.18x / 1.32x punch-ins, and dark-boxed captions.",
+    proofPoints: [
+      "Zero lip-sync drift (single-pass CFR)",
+      "Phrase-boundary cuts + 60ms consonant decay",
+      "Captions locked clear of mouth/chin",
+    ],
+  },
 ];
 
 const TWELVE_LAWS = [
@@ -177,10 +338,15 @@ const state = {
   mode: "obsidian",
   templateFilter: "all",
   zone: "reels916",
+  flowIdx: 0,
   toastTimer: null,
 };
 
 const els = {
+  flowTrack: document.getElementById("flowTrack"),
+  flowDetail: document.getElementById("flowDetail"),
+  proofGrid: document.getElementById("proofGrid"),
+  demoGrid: document.getElementById("demoGrid"),
   modeGrid: document.getElementById("modeGrid"),
   templateFilters: document.getElementById("templateFilters"),
   templateGrid: document.getElementById("templateGrid"),
@@ -383,8 +549,146 @@ function renderLaws() {
   ).join("");
 }
 
+function renderFlowchart() {
+  if (!els.flowTrack || !els.flowDetail) return;
+  els.flowTrack.innerHTML = FLOW_STAGES.map(
+    (s, idx) => `
+      <button
+        type="button"
+        class="flow-node${idx === state.flowIdx ? " is-active" : ""}"
+        data-flow-idx="${idx}"
+        role="listitem"
+      >
+        <span class="flow-step-tag">STAGE ${s.step}</span>
+        <h3 class="flow-node-title">${s.title}</h3>
+        <p class="flow-node-sub">${s.sub}</p>
+      </button>
+    `
+  ).join("");
+
+  const active = FLOW_STAGES[state.flowIdx];
+  els.flowDetail.innerHTML = `
+    <div class="flow-detail-cell">
+      <span class="flow-detail-label">Input</span>
+      <p class="flow-detail-val">${active.input}</p>
+    </div>
+    <div class="flow-detail-cell">
+      <span class="flow-detail-label">Tooling / Kit</span>
+      <p class="flow-detail-val">${active.tool}</p>
+    </div>
+    <div class="flow-detail-cell">
+      <span class="flow-detail-label">Enforced Laws</span>
+      <p class="flow-detail-val">${active.laws}</p>
+    </div>
+    <div class="flow-detail-cell">
+      <span class="flow-detail-label">Stage Deliverable</span>
+      <p class="flow-detail-val">${active.output}</p>
+    </div>
+  `;
+}
+
+function renderProof() {
+  if (!els.proofGrid) return;
+  els.proofGrid.innerHTML = PROOF_ITEMS.map(
+    (item) => `
+      <article class="proof-card">
+        <div class="proof-head">
+          <h3 class="proof-title">${item.title}</h3>
+          <span class="proof-metric">${item.metric}</span>
+        </div>
+        <div class="proof-compare">
+          <div class="proof-row">
+            <span class="proof-row-label">Generic Ad-Hoc Edit</span>
+            ${item.generic}
+          </div>
+          <div class="proof-row is-good">
+            <span class="proof-row-label">With Video-Editing-Skill</span>
+            ${item.skill}
+          </div>
+        </div>
+      </article>
+    `
+  ).join("");
+}
+
+function renderDemos(demos) {
+  if (!els.demoGrid) return;
+  els.demoGrid.innerHTML = demos
+    .map((demo) => {
+      const packCmd = `python -B scripts/video_tools.py pack-demo <your_edit.mp4> --slug ${demo.id} --max-mb 5.5`;
+      const isReady = demo.status === "ready";
+      const mediaHtml = isReady
+        ? `<video controls playsinline preload="metadata" poster="${demo.poster}">
+             <source src="${demo.video}" type="video/mp4" />
+           </video>`
+        : `<div class="demo-placeholder-top">
+             <span class="pill">${demo.mode}</span>
+             <span class="demo-status">${demo.ratio} · ${demo.fps}fps · ${demo.lufs}</span>
+           </div>
+           <div class="demo-placeholder-center">
+             <span class="kicker">SLOT READY FOR MP4</span>
+             <h4 class="demo-placeholder-title">${demo.template}</h4>
+             <p class="demo-placeholder-sub">Pack any edited clip <= 6 MB into <code>examples/${demo.id}.mp4</code> to stream natively here.</p>
+           </div>
+           <div class="pill-list">
+             <span class="pill">H.264 +faststart</span>
+             <span class="pill">Auto Poster JPG</span>
+           </div>`;
+
+      return `
+        <article class="demo-card">
+          <div class="demo-media">${mediaHtml}</div>
+          <div class="demo-body">
+            <div class="demo-title-row">
+              <h3 class="demo-title">${demo.title}</h3>
+              <span class="template-duration">${demo.ratio}</span>
+            </div>
+            <p class="demo-summary">${demo.summary}</p>
+            <ul class="demo-proof-list">
+              ${demo.proofPoints.map((pt) => `<li>${pt}</li>`).join("")}
+            </ul>
+            <div class="demo-actions">
+              <a href="./assets/styleframe.html" class="copy-btn">Live Motion Preview</a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy="${packCmd.replace(/"/g, "&quot;")}"
+                data-copy-label="pack-demo command for ${demo.id}"
+              >
+                Copy Pack CLI
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+async function loadDemos() {
+  try {
+    const res = await fetch("./examples/demos.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("manifest fetch failed");
+    const data = await res.json();
+    if (Array.isArray(data.demos) && data.demos.length) {
+      renderDemos(data.demos);
+      return;
+    }
+  } catch {
+    // Graceful fallback when opened via file:// or offline
+  }
+  renderDemos(FALLBACK_DEMOS);
+}
+
 function bindEvents() {
   document.addEventListener("click", (event) => {
+    const flowBtn = event.target.closest("[data-flow-idx]");
+    if (flowBtn) {
+      state.flowIdx = Number(flowBtn.dataset.flowIdx) || 0;
+      renderFlowchart();
+      return;
+    }
+
     const modeBtn = event.target.closest("[data-set-mode]");
     if (modeBtn) {
       setBrandMode(modeBtn.dataset.setMode);
@@ -415,6 +719,9 @@ function bindEvents() {
 }
 
 function init() {
+  renderFlowchart();
+  renderProof();
+  loadDemos();
   renderBrandModes();
   renderTemplateFilters();
   renderTemplates();
