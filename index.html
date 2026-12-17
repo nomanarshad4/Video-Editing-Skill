@@ -16,24 +16,41 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Anton&family=Bruno+Ace&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Syncopate:wght@700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <header class="site-header">
-    <div class="header-inner">
-      <a href="#top" class="brand" aria-label="Video Editing Skill Home">Video Editing Skill</a>
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Video Editing Skill Home">
+        <svg class="brand-chevron" viewBox="0 0 20 18" aria-hidden="true">
+          <path d="M2 2L11 9L2 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" />
+          <path d="M9 2L18 9L9 16" fill="none" stroke="var(--crimson)" stroke-width="1.6" stroke-linecap="square" opacity="0.85" />
+        </svg>
+        <span class="brand-strong">VIDEO EDITING</span>
+        <span class="brand-light">SKILL</span>
+      </a>
 
-      <div class="header-right">
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#pipeline" class="nav-link">Pipeline</a>
-          <a href="#demos" class="nav-link">Templates &amp; Demos</a>
-          <a href="#toolkit" class="nav-link">Toolkit</a>
-        </nav>
-        <a href="./assets/styleframe.html" class="header-gold-cta">Styleframe Kit</a>
-      </div>
+      <nav class="nav-boxes" aria-label="Primary navigation">
+        <a href="#pipeline" class="nav-box">
+          <span class="nav-box-label">PIPELINE</span>
+          <span class="nav-box-num">01</span>
+        </a>
+        <a href="#demos" class="nav-box">
+          <span class="nav-box-label">TEMPLATES</span>
+          <span class="nav-box-num">02</span>
+        </a>
+        <a href="#toolkit" class="nav-box">
+          <span class="nav-box-label">TOOLKIT</span>
+          <span class="nav-box-num">03</span>
+        </a>
+        <a href="./assets/styleframe.html" class="nav-box is-featured">
+          <span class="nav-box-label">SANDBOX</span>
+          <span class="nav-box-num">04</span>
+        </a>
+      </nav>
     </div>
   </header>
 

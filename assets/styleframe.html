@@ -12,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Anton&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@800&family=Rubik+Mono+One&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Anton&family=Bruno+Ace&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@800&family=Rubik+Mono+One&family=Space+Grotesk:wght@600;700&family=Syncopate:wght@700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./theme.css?v=3" />
+  <link rel="stylesheet" href="./theme.css?v=4" />
   <style>
     :root {
       --ui-bg: #070607;
@@ -53,39 +53,65 @@
       text-decoration: none;
     }
 
-    /* Top Bar matching index.html */
+    /* Floating Top Nav matching index.html (no bar strip, frosted box + Nura/Bruno Ace) */
     .topbar {
-      height: 54px;
-      background: rgba(7, 6, 7, 0.94);
-      border-bottom: 1px solid var(--ui-hairline-soft);
+      padding: 0.95rem clamp(1rem, 2.5vw, 2rem);
+      background: transparent;
+      border-bottom: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-left: clamp(1rem, 2.5vw, 2rem);
+      gap: 1rem;
     }
 
     .topbar-brand {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--ui-gold);
-    }
-
-    .topbar-back {
-      height: 100%;
-      padding: 0 1.4rem;
       display: inline-flex;
       align-items: center;
-      background: var(--ui-gold);
-      color: var(--ui-gold-ink);
-      font-size: 0.8rem;
-      font-weight: 600;
-      transition: opacity 0.16s ease;
+      gap: 0.55rem;
+      font-family: "Nura", "Bruno Ace", "Syncopate", sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
 
-    .topbar-back:hover {
-      opacity: 0.9;
+    .topbar-brand-strong {
+      color: var(--ui-gold);
+      font-weight: 700;
+    }
+
+    .topbar-brand-light {
+      color: var(--ui-text);
+      opacity: 0.72;
+    }
+
+    .topbar-box {
+      min-width: 150px;
+      height: 38px;
+      padding: 0 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(10px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: "Nura", "Bruno Ace", "Syncopate", sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ui-text);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .topbar-box-num {
+      font-family: "JetBrains Mono", monospace;
+      color: var(--ui-dim);
+    }
+
+    .topbar-box:hover {
+      border-color: var(--ui-gold);
+      background: rgba(223, 200, 139, 0.11);
+      color: var(--ui-gold);
     }
 
     /* Main Split Workspace */
@@ -378,8 +404,18 @@
 </head>
 <body>
   <header class="topbar">
-    <a href="../index.html" class="topbar-brand">Video Editing Skill</a>
-    <a href="../index.html" class="topbar-back">← Back to Showcase</a>
+    <a href="../index.html" class="topbar-brand">
+      <svg width="15" height="13" viewBox="0 0 20 18" aria-hidden="true">
+        <path d="M2 2L11 9L2 16" fill="none" stroke="var(--ui-gold)" stroke-width="2.2" stroke-linecap="square" />
+        <path d="M9 2L18 9L9 16" fill="none" stroke="var(--ui-crimson)" stroke-width="1.6" stroke-linecap="square" opacity="0.85" />
+      </svg>
+      <span class="topbar-brand-strong">VIDEO EDITING</span>
+      <span class="topbar-brand-light">SKILL</span>
+    </a>
+    <a href="../index.html" class="topbar-box">
+      <span>SHOWCASE</span>
+      <span class="topbar-box-num">00</span>
+    </a>
   </header>
 
   <div class="workspace">
