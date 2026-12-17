@@ -40,11 +40,14 @@
 
   /* Typography */
   --ve-font-display: "Clash Display", "Space Grotesk", "Bebas Neue", system-ui, sans-serif;
+  --ve-font-condensed: "Anton", "Impact", sans-serif;
+  --ve-font-script: "Alex Brush", cursive;
   --ve-font-display-zine: "Rubik Mono One", "Bowlby One", Impact, sans-serif;
   --ve-font-editorial: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --ve-font-body: "Inter", "Space Grotesk", system-ui, -apple-system, sans-serif;
   --ve-font-caption: "Montserrat", "Inter", system-ui, sans-serif;
   --ve-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --ve-script-accent: #c96d34;
 
   /* Non-linear easings only (linear interpolation is forbidden) */
   --ve-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -346,6 +349,39 @@
   font-family: var(--ve-font-display-zine);
   line-height: 0.94;
   letter-spacing: -0.04em;
+}
+
+.ve-overlap-title {
+  margin: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+
+.ve-overlap-top {
+  display: block;
+  font-family: var(--ve-font-condensed);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--ve-gold, var(--ve-text));
+}
+
+.ve-overlap-script {
+  display: block;
+  font-family: var(--ve-font-script);
+  font-weight: 400;
+  text-transform: none;
+  line-height: 0.88;
+  color: var(--ve-script-accent);
+  position: relative;
+  z-index: 2;
+  margin-top: -0.32em;
+  margin-left: 0.12em;
+  transform: rotate(-2.5deg);
+  text-shadow: 0 3px 14px rgba(7, 6, 7, 0.72);
 }
 
 .ve-editorial-title {

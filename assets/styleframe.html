@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@800&family=Rubik+Mono+One&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Anton&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@800&family=Rubik+Mono+One&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./theme.css" />
@@ -309,10 +309,12 @@
       letter-spacing: 0.13em;
     }
 
-    .demo-hero .ve-display {
-      font-size: clamp(22px, 3vw, 30px);
-      line-height: 1;
-      overflow-wrap: break-word;
+    .demo-hero .ve-overlap-top {
+      font-size: clamp(24px, 3.4vw, 34px);
+    }
+
+    .demo-hero .ve-overlap-script {
+      font-size: clamp(24px, 3.2vw, 32px);
     }
 
     .stage-frame .ve-spec-card {
@@ -464,7 +466,10 @@
 
           <div class="demo-hero">
             <p class="ve-kicker" data-stagger id="kickerText">01 / DROP PREVIEW</p>
-            <h2 class="ve-display" data-stagger id="headlineText">PRECISION CUTS.<br />ON BEAT.</h2>
+            <h2 class="ve-overlap-title" data-stagger id="headlineText">
+              <span class="ve-overlap-top">PRECISION CUTS</span>
+              <span class="ve-overlap-script">On Beat</span>
+            </h2>
             <div class="ve-spec-card" data-stagger>
               <div class="ve-spec-row">
                 <span class="ve-spec-key"><span class="ve-red-dot"></span>PACE</span>
@@ -536,10 +541,10 @@
       };
 
       var MODE_COPY = {
-        cinemaNoir: { kicker: "01 / CINEMA NOIR", headline: "PRECISION CUTS.<br />ON BEAT." },
-        obsidian: { kicker: "02 / OBSIDIAN DROP", headline: "OBSIDIAN<br />EDITION" },
-        editorial: { kicker: "03 / EDITORIAL", headline: "GALLERY<br />CAPSULE" },
-        crimsonZine: { kicker: "04 / POP-UP COLLAB", headline: "KAFKA<br />POP-UP" },
+        cinemaNoir: { kicker: "01 / CINEMA NOIR", top: "PRECISION CUTS", script: "On Beat" },
+        obsidian: { kicker: "02 / OBSIDIAN DROP", top: "OBSIDIAN", script: "Edition" },
+        editorial: { kicker: "03 / EDITORIAL", top: "GALLERY", script: "Capsule" },
+        crimsonZine: { kicker: "04 / POP-UP COLLAB", top: "KAFKA", script: "Pop-Up" },
       };
 
       var clock = M.createBeatClock({ fps: 30, bpm: 128, sourceBeat0: 0.24 });
@@ -579,7 +584,9 @@
         M.applyBrandMode(mode, document.documentElement);
         partnerWrap.hidden = state.mode !== "crimsonZine";
         kickerText.textContent = MODE_COPY[state.mode].kicker;
-        headlineText.innerHTML = MODE_COPY[state.mode].headline;
+        headlineText.innerHTML =
+          '<span class="ve-overlap-top">' + MODE_COPY[state.mode].top + '</span>' +
+          '<span class="ve-overlap-script">' + MODE_COPY[state.mode].script + '</span>';
         document.querySelectorAll("#modeBtns .ctrl-btn").forEach(function (b) {
           b.classList.toggle("is-active", b.dataset.mode === state.mode);
         });
