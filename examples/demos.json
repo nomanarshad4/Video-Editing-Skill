@@ -12,7 +12,7 @@
       "status": "placeholder",
       "video": "./examples/apparel-drop-demo.mp4",
       "poster": "./examples/apparel-drop-demo_poster.jpg",
-      "summary": "Snappy 128 BPM beat-sync drop featuring TextBehind intro, 3 FlashCut fit switches, 420 GSM SpecCard, and calm LogoLockup."
+      "summary": "Fast beat-synced drop reel with bold titles, quick fit cuts, and a clean outro."
     },
     {
       "id": "fragrance-mood-demo",
@@ -25,7 +25,7 @@
       "status": "placeholder",
       "video": "./examples/fragrance-mood-demo.mp4",
       "poster": "./examples/fragrance-mood-demo_poster.jpg",
-      "summary": "Slow Ken Burns silhouette into 0.8s pre-reveal silence, real atomizer mist foley cue, olfactory SpecCard, and serif lockup."
+      "summary": "Slow product reveal with a quiet pause, spray sound cue, and scent note card."
     },
     {
       "id": "ugc-talking-head-demo",
@@ -38,7 +38,7 @@
       "status": "placeholder",
       "video": "./examples/ugc-talking-head-demo.mp4",
       "poster": "./examples/ugc-talking-head-demo_poster.jpg",
-      "summary": "0.1s split-screen hook, single-pass CFR lip-sync, phrase-boundary trims, 1.0x/1.18x/1.32x punch-ins, and safe-zone captions."
+      "summary": "Direct-cut creator ad with a split-screen hook, jump cuts, and clear captions."
     },
     {
       "id": "collab-popup-zine-demo",
@@ -51,7 +51,7 @@
       "status": "placeholder",
       "video": "./examples/collab-popup-zine-demo.mp4",
       "poster": "./examples/collab-popup-zine-demo_poster.jpg",
-      "summary": "6-layer matte crimson editorial teaser with 90/10 partner palette restraint, compact corner co-brand crest, and unboxed dates."
+      "summary": "Editorial pop-up teaser with layered cutout art, calm colors, and event details."
     }
   ]
 }

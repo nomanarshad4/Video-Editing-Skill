@@ -6,21 +6,21 @@
 
 :root,
 html[data-mode="cinemaNoir"] {
-  --bg: #060506;
-  --bg-alt: #0c0a0b;
-  --surface: #131011;
-  --hairline: rgba(255, 255, 255, 0.1);
-  --hairline-soft: rgba(255, 255, 255, 0.06);
-  --rule: rgba(185, 36, 42, 0.48);
-  --text: #f4f2ee;
-  --text-dim: #9e9794;
-  --gold: #f2d27a;
+  --bg: #070607;
+  --bg-alt: #0c0b0c;
+  --surface: #141213;
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-soft: rgba(255, 255, 255, 0.055);
+  --rule: rgba(168, 52, 56, 0.42);
+  --text: #eae7e0;
+  --text-dim: #96918d;
+  --gold: #dfc88b;
   --gold-ink: #0d0b0a;
-  --crimson: #d9292e;
-  --aura: rgba(155, 22, 28, 0.34);
-  --aura-soft: rgba(155, 22, 28, 0.16);
-  --telemetry: rgba(215, 68, 72, 0.56);
-  --telemetry-hl-bg: rgba(185, 36, 42, 0.28);
+  --crimson: #b83b3f;
+  --aura: rgba(140, 26, 32, 0.28);
+  --aura-soft: rgba(140, 26, 32, 0.13);
+  --telemetry: rgba(192, 78, 82, 0.48);
+  --telemetry-hl-bg: rgba(168, 52, 56, 0.24);
   --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -390,11 +390,11 @@ code {
 .eyebrow {
   margin: 0 0 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
+  font-size: 0.68rem;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--crimson);
+  color: var(--text-dim);
 }
 
 .arch-head {
@@ -530,22 +530,22 @@ code {
   display: block;
 }
 
-/* Band 3: Bold Condensed Uppercase Title */
+/* Band 3: Clean Calm Uppercase Title */
 .arch-card-title {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.5rem;
   font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-size: 1.18rem;
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--text);
 }
 
-/* Band 4: Concise 3-line Editorial Description */
+/* Band 4: Short 2-line easy description */
 .arch-desc {
-  margin: 0 0 1.25rem;
-  font-size: 0.81rem;
+  margin: 0 0 1.15rem;
+  font-size: 0.82rem;
   line-height: 1.55;
   color: var(--text-dim);
   flex: 1;
@@ -557,12 +557,12 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.75rem 0;
-  margin-bottom: 0.95rem;
+  padding: 0.7rem 0;
+  margin-bottom: 0.9rem;
   border-top: 1px solid var(--hairline-soft);
   font-family: var(--font-mono);
   font-size: 0.67rem;
-  color: var(--text);
+  color: var(--text-dim);
 }
 
 .arch-specs span:last-child {
@@ -570,29 +570,29 @@ code {
   text-align: right;
 }
 
-/* Band 6: Full-Width Sharp Architectural Action Button */
+/* Band 6: Calm Architectural Action Button (gold on hover) */
 .arch-btn {
   width: 100%;
-  height: 40px;
-  border: 1px solid var(--gold);
+  height: 38px;
+  border: 1px solid var(--hairline);
   border-radius: 0;
-  background: var(--gold);
-  color: var(--gold-ink);
+  background: var(--surface);
+  color: var(--text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
 .arch-btn:hover {
-  background: var(--crimson);
-  border-color: var(--crimson);
-  color: #ffffff;
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--gold-ink);
 }
 
 .arch-loop-bar {
