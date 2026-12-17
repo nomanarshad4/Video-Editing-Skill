@@ -1,6 +1,6 @@
 # Video Editing & Brand Creative Skill
 
-Production-grade AI video editing, Remotion / HyperFrames motion graphics, FFmpeg cutting, and `9:16` / `4:5` / `16:9` creative templates with deterministic QA.
+Production grade AI video editing, Remotion / HyperFrames motion graphics, FFmpeg cutting, and `9:16` / `4:5` / `16:9` creative templates with deterministic QA.
 
 - **Live Demo:** https://nomanarshad4.github.io/Video-Editing-Skill/
 - **Styleframe Sandbox:** https://nomanarshad4.github.io/Video-Editing-Skill/assets/styleframe.html
