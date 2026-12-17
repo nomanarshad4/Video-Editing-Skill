@@ -19,7 +19,7 @@
     href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Anton&family=Bruno+Ace&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Syncopate:wght@700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <header class="site-header">
@@ -158,11 +158,26 @@ stage.setAttribute("data-mode", "cinemaNoir");</pre>
             </h2>
           </div>
           <div class="arch-filters" id="pipelineFilters" role="group" aria-label="Filter pipeline stages">
-            <button type="button" class="arch-tab is-active" data-pipeline-filter="all">ALL</button>
-            <button type="button" class="arch-tab" data-pipeline-filter="prep">PREP</button>
-            <button type="button" class="arch-tab" data-pipeline-filter="motion">MOTION</button>
-            <button type="button" class="arch-tab" data-pipeline-filter="audio">AUDIO</button>
-            <button type="button" class="arch-tab" data-pipeline-filter="qa">EXPORT</button>
+            <button type="button" class="arch-tab is-active" data-pipeline-filter="all">
+              <span class="arch-tab-label">ALL</span>
+              <span class="arch-tab-num">00</span>
+            </button>
+            <button type="button" class="arch-tab" data-pipeline-filter="prep">
+              <span class="arch-tab-label">PREP</span>
+              <span class="arch-tab-num">01</span>
+            </button>
+            <button type="button" class="arch-tab" data-pipeline-filter="motion">
+              <span class="arch-tab-label">MOTION</span>
+              <span class="arch-tab-num">02</span>
+            </button>
+            <button type="button" class="arch-tab" data-pipeline-filter="audio">
+              <span class="arch-tab-label">AUDIO</span>
+              <span class="arch-tab-num">03</span>
+            </button>
+            <button type="button" class="arch-tab" data-pipeline-filter="qa">
+              <span class="arch-tab-label">EXPORT</span>
+              <span class="arch-tab-num">04</span>
+            </button>
           </div>
         </div>
 
@@ -186,10 +201,22 @@ stage.setAttribute("data-mode", "cinemaNoir");</pre>
             </h2>
           </div>
           <div class="arch-filters" id="demoFilters" role="group" aria-label="Filter reel templates">
-            <button type="button" class="arch-tab is-active" data-demo-filter="all">ALL</button>
-            <button type="button" class="arch-tab" data-demo-filter="reels">9:16 REELS</button>
-            <button type="button" class="arch-tab" data-demo-filter="ugc">UGC</button>
-            <button type="button" class="arch-tab" data-demo-filter="zine">4:5 POST</button>
+            <button type="button" class="arch-tab is-active" data-demo-filter="all">
+              <span class="arch-tab-label">ALL</span>
+              <span class="arch-tab-num">00</span>
+            </button>
+            <button type="button" class="arch-tab" data-demo-filter="reels">
+              <span class="arch-tab-label">9:16 REELS</span>
+              <span class="arch-tab-num">01</span>
+            </button>
+            <button type="button" class="arch-tab" data-demo-filter="ugc">
+              <span class="arch-tab-label">UGC</span>
+              <span class="arch-tab-num">02</span>
+            </button>
+            <button type="button" class="arch-tab" data-demo-filter="zine">
+              <span class="arch-tab-label">4:5 POST</span>
+              <span class="arch-tab-num">03</span>
+            </button>
           </div>
         </div>
 
@@ -209,10 +236,22 @@ stage.setAttribute("data-mode", "cinemaNoir");</pre>
             </h2>
           </div>
           <div class="arch-filters" role="group" aria-label="Switch live theme">
-            <button type="button" class="arch-tab is-active" data-set-mode="cinemaNoir">CINEMA NOIR</button>
-            <button type="button" class="arch-tab" data-set-mode="obsidian">OBSIDIAN</button>
-            <button type="button" class="arch-tab" data-set-mode="editorial">EDITORIAL</button>
-            <button type="button" class="arch-tab" data-set-mode="crimsonZine">CRIMSON ZINE</button>
+            <button type="button" class="arch-tab is-active" data-set-mode="cinemaNoir">
+              <span class="arch-tab-label">CINEMA NOIR</span>
+              <span class="arch-tab-num">01</span>
+            </button>
+            <button type="button" class="arch-tab" data-set-mode="obsidian">
+              <span class="arch-tab-label">OBSIDIAN</span>
+              <span class="arch-tab-num">02</span>
+            </button>
+            <button type="button" class="arch-tab" data-set-mode="editorial">
+              <span class="arch-tab-label">EDITORIAL</span>
+              <span class="arch-tab-num">03</span>
+            </button>
+            <button type="button" class="arch-tab" data-set-mode="crimsonZine">
+              <span class="arch-tab-label">CRIMSON ZINE</span>
+              <span class="arch-tab-num">04</span>
+            </button>
           </div>
         </div>
 
@@ -220,10 +259,19 @@ stage.setAttribute("data-mode", "cinemaNoir");</pre>
           <div class="panel">
             <div class="panel-top">
               <h3 class="panel-title">SAFE ZONE VISUALIZER</h3>
-              <div class="arch-filters" id="zoneTabs" role="group" aria-label="Select aspect ratio">
-                <button type="button" class="arch-tab is-active" data-zone="reels916">9:16</button>
-                <button type="button" class="arch-tab" data-zone="feed45">4:5</button>
-                <button type="button" class="arch-tab" data-zone="landscape169">16:9</button>
+              <div class="arch-filters arch-filters-compact" id="zoneTabs" role="group" aria-label="Select aspect ratio">
+                <button type="button" class="arch-tab is-active" data-zone="reels916">
+                  <span class="arch-tab-label">9:16</span>
+                  <span class="arch-tab-num">01</span>
+                </button>
+                <button type="button" class="arch-tab" data-zone="feed45">
+                  <span class="arch-tab-label">4:5</span>
+                  <span class="arch-tab-num">02</span>
+                </button>
+                <button type="button" class="arch-tab" data-zone="landscape169">
+                  <span class="arch-tab-label">16:9</span>
+                  <span class="arch-tab-num">03</span>
+                </button>
               </div>
             </div>
 
