@@ -50,6 +50,24 @@ export const theme = {
     captionBorder: "rgba(243, 237, 224, 0.22)",
   },
 
+  // Mode D: Cinema Noir (reference editorial theme — pitch obsidian + diffused crimson aura + champagne gold)
+  cinemaNoir: {
+    bg: "#060506",
+    bgAlt: "#0D0B0C",
+    surface: "#141112",
+    border: "rgba(185, 36, 42, 0.34)",
+    hairline: "rgba(255, 255, 255, 0.08)",
+    text: "#F4F2EE",
+    textDim: "#9E9794",
+    gold: "#F2D27A",        // Warm champagne gold — display headlines, brand mark, flush CTA
+    primary: "#D9292E",     // Crisp cinema crimson — chevron tab, active reticle, hairline focus
+    primaryDeep: "#7F1419",
+    aura: "rgba(155, 22, 28, 0.36)",
+    telemetry: "rgba(215, 68, 72, 0.56)",
+    captionBg: "rgba(6, 5, 6, 0.88)",
+    captionBorder: "rgba(185, 36, 42, 0.42)",
+  },
+
   fonts: {
     display: "Clash Display",        // Drop headlines (or Bebas Neue / Anton / Syne)
     displayZine: "Rubik Mono One",   // Chunky bulbous retro-modern zine posters (or Shrikhand / Bowlby One)
@@ -103,4 +121,4 @@ export const theme = {
   },
 } as const;
 
-export type BrandMode = "obsidian" | "editorial" | "crimsonZine";
+export type BrandMode = "obsidian" | "editorial" | "crimsonZine" | "cinemaNoir";

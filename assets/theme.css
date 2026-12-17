@@ -122,6 +122,44 @@
 }
 
 /* --------------------------------------------------------------------------
+ * 3b. Mode D: Cinema Noir (Pitch Obsidian + Diffused Crimson Aura + Warm Gold)
+ * -------------------------------------------------------------------------- */
+[data-mode="cinemaNoir"] {
+  --ve-bg: #060506;
+  --ve-bg-alt: #0d0b0c;
+  --ve-surface: #141112;
+  --ve-border: rgba(185, 36, 42, 0.36);
+  --ve-text: #f4f2ee;
+  --ve-text-dim: #9e9794;
+  --ve-gold: #f2d27a;
+  --ve-primary: #d9292e;
+  --ve-primary-deep: #7f1419;
+  --ve-glow: rgba(155, 22, 28, 0.38);
+  --ve-mesh-glow: rgba(155, 22, 28, 0.34);
+  --ve-caption-bg: rgba(6, 5, 6, 0.88);
+  --ve-caption-border: rgba(185, 36, 42, 0.42);
+  --ve-partner-accent: #f2d27a;
+  --ve-grade-gradient: linear-gradient(
+    180deg,
+    rgba(6, 5, 6, 0.22) 0%,
+    rgba(155, 22, 28, 0.08) 50%,
+    rgba(6, 5, 6, 0.34) 100%
+  );
+  --ve-vignette-strength: 0.72;
+}
+
+[data-mode="cinemaNoir"] .ve-display {
+  color: var(--ve-gold);
+}
+
+[data-mode="cinemaNoir"] .ve-cta-pill {
+  border-radius: 0;
+  background: var(--ve-gold);
+  color: #0d0b0a;
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
  * 4. Aspect Ratio & Safe-Zone Presets
  * -------------------------------------------------------------------------- */
 [data-ratio="reels916"] {

@@ -51,7 +51,7 @@ python -B scripts/video_tools.py pack-demo <edit.mp4> --slug apparel-drop-demo -
 ## Key Files
 
 - [`SKILL.md`](./SKILL.md) — 12 non-negotiable laws & 6-step workflow
-- [`assets/`](./assets/) — `theme.ts`, `theme.css`, `motion.js`, `styleframe.html` (3 calm brand modes)
+- [`assets/`](./assets/) — `theme.ts`, `theme.css`, `motion.js`, `styleframe.html` (Cinema Noir, Obsidian, Editorial, Crimson Zine)
 - [`references/`](./references/) — Motion templates, brand/collab rules, cutting & audio QA
 - [`examples/`](./examples/) — Web-ready demo reels (`demos.json` + [`README.md`](./examples/README.md))
 - [`scripts/video_tools.py`](./scripts/video_tools.py) — Zero-dependency Python CLI

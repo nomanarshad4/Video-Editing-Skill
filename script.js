@@ -1,40 +1,40 @@
 "use strict";
 
 const THEME_TOKENS = {
-  obsidian: {
-    name: "Obsidian (Matte Dark)",
+  cinemaNoir: {
+    name: "CINEMA NOIR TOKENS",
     tokens: [
-      { role: "Canvas 60%", hex: "#0F0F11" },
-      { role: "Surface 30%", hex: "#1E1E22" },
-      { role: "Ink", hex: "#EAE8E3" },
+      { role: "Pitch Canvas", hex: "#060506" },
+      { role: "Champagne Gold", hex: "#F2D27A" },
+      { role: "Cinema Crimson", hex: "#D9292E" },
+      { role: "Ivory Ink", hex: "#F4F2EE" },
+    ],
+  },
+  obsidian: {
+    name: "OBSIDIAN TOKENS",
+    tokens: [
+      { role: "Matte Canvas", hex: "#0B0B0D" },
+      { role: "Surface", hex: "#19191D" },
+      { role: "Ivory Ink", hex: "#ECEAE4" },
       { role: "Muted Accent", hex: "#B84246" },
     ],
   },
   editorial: {
-    name: "Editorial (Warm Paper)",
+    name: "EDITORIAL TOKENS",
     tokens: [
-      { role: "Canvas 60%", hex: "#F3F1EC" },
-      { role: "Surface 30%", hex: "#E9E6DF" },
-      { role: "Ink", hex: "#1C1B1A" },
+      { role: "Warm Paper", hex: "#F3F1EC" },
+      { role: "Gallery Alt", hex: "#EAE7E0" },
+      { role: "Charcoal Ink", hex: "#181716" },
       { role: "Muted Accent", hex: "#A63439" },
     ],
   },
   crimsonZine: {
-    name: "Crimson Zine (Vintage Matte)",
+    name: "CRIMSON ZINE TOKENS",
     tokens: [
-      { role: "Matte Canvas", hex: "#6E1B22" },
-      { role: "Deep Tone", hex: "#501218" },
-      { role: "Cutout Cream", hex: "#EFE9DC" },
-      { role: "Partner ≤10%", hex: "#4C6688" },
-    ],
-  },
-  slate: {
-    name: "Slate Studio (Cool Neutral)",
-    tokens: [
-      { role: "Canvas 60%", hex: "#12151A" },
-      { role: "Surface 30%", hex: "#202630" },
-      { role: "Ink", hex: "#E6E9EF" },
-      { role: "Slate Accent", hex: "#6C87A8" },
+      { role: "Vintage Wine", hex: "#6B1820" },
+      { role: "Deep Tone", hex: "#4B0F15" },
+      { role: "Cutout Cream", hex: "#F3EDE0" },
+      { role: "Partner ≤10%", hex: "#3C5F8C" },
     ],
   },
 };
@@ -46,14 +46,14 @@ const FLOW_STAGES = [
     sub: "VFR → CFR 48kHz",
     tool: "video_tools.py preflight + inspect",
     rule: "Flag mobile VFR clips before cutting",
-    output: "source-inventory.json + clean CFR media",
+    output: "source-inventory.json + clean CFR clips",
   },
   {
     step: "02",
     title: "Theme",
     sub: "60/30/10 + Safe Zones",
     tool: "theme.ts / theme.css / styleframe.html",
-    rule: "Calm matte palette, max 1 accent focal",
+    rule: "Calm editorial hierarchy, crisp hairlines",
     output: "Approved styleframe + locked tokens",
   },
   {
@@ -78,7 +78,7 @@ const FLOW_STAGES = [
     sub: "Frame Audit + Dual MP4",
     tool: "video_tools.py qa-frames",
     rule: "Zero black flashes · safe zones clear",
-    output: "BGM + SFX-only renders + cover JPG",
+    output: "BGM + SFX-only masters + cover JPG",
   },
 ];
 
@@ -86,22 +86,22 @@ const PROOF_ITEMS = [
   {
     metric: "0ms VFR Drift",
     title: "Locked Lip-Sync",
-    desc: "Flags variable-framerate phone clips upfront and cuts in single-pass CFR so audio never drifts.",
+    desc: "Flags variable-framerate phone clips first and cuts in single-pass CFR so audio never drifts.",
   },
   {
     metric: "Zero Linear Curves",
     title: "Real Motion Craft",
-    desc: "Enforces named cubic-beziers, springs, 2–3 property entrances, and a 5-layer grain/grade stack.",
+    desc: "Enforces named cubic-beziers, springs, staggered entrances, and a 5-layer filmic stack.",
   },
   {
     metric: "1.28f Priming Fix",
-    title: "On-Beat SFX & Loudness",
-    desc: "Compensates both SFX attack peaks and AAC priming while targeting -14 / -16 LUFS (<= -1.5 dBTP).",
+    title: "On-Beat SFX & LUFS",
+    desc: "Compensates SFX attack peaks and AAC priming while mastering to -14 / -16 LUFS.",
   },
   {
     metric: "Dual Delivery",
-    title: "Verified Before Shipping",
-    desc: "Extracts hook & cut-boundary QA frames and ships both BGM and SFX-only masters every time.",
+    title: "Verified Before Ship",
+    desc: "Audits hook & cut-boundary frames via qa-frames and exports both BGM and SFX-only masters.",
   },
 ];
 
@@ -146,7 +146,7 @@ const FALLBACK_DEMOS = [
     id: "apparel-drop-demo",
     title: "Apparel Drop Reel",
     template: "apparel-drop",
-    mode: "Obsidian",
+    mode: "Cinema Noir",
     ratio: "9:16",
     fps: 30,
     lufs: "-14.0 LUFS",
@@ -184,13 +184,14 @@ const FALLBACK_DEMOS = [
 ];
 
 const state = {
-  mode: "obsidian",
+  mode: "cinemaNoir",
   flowIdx: 0,
   zone: "reels916",
   toastTimer: null,
 };
 
 const els = {
+  liveTimecode: document.getElementById("liveTimecode"),
   flowTrack: document.getElementById("flowTrack"),
   flowStrip: document.getElementById("flowStrip"),
   proofGrid: document.getElementById("proofGrid"),
@@ -231,7 +232,7 @@ async function copyText(text, label) {
       document.execCommand("copy");
       document.body.removeChild(area);
     }
-    showToast(`Copied ${label}`);
+    showToast(`COPIED: ${label}`);
   } catch {
     showToast(label);
   }
@@ -271,22 +272,20 @@ function renderActiveThemeTokens() {
 }
 
 function renderFlowchart() {
-  els.flowTrack.innerHTML = FLOW_STAGES.map((s, idx) => {
-    const arrow = idx < FLOW_STAGES.length - 1 ? `<span class="flow-arrow" aria-hidden="true">→</span>` : "";
-    return `
+  els.flowTrack.innerHTML = FLOW_STAGES.map(
+    (s, idx) => `
       <button
         type="button"
         class="flow-node${idx === state.flowIdx ? " is-active" : ""}"
         data-flow-idx="${idx}"
         role="listitem"
       >
-        <span class="flow-step-tag">STEP ${s.step}</span>
+        <span class="flow-step-tag">0${idx + 1} / STEP</span>
         <h3 class="flow-node-title">${s.title}</h3>
         <p class="flow-node-sub">${s.sub}</p>
       </button>
-      ${arrow}
-    `;
-  }).join("");
+    `
+  ).join("");
 
   const cur = FLOW_STAGES[state.flowIdx];
   els.flowStrip.innerHTML = `
@@ -318,8 +317,8 @@ function renderDemos(demos) {
              <source src="${demo.video}" type="video/mp4" />
            </video>`
         : `<div class="demo-meta-row">
-             <span class="pill">${demo.mode}</span>
-             <span class="pill">${demo.ratio} · ${demo.lufs}</span>
+             <span>${demo.mode}</span>
+             <span>${demo.ratio} · ${demo.lufs}</span>
            </div>
            <div>
              <h4 class="demo-slot-title">${demo.template}</h4>
@@ -333,14 +332,14 @@ function renderDemos(demos) {
             <h3 class="demo-title">${demo.title}</h3>
             <p class="demo-summary">${demo.summary}</p>
             <div class="demo-actions">
-              <a href="./assets/styleframe.html" class="copy-btn">Live Preview</a>
+              <a href="./assets/styleframe.html" class="copy-btn">LIVE PREVIEW</a>
               <button
                 type="button"
                 class="copy-btn"
                 data-copy="${packCmd.replace(/"/g, "&quot;")}"
                 data-copy-label="pack-demo CLI"
               >
-                Copy Pack CLI
+                COPY PACK CLI
               </button>
             </div>
           </div>
@@ -399,7 +398,7 @@ function renderCli() {
           data-copy="${c.cmd.replace(/"/g, "&quot;")}"
           data-copy-label="${c.label} command"
         >
-          Copy
+          COPY
         </button>
       </div>
     `
@@ -412,7 +411,7 @@ function renderDrawers() {
       <article class="mini-card">
         <div class="mini-card-top">
           <h4 class="mini-card-title">${id}</h4>
-          <span class="pill">${dur}</span>
+          <span class="mono-tag">${dur}</span>
         </div>
         <p class="mini-card-sub">${desc}</p>
       </article>
@@ -427,6 +426,18 @@ function renderDrawers() {
       </article>
     `
   ).join("");
+}
+
+function startTimecode() {
+  if (!els.liveTimecode) return;
+  let totalFrames = 4 * 30 + 12;
+  setInterval(() => {
+    totalFrames = (totalFrames + 1) % (60 * 30);
+    const sec = Math.floor(totalFrames / 30);
+    const frm = totalFrames % 30;
+    const pad = (n) => String(n).padStart(2, "0");
+    els.liveTimecode.textContent = `00:00:${pad(sec)}:${pad(frm)}`;
+  }, 1000 / 30);
 }
 
 function bindEvents() {
@@ -465,6 +476,7 @@ function init() {
   renderActiveThemeTokens();
   renderCli();
   renderDrawers();
+  startTimecode();
   bindEvents();
 }
 

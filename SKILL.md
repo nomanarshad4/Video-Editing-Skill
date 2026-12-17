@@ -25,6 +25,7 @@ Copy [theme.ts](./assets/theme.ts) into `src/theme.ts` for every Remotion projec
 | **Obsidian Drop** *(Apparel drops, caps, night scents)* | `#0A0A0A` | `#141416` / `#1C1C20` | `#F5F5F5` | `#DC2626` (MAX 1 per frame) |
 | **Editorial Gallery** *(Clean lookbooks, white tees, minimal scents)* | `#F7F6F3` | `#EAE8E3` / `#111111` | `#0D0D0D` | `#DC2626` (MAX 1 per frame) |
 | **Crimson Zine** *(Pop-ups, collabs, 4:5 illustrated posters & teasers)* | `#9E111B` (matte grained) | `#8A0D16` waves / `#F3EDE0` cutout | `#F3EDE0` cream | `≤ 10%` muted partner tint (e.g. `#325A96`) |
+| **Cinema Noir** *(Director reels, launch trailers, atmospheric showcases)* | `#060506` (crimson aura) | `#0D0B0C` / `#141112` | `#F4F2EE` ivory / `#F2D27A` gold | `#D9292E` hairlines & CTA chevron |
 
 - **One Focal Point & Low Saturation**: Never glow >1 element in bright Red; for zine posters/collabs keep saturation calm/matte and partner accents `≤ 10%`.
 - **Collab & Poster Hygiene**: Compact circular `كافكا × Partner` lockup in top-left corner; always signal apparel/scents visually; **no boxed detail bars**, **no filler announcement lines**, and **no unconfirmed hours** (see [brand-and-collabs.md](./references/brand-and-collabs.md)).

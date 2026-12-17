@@ -226,7 +226,8 @@
     <div class="ctrl-group">
       <span class="ctrl-label">1. Brand Mode (60 / 30 / 10)</span>
       <div class="btn-row" id="modeBtns">
-        <button type="button" class="ctrl-btn is-active" data-mode="obsidian">Obsidian Drop</button>
+        <button type="button" class="ctrl-btn is-active" data-mode="cinemaNoir">Cinema Noir</button>
+        <button type="button" class="ctrl-btn" data-mode="obsidian">Obsidian Drop</button>
         <button type="button" class="ctrl-btn" data-mode="editorial">Editorial Gallery</button>
         <button type="button" class="ctrl-btn" data-mode="crimsonZine">Crimson Zine</button>
       </div>
@@ -364,6 +365,7 @@
       };
 
       var MODE_COPY = {
+        cinemaNoir: { kicker: "A SKILL FOR CREATIVE VIDEO EDITING", headline: "PRECISION CUTS.<br />LIVING MOTION." },
         obsidian: { kicker: "DROP 04 · APPAREL & SCENTS", headline: "OBSIDIAN<br />EDITION" },
         editorial: { kicker: "STUDIO LOOKBOOK · EXTRAIT", headline: "GALLERY<br />CAPSULE" },
         crimsonZine: { kicker: "• POP-UP COLLAB •", headline: "KAFKA<br />POP-UP" },
@@ -455,7 +457,7 @@
       });
 
       M.driveAmbientStack(frame, 30);
-      setMode("obsidian");
+      setMode("cinemaNoir");
       setRatio("reels916");
     })();
   </script>
