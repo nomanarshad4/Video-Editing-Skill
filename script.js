@@ -337,6 +337,110 @@ function setBrandMode(mode) {
   renderActiveThemeTokens();
 }
 
+function layoutFanDeck(container) {
+  if (!container) return;
+  const cards = Array.from(container.querySelectorAll(".arch-card"));
+  const total = cards.length;
+  if (!total) return;
+
+  const vw = window.innerWidth;
+  if (vw <= 768) {
+    container.style.height = "";
+    cards.forEach((card) => {
+      card.classList.remove("is-hovered", "is-active");
+    });
+    return;
+  }
+
+  const cardW = vw >= 1280 ? 248 : vw >= 1024 ? 216 : 192;
+  const cardH = vw >= 1280 ? 366 : vw >= 1024 ? 344 : 334;
+  const stageW = container.clientWidth || Math.min(vw - 48, 1240);
+  const half = (total - 1) / 2;
+
+  // Classic ~18px overlap per adjacent pair, clamped smoothly to stage width
+  const desiredSpreadX = half * (cardW - 18);
+  const maxHalfSpan = Math.max(40, (stageW - cardW - 24) / 2);
+  const effectiveSpreadX = half === 0 ? 0 : Math.min(desiredSpreadX, maxHalfSpan);
+
+  container.style.height = `${cardH + 74}px`;
+
+  cards.forEach((card, index) => {
+    const t = half === 0 ? 0 : (index - half) / half;
+    const baseX = t * effectiveSpreadX;
+    const baseY = t * t * 20;
+    const baseRot = half === 0 ? 0 : 9.5 * t;
+    const baseZ = index + 1;
+
+    card.dataset.baseX = baseX.toFixed(2);
+    card.dataset.baseY = baseY.toFixed(2);
+    card.dataset.baseRot = baseRot.toFixed(2);
+    card.dataset.baseZ = String(baseZ);
+
+    card.style.setProperty("--card-w", `${cardW}px`);
+    card.style.setProperty("--card-h", `${cardH}px`);
+    applyCardPose(card);
+  });
+}
+
+function applyCardPose(card) {
+  const bx = Number(card.dataset.baseX || 0);
+  const by = Number(card.dataset.baseY || 0);
+  const brot = Number(card.dataset.baseRot || 0);
+  const bz = Number(card.dataset.baseZ || 1);
+  const isActive = card.classList.contains("is-active");
+  const isHovered = card.classList.contains("is-hovered");
+
+  if (isActive) {
+    card.style.setProperty("--tx", `${bx}px`);
+    card.style.setProperty("--ty", `${by - 20}px`);
+    card.style.setProperty("--rot", "0deg");
+    card.style.setProperty("--sc", "1.05");
+    card.style.setProperty("--z", "60");
+  } else if (isHovered) {
+    card.style.setProperty("--tx", `${bx}px`);
+    card.style.setProperty("--ty", `${by - 12}px`);
+    card.style.setProperty("--rot", `${brot}deg`);
+    card.style.setProperty("--sc", "1.025");
+    card.style.setProperty("--z", "40");
+  } else {
+    card.style.setProperty("--tx", `${bx}px`);
+    card.style.setProperty("--ty", `${by}px`);
+    card.style.setProperty("--rot", `${brot}deg`);
+    card.style.setProperty("--sc", "1");
+    card.style.setProperty("--z", String(bz));
+  }
+}
+
+function bindFanDeckInteractions(container) {
+  if (!container) return;
+  container.querySelectorAll(".arch-card").forEach((card) => {
+    card.addEventListener("pointerenter", () => {
+      if (window.innerWidth <= 768) return;
+      card.classList.add("is-hovered");
+      applyCardPose(card);
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.classList.remove("is-hovered", "is-active");
+      applyCardPose(card);
+    });
+
+    card.addEventListener("click", (event) => {
+      if (window.innerWidth <= 768) return;
+      if (event.target.closest("a, button, video")) return;
+      const wasActive = card.classList.contains("is-active");
+      container.querySelectorAll(".arch-card.is-active").forEach((other) => {
+        other.classList.remove("is-active");
+        applyCardPose(other);
+      });
+      if (!wasActive) {
+        card.classList.add("is-active");
+        applyCardPose(card);
+      }
+    });
+  });
+}
+
 function renderPipeline() {
   const items =
     state.pipelineFilter === "all"
@@ -368,6 +472,9 @@ function renderPipeline() {
       `;
     })
     .join("");
+
+  bindFanDeckInteractions(els.pipelineGrid);
+  layoutFanDeck(els.pipelineGrid);
 }
 
 function renderDemos() {
@@ -406,6 +513,9 @@ function renderDemos() {
       `;
     })
     .join("");
+
+  bindFanDeckInteractions(els.demoGrid);
+  layoutFanDeck(els.demoGrid);
 }
 
 async function loadDemos() {
@@ -570,6 +680,11 @@ function bindEvents() {
     if (copyBtn) {
       copyText(copyBtn.dataset.copy, copyBtn.dataset.copyLabel);
     }
+  });
+
+  window.addEventListener("resize", () => {
+    layoutFanDeck(els.pipelineGrid);
+    layoutFanDeck(els.demoGrid);
   });
 }
 
