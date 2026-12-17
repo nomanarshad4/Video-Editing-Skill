@@ -1,14 +1,19 @@
 # Video Editing & Brand Creative Skill — Kafka (كافكا)
 
-Production-grade AI video editing, Remotion/HyperFrames motion graphics, FFmpeg short-form cutting, and `4:5` / `9:16` editorial social-post skill tailored for **Kafka (`كافكا`)** — a White / Red / Black streetwear & fragrances brand.
+Production-grade AI video editing, Remotion / HyperFrames motion graphics, FFmpeg short-form cutting, deterministic Python QA tooling, and editorial `4:5` / `9:16` social-post skill tailored for **Kafka (`كافكا`)** — a White / Red / Black streetwear & fragrances brand.
+
+**Live Interactive Showcase:** [nomanarshad4.github.io/Video-Editing-Skill](https://nomanarshad4.github.io/Video-Editing-Skill/) — Preview all 3 brand modes live, copy color tokens, inspect `9:16` / `4:5` / `16:9` safe zones, browse motion templates, and copy CLI commands.
 
 ---
 
 ## Repository Structure
 
 ```text
-video-editing-skill/
+Video-Editing-Skill/
 ├── SKILL.md                       # Skill definition, 12 non-negotiable laws, and 6-step workflow
+├── index.html                     # Interactive GitHub Pages showcase & safe-zone inspector
+├── styles.css                     # 3-mode brand theme stylesheet (Obsidian, Editorial, Crimson Zine)
+├── script.js                      # Live mode switcher, safe-zone visualizer, template & CLI explorer
 ├── assets/
 │   └── theme.ts                   # Single source of truth for colors, fonts, easings, springs, and safe zones
 ├── references/
@@ -37,11 +42,11 @@ Defined in [`assets/theme.ts`](./assets/theme.ts) (copy into `src/theme.ts` for 
 
 See [`references/motion-and-brand.md`](./references/motion-and-brand.md) for copy-paste Remotion primitives (`mulberry32`, `BgMesh`, `Grade`, `Grain`, `Vignette`, `Entrance`, `KenBurns`, `PriceRoll`) and 5 ready-to-use `9:16` (`1080×1920`, `30fps`) templates:
 
-- **`apparel-drop`** (18s) — Obsidian / Snappy beat-sync drop reel with `TextBehind`, `FlashCut`, `SpecCard`, `NumberSpike`, and `LogoLockup`.
-- **`fragrance-mood`** (20s) — Obsidian or Editorial luxury reveal with `0.8s` pre-reveal silence, atomizer spray cue, and olfactory pyramid `SpecCard`.
-- **`cap-accessory-macro`** (15s) — Rapid macro crops, `CalloutPill` texture specs, and `CompareWipe` colorway switcher.
-- **`ugc-talking-head`** (35–45s) — Direct-cut talking-head structure with split-screen hook, `1.0× / 1.18× / 1.32×` punch-ins, and dark-boxed captions.
-- **`collab-popup-zine`** (12–15s) — Crimson Zine layered teaser (`9:16` or `4:5`) with `كافكا × Partner` corner lockup and unboxed metadata.
+- **`apparel-drop`** (`18s`) — Obsidian / Snappy beat-sync drop reel with `TextBehind`, `FlashCut`, `SpecCard`, `NumberSpike`, and `LogoLockup`.
+- **`fragrance-mood`** (`20s`) — Obsidian or Editorial luxury reveal with `0.8s` pre-reveal silence, atomizer spray cue, and olfactory pyramid `SpecCard`.
+- **`cap-accessory-macro`** (`15s`) — Rapid macro crops, `CalloutPill` texture specs, and `CompareWipe` colorway switcher.
+- **`ugc-talking-head`** (`35–45s`) — Direct-cut talking-head structure with split-screen hook, `1.0× / 1.18× / 1.32×` punch-ins, and dark-boxed captions.
+- **`collab-popup-zine`** (`12–15s`) — Crimson Zine layered teaser (`9:16` or `4:5`) with `كافكا × Partner` corner lockup and unboxed metadata.
 
 ---
 
@@ -78,7 +83,7 @@ python -B scripts/video_tools.py qa-frames <video.mp4> --out <project>/qa/v1 --c
 
 ## Installation as an Agent Skill
 
-Clone or copy this directory into your project's `.agents/skills/` folder:
+Clone or copy this repository into your project's `.agents/skills/` folder:
 
 ```bash
 git clone https://github.com/nomanarshad4/Video-Editing-Skill.git .agents/skills/video-editing-skill
