@@ -424,8 +424,354 @@
     };
   }
 
+  /**
+   * Theme-aware palettes for the subtle cursor fire & burst FX.
+   * Editorial uses normal/multiply-friendly terracotta embers so it stays crisp on light paper.
+   */
+  const FIRE_PALETTES = Object.freeze({
+    cinemaNoir: Object.freeze({
+      blend: "lighter",
+      core: "255, 244, 212",
+      mid: "223, 200, 139",
+      warm: "217, 104, 40",
+      cool: "184, 46, 46",
+      fade: "110, 18, 22",
+      sparkHot: "245, 224, 162",
+      sparkCool: "217, 94, 40",
+      ring: "223, 200, 139",
+      alphaScale: 1,
+    }),
+    obsidian: Object.freeze({
+      blend: "lighter",
+      core: "248, 245, 240",
+      mid: "218, 148, 140",
+      warm: "184, 66, 70",
+      cool: "136, 36, 40",
+      fade: "72, 16, 18",
+      sparkHot: "236, 234, 228",
+      sparkCool: "194, 78, 82",
+      ring: "236, 234, 228",
+      alphaScale: 0.95,
+    }),
+    editorial: Object.freeze({
+      blend: "source-over",
+      core: "186, 62, 40",
+      mid: "166, 52, 57",
+      warm: "120, 44, 42",
+      cool: "52, 44, 42",
+      fade: "24, 23, 22",
+      sparkHot: "166, 52, 57",
+      sparkCool: "48, 42, 40",
+      ring: "166, 52, 57",
+      alphaScale: 0.65,
+    }),
+    crimsonZine: Object.freeze({
+      blend: "lighter",
+      core: "248, 242, 228",
+      mid: "232, 198, 142",
+      warm: "214, 138, 76",
+      cool: "116, 152, 198",
+      fade: "60, 95, 140",
+      sparkHot: "243, 237, 224",
+      sparkCool: "138, 174, 218",
+      ring: "243, 237, 224",
+      alphaScale: 0.95,
+    }),
+  });
+
+  /**
+   * Full-viewport theme-aware subtle cursor fire trail + optional click burst target.
+   */
+  function mountCursorFireFX(opts) {
+    if (typeof window === "undefined" || typeof document === "undefined") return function noop() {};
+    const cfg = opts || {};
+    const canvas = cfg.canvas || document.getElementById("fireCanvas");
+    const trigger = cfg.burstTarget || null;
+    if (!canvas) return function noop() {};
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return function noop() {};
+
+    const flames = [];
+    const embers = [];
+    const rings = [];
+    let rafId = 0;
+    let igniteTimer = null;
+    let hasPointer = false;
+    let lastX = 0;
+    let lastY = 0;
+    const rand = mulberry32(cfg.seed || 1337);
+
+    function reducedMotion() {
+      return Boolean(
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      );
+    }
+
+    function activePalette() {
+      const mode = document.documentElement.getAttribute("data-mode") || "cinemaNoir";
+      return FIRE_PALETTES[mode] || FIRE_PALETTES.cinemaNoir;
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(window.innerWidth * dpr));
+      canvas.height = Math.max(1, Math.round(window.innerHeight * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function ensureRunning() {
+      if (!rafId) rafId = requestAnimationFrame(step);
+    }
+
+    function spawnTrail(x1, y1, x2, y2) {
+      if (reducedMotion()) return;
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 2) return;
+
+      const pal = activePalette();
+      const steps = Math.min(8, Math.max(1, Math.ceil(dist / 7)));
+      const velX = clamp(dx * 0.14, -3.5, 3.5);
+      const velY = clamp(dy * 0.14, -3.5, 3.5);
+
+      for (let s = 0; s < steps; s += 1) {
+        const t = (s + 1) / steps;
+        const px = x1 + dx * t;
+        const py = y1 + dy * t;
+
+        flames.push({
+          x: px + (rand() - 0.5) * 4,
+          y: py + (rand() - 0.5) * 4,
+          vx: velX * 0.32 + (rand() - 0.5) * 0.65,
+          vy: velY * 0.22 - (0.65 + rand() * 1.35),
+          r: 6.5 + rand() * 6.5,
+          life: 0.9,
+          decay: 0.032 + rand() * 0.02,
+          wobble: rand() * Math.PI * 2,
+          subtle: true,
+          pal: pal,
+        });
+
+        if (rand() > 0.64) {
+          embers.push({
+            x: px,
+            y: py,
+            px: px,
+            py: py,
+            vx: velX * 0.45 + (rand() - 0.5) * 1.6,
+            vy: velY * 0.35 - (0.85 + rand() * 1.5),
+            size: 0.9 + rand() * 1.1,
+            life: 0.85,
+            decay: 0.028 + rand() * 0.02,
+            hot: rand() > 0.4,
+            pal: pal,
+          });
+        }
+      }
+
+      if (flames.length > 220) flames.splice(0, flames.length - 220);
+      if (embers.length > 160) embers.splice(0, embers.length - 160);
+      ensureRunning();
+    }
+
+    function spawnBurst(x, y) {
+      if (trigger) {
+        trigger.classList.remove("is-ignited");
+        void trigger.offsetWidth;
+        trigger.classList.add("is-ignited");
+        clearTimeout(igniteTimer);
+        igniteTimer = setTimeout(function () {
+          trigger.classList.remove("is-ignited");
+        }, 240);
+      }
+
+      if (reducedMotion()) return;
+      const pal = activePalette();
+      rings.push({ x: x, y: y, r: 10, maxR: 135, life: 1, pal: pal });
+
+      for (let i = 0; i < 22; i += 1) {
+        const spread = (rand() - 0.5) * 34;
+        flames.push({
+          x: x + spread * 0.6,
+          y: y + (rand() - 0.5) * 18,
+          vx: (rand() - 0.5) * 1.8,
+          vy: -(1.9 + rand() * 3.6),
+          r: 12 + rand() * 15,
+          life: 1,
+          decay: 0.022 + rand() * 0.018,
+          wobble: rand() * Math.PI * 2,
+          subtle: false,
+          pal: pal,
+        });
+      }
+
+      for (let i = 0; i < 34; i += 1) {
+        const angle = rand() * Math.PI * 2;
+        const speed = 2.0 + rand() * 6.0;
+        embers.push({
+          x: x,
+          y: y,
+          px: x,
+          py: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (1.2 + rand() * 2.0),
+          size: 1.0 + rand() * 1.7,
+          life: 1,
+          decay: 0.016 + rand() * 0.018,
+          hot: rand() > 0.35,
+          pal: pal,
+        });
+      }
+
+      ensureRunning();
+    }
+
+    function step() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      const currentPal = activePalette();
+      ctx.save();
+      ctx.globalCompositeOperation = currentPal.blend;
+
+      for (let i = rings.length - 1; i >= 0; i -= 1) {
+        const rg = rings[i];
+        rg.life -= 0.048;
+        if (rg.life <= 0) {
+          rings.splice(i, 1);
+          continue;
+        }
+        const ease = 1 - Math.pow(rg.life, 3);
+        const radius = rg.r + (rg.maxR - rg.r) * ease;
+        ctx.beginPath();
+        ctx.arc(rg.x, rg.y, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(" + rg.pal.ring + ", " + (rg.life * 0.45).toFixed(3) + ")";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+
+      for (let i = flames.length - 1; i >= 0; i -= 1) {
+        const f = flames[i];
+        f.life -= f.decay;
+        if (f.life <= 0) {
+          flames.splice(i, 1);
+          continue;
+        }
+        f.wobble += 0.16;
+        f.x += f.vx + Math.sin(f.wobble) * (f.subtle ? 0.55 : 0.8);
+        f.y += f.vy;
+        f.vx *= 0.96;
+        f.vy *= 0.982;
+        f.r *= f.subtle ? 0.968 : 0.98;
+
+        const rad = Math.max(1.5, f.r);
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, rad);
+        const a = f.life * (f.subtle ? 0.78 : 1) * f.pal.alphaScale;
+        if (f.life > 0.6) {
+          grad.addColorStop(0, "rgba(" + f.pal.core + ", " + (a * 0.68).toFixed(3) + ")");
+          grad.addColorStop(0.38, "rgba(" + f.pal.mid + ", " + (a * 0.46).toFixed(3) + ")");
+          grad.addColorStop(0.72, "rgba(" + f.pal.warm + ", " + (a * 0.3).toFixed(3) + ")");
+          grad.addColorStop(1, "rgba(" + f.pal.cool + ", 0)");
+        } else {
+          grad.addColorStop(0, "rgba(" + f.pal.warm + ", " + (a * 0.58).toFixed(3) + ")");
+          grad.addColorStop(0.5, "rgba(" + f.pal.cool + ", " + (a * 0.34).toFixed(3) + ")");
+          grad.addColorStop(1, "rgba(" + f.pal.fade + ", 0)");
+        }
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = embers.length - 1; i >= 0; i -= 1) {
+        const e = embers[i];
+        e.life -= e.decay;
+        if (e.life <= 0) {
+          embers.splice(i, 1);
+          continue;
+        }
+        e.px = e.x;
+        e.py = e.y;
+        e.vx *= 0.96;
+        e.vy = e.vy * 0.96 - 0.08;
+        e.x += e.vx;
+        e.y += e.vy;
+
+        ctx.beginPath();
+        ctx.moveTo(e.px, e.py);
+        ctx.lineTo(e.x, e.y);
+        const rgb = e.hot ? e.pal.sparkHot : e.pal.sparkCool;
+        ctx.strokeStyle = "rgba(" + rgb + ", " + (e.life * e.pal.alphaScale).toFixed(3) + ")";
+        ctx.lineWidth = Math.max(0.6, e.size * e.life);
+        ctx.lineCap = "round";
+        ctx.stroke();
+      }
+
+      ctx.restore();
+
+      if (flames.length || embers.length || rings.length) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    function onMove(event) {
+      const x = event.clientX;
+      const y = event.clientY;
+      if (!hasPointer) {
+        hasPointer = true;
+        lastX = x;
+        lastY = y;
+        return;
+      }
+      spawnTrail(lastX, lastY, x, y);
+      lastX = x;
+      lastY = y;
+    }
+
+    function onLeave() {
+      hasPointer = false;
+    }
+
+    function onTriggerClick(event) {
+      spawnBurst(event.clientX, event.clientY);
+    }
+
+    function onTriggerKey(event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        const r = trigger.getBoundingClientRect();
+        spawnBurst(r.left + r.width / 2, r.top + r.height / 2);
+      }
+    }
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerleave", onLeave);
+    window.addEventListener("blur", onLeave);
+    window.addEventListener("resize", resize);
+    if (trigger) {
+      trigger.addEventListener("click", onTriggerClick);
+      trigger.addEventListener("keydown", onTriggerKey);
+    }
+    resize();
+
+    return function destroy() {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("blur", onLeave);
+      window.removeEventListener("resize", resize);
+      if (trigger) {
+        trigger.removeEventListener("click", onTriggerClick);
+        trigger.removeEventListener("keydown", onTriggerKey);
+      }
+    };
+  }
+
   return Object.freeze({
     THEME: THEME,
+    FIRE_PALETTES: FIRE_PALETTES,
     EASING_FNS: EASING_FNS,
     mulberry32: mulberry32,
     clamp: clamp,
@@ -440,5 +786,6 @@
     animateEntrance: animateEntrance,
     animatePriceRoll: animatePriceRoll,
     driveAmbientStack: driveAmbientStack,
+    mountCursorFireFX: mountCursorFireFX,
   });
 });

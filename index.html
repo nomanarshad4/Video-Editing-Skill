@@ -19,9 +19,10 @@
     href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Anton&family=Bruno+Ace&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Syncopate:wght@700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
 </head>
 <body>
+  <canvas id="fireCanvas" class="fire-canvas" aria-hidden="true"></canvas>
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Video Editing Skill Home">
@@ -59,7 +60,6 @@
     <section class="hero-stage" aria-label="Introduction">
       <div class="hero-aura" aria-hidden="true"></div>
       <div class="hero-floor-glow" aria-hidden="true"></div>
-      <canvas id="fireCanvas" class="fire-canvas" aria-hidden="true"></canvas>
 
       <!-- Ambient crimson monospace telemetry (kept clear of focal square & text) -->
       <pre class="telemetry telemetry-left" aria-hidden="true">$ video_tools.py inspect
@@ -330,6 +330,7 @@ stage.setAttribute("data-mode", "cinemaNoir");</pre>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./script.js?v=7" defer></script>
+  <script src="./assets/motion.js?v=8" defer></script>
+  <script src="./script.js?v=8" defer></script>
 </body>
 </html>

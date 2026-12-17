@@ -53,6 +53,15 @@
       text-decoration: none;
     }
 
+    .fire-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 80;
+    }
+
     /* Floating Top Nav matching index.html (no bar strip, frosted box + Nura/Bruno Ace) */
     .topbar {
       padding: 0.95rem clamp(1rem, 2.5vw, 2rem);
@@ -403,6 +412,7 @@
   </style>
 </head>
 <body>
+  <canvas id="fireCanvas" class="fire-canvas" aria-hidden="true"></canvas>
   <header class="topbar">
     <a href="../index.html" class="topbar-brand">
       <svg width="15" height="13" viewBox="0 0 20 18" aria-hidden="true">
@@ -552,7 +562,7 @@
     </main>
   </div>
 
-  <script src="./motion.js?v=3"></script>
+  <script src="./motion.js?v=8"></script>
   <script>
     (function () {
       "use strict";
@@ -674,6 +684,7 @@
       });
 
       M.driveAmbientStack(frame, 30);
+      M.mountCursorFireFX({ canvas: document.getElementById("fireCanvas"), burstTarget: frame });
       applySafeGuides(false);
       setMode("cinemaNoir");
       setRatio("reels916");
