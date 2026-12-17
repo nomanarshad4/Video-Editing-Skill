@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Anton&family=Bruno+Ace&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@800&family=Rubik+Mono+One&family=Space+Grotesk:wght@600;700&family=Syncopate:wght@700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./theme.css?v=4" />
+  <link rel="stylesheet" href="./theme.css" />
   <style>
     :root {
       --ui-bg: #070607;
@@ -62,7 +62,7 @@
       z-index: 80;
     }
 
-    /* Floating Top Nav matching index.html (no bar strip, frosted box + Nura/Bruno Ace) */
+    /* Top navigation */
     .topbar {
       padding: 0.95rem clamp(1rem, 2.5vw, 2rem);
       background: transparent;
@@ -123,7 +123,7 @@
       color: var(--ui-gold);
     }
 
-    /* Main Split Workspace */
+    /* Workspace layout */
     .workspace {
       flex: 1;
       display: grid;
@@ -136,7 +136,7 @@
       }
     }
 
-    /* Sidebar Controls (Sharp 0px Architectural Grammar) */
+    /* Sidebar controls */
     .controls {
       padding: 1.6rem 1.5rem;
       border-right: 1px solid var(--ui-hairline);
@@ -268,7 +268,7 @@
       color: var(--ui-text);
     }
 
-    /* Stage Canvas Area */
+    /* Preview stage */
     .stage-wrap {
       padding: clamp(1.4rem, 3vw, 2.5rem);
       display: grid;
@@ -293,7 +293,6 @@
       width: min(100%, 740px);
     }
 
-    /* Clean textless optical background plate (zero overlap with foreground copy) */
     .demo-asset-plate {
       position: absolute;
       inset: 0;
@@ -308,7 +307,6 @@
       opacity: 0.55;
     }
 
-    /* Strictly contained inside the safe zone box */
     .stage-frame .ve-layer-ui {
       gap: 10px;
       overflow: hidden;
@@ -479,10 +477,8 @@
         data-ratio="reels916"
         aria-label="Live Styleframe Canvas"
       >
-        <!-- Layer 1: BgMesh / Zine Contour -->
         <div class="ve-layer ve-layer-bg"></div>
 
-        <!-- Layer 2: Clean textless optical background plate -->
         <div class="ve-layer ve-layer-assets">
           <div class="demo-asset-plate ve-ken-burns-in" id="assetPlate">
             <svg class="demo-optical-svg" viewBox="0 0 240 240" aria-hidden="true">
@@ -497,7 +493,6 @@
           </div>
         </div>
 
-        <!-- Layer 3: Type & Packaging UI strictly inside safe zone -->
         <div class="ve-layer ve-layer-ui">
           <div class="demo-top" data-stagger>
             <div class="ve-collab-lockup">
@@ -544,14 +539,10 @@
           </div>
         </div>
 
-        <!-- Layer 4: Color Grade -->
         <div class="ve-layer ve-layer-grade"></div>
-
-        <!-- Layer 5: Procedural Grain + Vignette -->
         <div class="ve-layer ve-layer-grain"></div>
         <div class="ve-layer ve-layer-vignette"></div>
 
-        <!-- Toggleable QA Safe-Zone Guide (hidden by default until toggled ON) -->
         <div class="ve-safe-overlay" id="safeOverlay" hidden aria-hidden="true">
           <div class="ve-safe-box">
             <span class="ve-safe-label" id="safeLabel">SAFE · 1080×1920</span>
@@ -562,7 +553,7 @@
     </main>
   </div>
 
-  <script src="./motion.js?v=8"></script>
+  <script src="./motion.js"></script>
   <script>
     (function () {
       "use strict";

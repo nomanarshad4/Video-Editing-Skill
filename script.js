@@ -39,7 +39,6 @@ const THEME_TOKENS = {
   },
 };
 
-/* Minimalist Cinema Noir vector schematics (crisp ivory/gold lines + single crimson detail) */
 const SVG_SCHEMATICS = {
   hygiene: `
     <svg class="arch-svg" viewBox="0 0 210 100" aria-hidden="true">
@@ -357,7 +356,6 @@ function layoutFanDeck(container) {
   const stageW = container.clientWidth || Math.min(vw - 48, 1240);
   const half = (total - 1) / 2;
 
-  // Classic ~18px overlap per adjacent pair, clamped smoothly to stage width
   const desiredSpreadX = half * (cardW - 18);
   const maxHalfSpan = Math.max(40, (stageW - cardW - 24) / 2);
   const effectiveSpreadX = half === 0 ? 0 : Math.min(desiredSpreadX, maxHalfSpan);

@@ -1,18 +1,6 @@
-/*
- * assets/theme.css — Single source of truth CSS token, 5-layer visual stack,
- * safe-zone, and motion-craft stylesheet for HTML styleframes & HyperFrames.
- *
- * Parity target: assets/theme.ts (Kafka / كافكا 60-30-10 brand system).
- * Rules enforced:
- *   - Never inline hex colors or easings in templates; use var(--ve-*).
- *   - Animate transform & opacity only (never top/left/width/height).
- *   - Zero linear easing on UI entrances/exits.
- *   - Max 1 bright Brand Red (#DC2626) focal/glow element per frame.
- */
+/* Theme tokens, 5-layer visual stack, safe zones, and keyframes. */
 
-/* --------------------------------------------------------------------------
- * 1. Core Tokens & Mode A: Obsidian Drop (default)
- * -------------------------------------------------------------------------- */
+/* Obsidian (default) */
 :root,
 [data-mode="obsidian"] {
   --ve-bg: #0a0a0a;
@@ -49,7 +37,7 @@
   --ve-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --ve-script-accent: #c96d34;
 
-  /* Non-linear easings only (linear interpolation is forbidden) */
+  /* Non-linear easing curves */
   --ve-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ve-ease-luxury: cubic-bezier(0.4, 0, 0.2, 1);
   --ve-ease-in-out: cubic-bezier(0.83, 0, 0.17, 1);
@@ -71,9 +59,7 @@
   --ve-split-seam-y: 45.8333%; /* 880 / 1920 */
 }
 
-/* --------------------------------------------------------------------------
- * 2. Mode B: Editorial Gallery
- * -------------------------------------------------------------------------- */
+/* Editorial */
 [data-mode="editorial"] {
   --ve-bg: #f7f6f3;
   --ve-bg-alt: #eae8e3;
@@ -96,9 +82,7 @@
   --ve-vignette-strength: 0.22;
 }
 
-/* --------------------------------------------------------------------------
- * 3. Mode C: Crimson Zine (90/10 Collab & 4:5 Poster System)
- * -------------------------------------------------------------------------- */
+/* Crimson Zine */
 [data-mode="crimsonZine"] {
   --ve-bg: #9e111b;
   --ve-bg-alt: #8a0d16;
@@ -124,9 +108,7 @@
   --ve-vignette-strength: 0.38;
 }
 
-/* --------------------------------------------------------------------------
- * 3b. Mode D: Cinema Noir (Pitch Obsidian + Diffused Crimson Aura + Soft Gold)
- * -------------------------------------------------------------------------- */
+/* Cinema Noir */
 [data-mode="cinemaNoir"] {
   --ve-bg: #070607;
   --ve-bg-alt: #0c0b0c;
@@ -162,9 +144,7 @@
   box-shadow: none;
 }
 
-/* --------------------------------------------------------------------------
- * 4. Aspect Ratio & Safe-Zone Presets (scoped to .ve-frame so buttons don't stretch)
- * -------------------------------------------------------------------------- */
+/* Aspect ratio & safe-zone presets */
 .ve-frame[data-ratio="reels916"] {
   --ve-frame-w: 1080;
   --ve-frame-h: 1920;
@@ -198,14 +178,7 @@
   aspect-ratio: 16 / 9;
 }
 
-/* --------------------------------------------------------------------------
- * 5. Five-Layer Visual Stack (Law #3: Never flat solid backgrounds)
- *    Layer 1: .ve-layer-bg      (BgMesh / organic zine contour)
- *    Layer 2: .ve-layer-assets  (Video / product imagery / Ken Burns)
- *    Layer 3: .ve-layer-ui      (Typography / SpecCard / Captions / Lockups)
- *    Layer 4: .ve-layer-grade   (Color Grade multiply wash)
- *    Layer 5: .ve-layer-grain + .ve-layer-vignette (Tactile film grain + edge framing)
- * -------------------------------------------------------------------------- */
+/* Visual stack (bg -> assets -> ui -> grade -> grain + vignette) */
 .ve-frame {
   position: relative;
   overflow: hidden;
@@ -276,7 +249,7 @@
   );
 }
 
-/* Optional QA Safe-Zone Overlay (z-index above visual stack, toggleable) */
+/* Safe-zone guide overlay */
 .ve-safe-overlay {
   position: absolute;
   inset: 0;
@@ -322,9 +295,7 @@
   border-top: 1px dashed rgba(245, 245, 245, 0.55);
 }
 
-/* --------------------------------------------------------------------------
- * 6. Typography Roles (Pixel gaps around large display type — never em)
- * -------------------------------------------------------------------------- */
+/* Typography */
 .ve-kicker {
   margin: 0;
   font-family: var(--ve-font-mono);
@@ -400,9 +371,7 @@
   letter-spacing: 0.06em;
 }
 
-/* --------------------------------------------------------------------------
- * 7. Packaging & Editorial Components
- * -------------------------------------------------------------------------- */
+/* Packaging components */
 .ve-spec-card {
   background: rgba(20, 20, 22, 0.88);
   color: #f5f5f5;
@@ -548,9 +517,7 @@
   padding: 16px;
 }
 
-/* --------------------------------------------------------------------------
- * 8. GPU-Only Motion Keyframes (Transform + Opacity only, zero linear UI)
- * -------------------------------------------------------------------------- */
+/* Motion keyframes */
 @keyframes ve-enter-snappy {
   from {
     opacity: 0;

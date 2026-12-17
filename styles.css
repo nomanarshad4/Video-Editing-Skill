@@ -1,9 +1,4 @@
-/*
- * styles.css — Cinema Noir theme + 4-column Architectural Frame block layout.
- * Zero rounded SaaS clutter: sharp 0px corners, 1px hairline grids, warm champagne-gold
- * titles & active controls, crimson micro-accents, and crisp vector schematics.
- */
-
+/* Theme variables */
 :root,
 html[data-mode="cinemaNoir"] {
   --bg: #070607;
@@ -132,9 +127,7 @@ code {
   margin-inline: auto;
 }
 
-/* --------------------------------------------------------------------------
- * Floating Frosted-Box Navigation (No solid bar strip — highlighted site name + numbered boxes)
- * -------------------------------------------------------------------------- */
+/* Navigation */
 .site-header {
   position: fixed;
   top: 0;
@@ -147,7 +140,7 @@ code {
   pointer-events: none;
 }
 
-/* Soft frosted gradient shade behind nav on scroll so page content never mixes */
+/* Scroll backdrop fade behind fixed nav */
 .site-header::before {
   content: "";
   position: absolute;
@@ -309,9 +302,7 @@ html[data-mode="editorial"] .site-header.is-scrolled .nav-box.is-featured {
   color: var(--gold);
 }
 
-/* --------------------------------------------------------------------------
- * Full-Viewport Cinema Noir Hero
- * -------------------------------------------------------------------------- */
+/* Hero */
 .hero-stage {
   position: relative;
   min-height: 100vh;
@@ -494,7 +485,7 @@ html[data-mode="editorial"] .site-header.is-scrolled .nav-box.is-featured {
   margin-bottom: 0.95rem;
 }
 
-/* Overlapping Condensed Block + Brush Script Display Pairing (Brunson/Antaresia style) */
+/* Display title pairing */
 .overlap-title {
   display: inline-flex;
   flex-direction: column;
@@ -560,9 +551,7 @@ html[data-mode="editorial"] .overlap-script {
   color: var(--text-dim);
 }
 
-/* --------------------------------------------------------------------------
- * Architectural 4-Column Management Blocks (Reference Anatomy + Cinema Noir)
- * -------------------------------------------------------------------------- */
+/* Sections & card deck */
 .section {
   padding: clamp(4.5rem, 8.5vw, 6.8rem) 0;
   border-bottom: 1px solid var(--hairline-soft);
@@ -686,7 +675,7 @@ html[data-mode="editorial"] .arch-tab.is-active {
   gap: 0.75rem;
 }
 
-/* Fanned Card Deck Stage (Exact Eledra card shape & 2-stage hover/click animation in Cinema Noir theme) */
+/* Fanned card deck */
 .arch-grid {
   position: relative;
   width: 100%;
@@ -722,7 +711,6 @@ html[data-mode="editorial"] .arch-tab.is-active {
   will-change: transform;
 }
 
-/* Top specular highlight strip matching Eledra card geometry */
 .arch-card::before {
   content: "";
   position: absolute;
@@ -749,7 +737,6 @@ html[data-mode="editorial"] .arch-card {
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
-/* Band 1: Top numbered tag + bold tabular metric */
 .arch-top {
   position: relative;
   z-index: 1;
@@ -779,7 +766,6 @@ html[data-mode="editorial"] .arch-card {
   white-space: nowrap;
 }
 
-/* Band 2: Minimalist Vector Schematic (or native <video> for ready demos) */
 .arch-visual {
   position: relative;
   z-index: 1;
@@ -811,7 +797,6 @@ html[data-mode="editorial"] .arch-card {
   display: block;
 }
 
-/* Band 3: Clean Calm Uppercase Title */
 .arch-card-title {
   position: relative;
   z-index: 1;
@@ -825,7 +810,6 @@ html[data-mode="editorial"] .arch-card {
   color: var(--text);
 }
 
-/* Band 4: Short 2-line easy description */
 .arch-desc {
   position: relative;
   z-index: 1;
@@ -836,7 +820,6 @@ html[data-mode="editorial"] .arch-card {
   flex: 1;
 }
 
-/* Band 5: Hairline Dual-Spec Row */
 .arch-specs {
   position: relative;
   z-index: 1;
@@ -857,7 +840,6 @@ html[data-mode="editorial"] .arch-card {
   text-align: right;
 }
 
-/* Band 6: Calm Action Button (gold on hover) */
 .arch-btn {
   position: relative;
   z-index: 1;
@@ -905,9 +887,7 @@ html[data-mode="editorial"] .arch-card {
   font-weight: 600;
 }
 
-/* --------------------------------------------------------------------------
- * Section 03: Toolkit (Safe Zones, Active Swatches, Quick CLI & 12 Laws)
- * -------------------------------------------------------------------------- */
+/* Toolkit */
 .inspector-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1210,9 +1190,7 @@ html[data-mode="editorial"] .arch-card {
   font-weight: 600;
 }
 
-/* --------------------------------------------------------------------------
- * Responsive Breakpoints
- * -------------------------------------------------------------------------- */
+/* Responsive */
 @media (max-height: 760px) {
   .telemetry-lowleft,
   .telemetry-top {

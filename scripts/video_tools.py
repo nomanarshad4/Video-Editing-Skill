@@ -40,7 +40,7 @@ TOOLS = [
 ]
 
 
-# --- 1. PREFLIGHT ------------------------------------------------------------
+# Preflight check
 
 def cmd_preflight(args: argparse.Namespace) -> int:
     sys_name = platform.system().lower()
@@ -78,7 +78,7 @@ def cmd_preflight(args: argparse.Namespace) -> int:
     return 0
 
 
-# --- 2. MEDIA INSPECT --------------------------------------------------------
+# Media inspection
 
 def _sha256(path: Path) -> str:
     h = hashlib.sha256()
@@ -160,7 +160,7 @@ def cmd_inspect(args: argparse.Namespace) -> int:
     return 0
 
 
-# --- 3. QA FRAME EXTRACTION --------------------------------------------------
+# QA frame extraction
 
 def _extract_png(ffmpeg: str, video: Path, t: float, out_png: Path) -> bool:
     p = subprocess.run([ffmpeg, "-y", "-v", "error", "-ss", f"{max(0.0, t):.4f}", "-i", str(video), "-frames:v", "1", str(out_png)],
@@ -219,7 +219,7 @@ def cmd_qa_frames(args: argparse.Namespace) -> int:
     return 0
 
 
-# --- 4. DETERMINISTIC STARTER SFX -------------------------------------------
+# Starter SFX generator
 
 def _rng(seed: int):
     a = seed & 0xFFFFFFFF
@@ -333,7 +333,7 @@ def cmd_starter_sfx(args: argparse.Namespace) -> int:
     return 0
 
 
-# --- 5. WEB DEMO PACKER (<= 6 MB FOR GITHUB PAGES) ---------------------------
+# Web demo compressor (<= 6 MB for examples/)
 
 def cmd_pack_demo(args: argparse.Namespace) -> int:
     ffmpeg, ffprobe = shutil.which("ffmpeg"), shutil.which("ffprobe")

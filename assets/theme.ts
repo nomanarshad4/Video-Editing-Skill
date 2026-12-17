@@ -50,7 +50,7 @@ export const theme = {
     captionBorder: "rgba(243, 237, 224, 0.22)",
   },
 
-  // Mode D: Cinema Noir (reference editorial theme — pitch obsidian + diffused crimson aura + champagne gold)
+  // Mode D: Cinema Noir (pitch obsidian, diffused crimson aura, champagne gold)
   cinemaNoir: {
     bg: "#060506",
     bgAlt: "#0D0B0C",

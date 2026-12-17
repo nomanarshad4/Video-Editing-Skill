@@ -1,16 +1,6 @@
 /**
- * assets/motion.js — Zero-dependency JavaScript theme, motion physics,
- * beat-sync clock, and HyperFrames / HTML styleframe runtime.
- *
- * Parity target: assets/theme.ts + references/motion-and-brand.md + references/editing-and-audio.md
- * Works both in browsers (window.VideoSkillMotion) and Node/CommonJS (module.exports).
- *
- * Laws enforced:
- *   - Deterministic PRNG (mulberry32) — never Math.random()
- *   - Non-linear bezier & spring easing only — linear UI easing forbidden
- *   - GPU-only transform + opacity animations
- *   - Exact end-snap on PriceRoll (p >= 0.995)
- *   - Dual-offset SFX sync compensation (default 1.28f @30fps AAC priming)
+ * Theme tokens, motion physics, beat-sync clock, and browser helpers.
+ * Exposes window.VideoSkillMotion in browsers and module.exports in Node.
  */
 
 (function (root, factory) {
@@ -132,7 +122,7 @@
     }),
   });
 
-  // --- 1. Deterministic PRNG (Law #5) ----------------------------------------
+  // Seeded PRNG (mulberry32)
 
   function mulberry32(seed) {
     let a = seed >>> 0;
@@ -144,7 +134,7 @@
     };
   }
 
-  // --- 2. Non-Linear Bezier & Spring Physics (Laws #1, #2) -------------------
+  // Bezier & spring physics
 
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
@@ -239,7 +229,7 @@
     return 1 - (s2 * Math.exp(s1 * t) - s1 * Math.exp(s2 * t)) / (s2 - s1);
   }
 
-  // --- 3. Beat-Sync & Dual-Offset SFX Math (Laws #6, #8) ---------------------
+  // Beat-sync & SFX timing
 
   function createBeatClock(opts) {
     const fps = (opts && opts.fps) || 30;
@@ -289,7 +279,7 @@
     return gsapTimeline;
   }
 
-  // --- 4. Browser / HTML Styleframe Helpers ----------------------------------
+  // Browser & styleframe helpers
 
   function applyBrandMode(mode, target) {
     const valid = THEME[mode] ? mode : "obsidian";

@@ -19,7 +19,7 @@
     href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Anton&family=Bruno+Ace&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Syncopate:wght@700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=11" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <canvas id="fireCanvas" class="fire-canvas" aria-hidden="true"></canvas>
@@ -56,12 +56,10 @@
   </header>
 
   <main id="top">
-    <!-- Full-viewport Cinema Noir editorial hero -->
     <section class="hero-stage" aria-label="Introduction">
       <div class="hero-aura" aria-hidden="true"></div>
       <div class="hero-floor-glow" aria-hidden="true"></div>
 
-      <!-- Ambient crimson monospace telemetry (kept clear of focal square & text) -->
       <pre class="telemetry telemetry-left" aria-hidden="true">$ video_tools.py inspect
 > scanning raw_media/
 normalizing VFR -> 30fps CFR
@@ -84,7 +82,6 @@ final_no_bgm_sfx.mp4     4.6 MB
       <pre class="telemetry telemetry-lowleft" aria-hidden="true">const stage = document.querySelector(".ve-frame");
 stage.setAttribute("data-mode", "cinemaNoir");</pre>
 
-      <!-- Centered glowing optical monitor centerpiece (click to ignite fire FX) -->
       <div class="hero-center">
         <div
           id="focalFrame"
@@ -126,7 +123,6 @@ stage.setAttribute("data-mode", "cinemaNoir");</pre>
         </div>
       </div>
 
-      <!-- Bottom editorial split (aligned crimson datum rule) -->
       <div class="hero-bottom">
         <div class="hero-col-left">
           <div class="crimson-rule" aria-hidden="true"></div>
@@ -146,7 +142,6 @@ stage.setAttribute("data-mode", "cinemaNoir");</pre>
       </div>
     </section>
 
-    <!-- 01 / 4-Step Workflow Blocks -->
     <section id="pipeline" class="section">
       <div class="container">
         <div class="arch-head">
@@ -189,7 +184,6 @@ stage.setAttribute("data-mode", "cinemaNoir");</pre>
       </div>
     </section>
 
-    <!-- 02 / Templates & Demo Reels Blocks -->
     <section id="demos" class="section">
       <div class="container">
         <div class="arch-head">
@@ -224,7 +218,6 @@ stage.setAttribute("data-mode", "cinemaNoir");</pre>
       </div>
     </section>
 
-    <!-- 03 / Compact System Toolkit: Themes + Safe Zones + CLI + 12 Laws -->
     <section id="toolkit" class="section">
       <div class="container">
         <div class="arch-head">
@@ -330,7 +323,7 @@ stage.setAttribute("data-mode", "cinemaNoir");</pre>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./assets/motion.js?v=8" defer></script>
-  <script src="./script.js?v=11" defer></script>
+  <script src="./assets/motion.js" defer></script>
+  <script src="./script.js" defer></script>
 </body>
 </html>
