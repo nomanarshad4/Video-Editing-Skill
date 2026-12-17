@@ -274,9 +274,9 @@ code {
 }
 
 .telemetry-lowleft {
-  bottom: 35%;
-  left: 5%;
-  opacity: 0.6;
+  top: 52%;
+  left: 6%;
+  opacity: 0.52;
 }
 
 /* Centered sharp glowing focal monitor */
@@ -345,7 +345,7 @@ code {
   color: var(--gold);
 }
 
-/* Bottom Editorial Split (Exact Reference Text Management) */
+/* Bottom Editorial Split (Aligned crimson datum line across both columns) */
 .hero-bottom {
   position: relative;
   z-index: 2;
@@ -354,7 +354,7 @@ code {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
   gap: clamp(1.5rem, 6vw, 6rem);
-  align-items: end;
+  align-items: start;
 }
 
 .eyebrow {
@@ -387,9 +387,17 @@ code {
 
 .hero-copy {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.55;
+  font-size: 0.96rem;
+  line-height: 1.6;
   color: var(--text);
+}
+
+.hero-meta {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
 }
 
 /* Sharp White + Crimson Chevron Split CTA (Exact Reference Button) */
@@ -1054,6 +1062,12 @@ code {
 /* --------------------------------------------------------------------------
  * Responsive Breakpoints (Matches 390x844 Mobile Reference)
  * -------------------------------------------------------------------------- */
+@media (max-height: 760px) {
+  .telemetry-lowleft {
+    display: none;
+  }
+}
+
 @media (max-width: 1024px) {
   .telemetry {
     display: none;
