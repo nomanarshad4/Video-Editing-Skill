@@ -527,9 +527,9 @@ function initFireFX() {
   let rafId = 0;
   let igniteTimer = null;
   let seed = 1337;
-  let dragging = false;
-  let lastDragX = 0;
-  let lastDragY = 0;
+  let hasPointer = false;
+  let lastMoveX = 0;
+  let lastMoveY = 0;
 
   function rand() {
     seed = (seed + 0x6d2b79f5) | 0;
@@ -764,32 +764,34 @@ function initFireFX() {
     }
   });
 
-  // Subtle fire trail while dragging pointer across hero stage
-  stage.addEventListener("pointerdown", (event) => {
-    if (event.target.closest("a, button")) return;
+  // Subtle fire trail directly on mouse/pointer movement across hero stage
+  stage.addEventListener("pointerenter", (event) => {
     resize();
     const rect = canvas.getBoundingClientRect();
-    dragging = true;
-    lastDragX = event.clientX - rect.left;
-    lastDragY = event.clientY - rect.top;
+    hasPointer = true;
+    lastMoveX = event.clientX - rect.left;
+    lastMoveY = event.clientY - rect.top;
   });
 
   stage.addEventListener("pointermove", (event) => {
-    if (!dragging) return;
     const rect = canvas.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
-    spawnDragTrail(lastDragX, lastDragY, x, y);
-    lastDragX = x;
-    lastDragY = y;
+    if (!hasPointer) {
+      hasPointer = true;
+      lastMoveX = x;
+      lastMoveY = y;
+      return;
+    }
+    spawnDragTrail(lastMoveX, lastMoveY, x, y);
+    lastMoveX = x;
+    lastMoveY = y;
   });
 
-  function stopDrag() {
-    dragging = false;
-  }
+  stage.addEventListener("pointerleave", () => {
+    hasPointer = false;
+  });
 
-  window.addEventListener("pointerup", stopDrag);
-  window.addEventListener("pointercancel", stopDrag);
   window.addEventListener("resize", resize);
   resize();
 }
