@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Anton&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@800&family=Rubik+Mono+One&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./theme.css?v=3" />
   <style>
     :root {
       --ui-bg: #070607;
@@ -505,8 +505,8 @@
         <div class="ve-layer ve-layer-grain"></div>
         <div class="ve-layer ve-layer-vignette"></div>
 
-        <!-- Toggleable QA Safe-Zone Guide -->
-        <div class="ve-safe-overlay" aria-hidden="true">
+        <!-- Toggleable QA Safe-Zone Guide (hidden by default until toggled ON) -->
+        <div class="ve-safe-overlay" id="safeOverlay" hidden aria-hidden="true">
           <div class="ve-safe-box">
             <span class="ve-safe-label" id="safeLabel">SAFE · 1080×1920</span>
           </div>
@@ -516,7 +516,7 @@
     </main>
   </div>
 
-  <script src="./motion.js"></script>
+  <script src="./motion.js?v=3"></script>
   <script>
     (function () {
       "use strict";
@@ -531,6 +531,7 @@
       var priceRollEl = document.getElementById("priceRoll");
       var assetPlate = document.getElementById("assetPlate");
       var safeToggleBtn = document.getElementById("safeToggleBtn");
+      var safeOverlay = document.getElementById("safeOverlay");
 
       var state = {
         mode: "cinemaNoir",
@@ -624,14 +625,20 @@
 
       document.getElementById("replayBtn").addEventListener("click", replayMotion);
 
-      safeToggleBtn.addEventListener("click", function () {
-        state.showSafe = !state.showSafe;
+      function applySafeGuides(enabled) {
+        state.showSafe = Boolean(enabled);
+        safeOverlay.hidden = !state.showSafe;
         frame.classList.toggle("show-safe-zones", state.showSafe);
         safeToggleBtn.classList.toggle("is-active", state.showSafe);
         safeToggleBtn.textContent = "Safe Guides: " + (state.showSafe ? "ON" : "OFF");
+      }
+
+      safeToggleBtn.addEventListener("click", function () {
+        applySafeGuides(!state.showSafe);
       });
 
       M.driveAmbientStack(frame, 30);
+      applySafeGuides(false);
       setMode("cinemaNoir");
       setRatio("reels916");
     })();
