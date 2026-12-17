@@ -19,7 +19,7 @@
     href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Anton&family=Bruno+Ace&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Syncopate:wght@700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <header class="site-header">
@@ -59,6 +59,7 @@
     <section class="hero-stage" aria-label="Introduction">
       <div class="hero-aura" aria-hidden="true"></div>
       <div class="hero-floor-glow" aria-hidden="true"></div>
+      <canvas id="fireCanvas" class="fire-canvas" aria-hidden="true"></canvas>
 
       <!-- Ambient crimson monospace telemetry (kept clear of focal square & text) -->
       <pre class="telemetry telemetry-left" aria-hidden="true">$ video_tools.py inspect
@@ -83,9 +84,16 @@ final_no_bgm_sfx.mp4     4.6 MB
       <pre class="telemetry telemetry-lowleft" aria-hidden="true">const stage = document.querySelector(".ve-frame");
 stage.setAttribute("data-mode", "cinemaNoir");</pre>
 
-      <!-- Centered glowing optical monitor centerpiece -->
+      <!-- Centered glowing optical monitor centerpiece (click to ignite fire FX) -->
       <div class="hero-center">
-        <div class="focal-frame" aria-label="Live Cinema Frame Monitor">
+        <div
+          id="focalFrame"
+          class="focal-frame"
+          role="button"
+          tabindex="0"
+          aria-label="Click to trigger cinema fire animation"
+          title="Click to ignite fire FX"
+        >
           <div class="focal-scanlines" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span>
           </div>
@@ -274,6 +282,6 @@ stage.setAttribute("data-mode", "cinemaNoir");</pre>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./script.js?v=3" defer></script>
+  <script src="./script.js?v=5" defer></script>
 </body>
 </html>

@@ -280,6 +280,8 @@ const state = {
 
 const els = {
   liveTimecode: document.getElementById("liveTimecode"),
+  focalFrame: document.getElementById("focalFrame"),
+  fireCanvas: document.getElementById("fireCanvas"),
   pipelineFilters: document.getElementById("pipelineFilters"),
   pipelineGrid: document.getElementById("pipelineGrid"),
   demoFilters: document.getElementById("demoFilters"),
@@ -511,6 +513,200 @@ function startTimecode() {
   }, 1000 / 30);
 }
 
+function initFireFX() {
+  const canvas = els.fireCanvas;
+  const trigger = els.focalFrame;
+  if (!canvas || !trigger) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const flames = [];
+  const embers = [];
+  const rings = [];
+  let rafId = 0;
+  let igniteTimer = null;
+  let seed = 1337;
+
+  function rand() {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(rect.width * dpr));
+    canvas.height = Math.max(1, Math.round(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function spawnFire(clientX, clientY) {
+    resize();
+    const rect = canvas.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+
+    // Tactile aperture recoil & glow
+    trigger.classList.remove("is-ignited");
+    void trigger.offsetWidth;
+    trigger.classList.add("is-ignited");
+    clearTimeout(igniteTimer);
+    igniteTimer = setTimeout(() => trigger.classList.remove("is-ignited"), 260);
+
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    // 1. Expanding heat shockwave ring
+    rings.push({ x, y, r: 10, maxR: 155, life: 1 });
+
+    // 2. Rising layered flame plumes
+    for (let i = 0; i < 28; i += 1) {
+      const spread = (rand() - 0.5) * 46;
+      flames.push({
+        x: x + spread * 0.65,
+        y: y + (rand() - 0.5) * 24,
+        vx: (rand() - 0.5) * 2.2,
+        vy: -(2.2 + rand() * 4.4),
+        r: 18 + rand() * 26,
+        life: 1,
+        decay: 0.018 + rand() * 0.018,
+        wobble: rand() * Math.PI * 2,
+      });
+    }
+
+    // 3. High-velocity thrown embers & sparks
+    for (let i = 0; i < 46; i += 1) {
+      const angle = rand() * Math.PI * 2;
+      const speed = 2.4 + rand() * 7.8;
+      embers.push({
+        x,
+        y,
+        px: x,
+        py: y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - (1.4 + rand() * 2.4),
+        size: 1.2 + rand() * 2.2,
+        life: 1,
+        decay: 0.013 + rand() * 0.018,
+        hot: rand() > 0.35,
+      });
+    }
+
+    if (!rafId) {
+      rafId = requestAnimationFrame(step);
+    }
+  }
+
+  function step() {
+    const rect = canvas.getBoundingClientRect();
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+
+    // Draw shockwave rings
+    for (let i = rings.length - 1; i >= 0; i -= 1) {
+      const rg = rings[i];
+      rg.life -= 0.045;
+      if (rg.life <= 0) {
+        rings.splice(i, 1);
+        continue;
+      }
+      const ease = 1 - Math.pow(rg.life, 3);
+      const radius = rg.r + (rg.maxR - rg.r) * ease;
+      ctx.beginPath();
+      ctx.arc(rg.x, rg.y, radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(223, 200, 139, ${(rg.life * 0.5).toFixed(3)})`;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+
+    // Draw flame tongues
+    for (let i = flames.length - 1; i >= 0; i -= 1) {
+      const f = flames[i];
+      f.life -= f.decay;
+      if (f.life <= 0) {
+        flames.splice(i, 1);
+        continue;
+      }
+      f.wobble += 0.14;
+      f.x += f.vx + Math.sin(f.wobble) * 0.85;
+      f.y += f.vy;
+      f.vy *= 0.985;
+      f.r *= 0.982;
+
+      const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, Math.max(2, f.r));
+      const a = f.life;
+      if (a > 0.65) {
+        grad.addColorStop(0, `rgba(255, 244, 212, ${(a * 0.72).toFixed(3)})`);
+        grad.addColorStop(0.35, `rgba(223, 200, 139, ${(a * 0.52).toFixed(3)})`);
+        grad.addColorStop(0.7, `rgba(217, 104, 40, ${(a * 0.34).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(184, 46, 46, 0)");
+      } else {
+        grad.addColorStop(0, `rgba(224, 118, 44, ${(a * 0.65).toFixed(3)})`);
+        grad.addColorStop(0.5, `rgba(184, 46, 46, ${(a * 0.38).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(110, 18, 22, 0)");
+      }
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, Math.max(2, f.r), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Draw ember streaks
+    for (let i = embers.length - 1; i >= 0; i -= 1) {
+      const e = embers[i];
+      e.life -= e.decay;
+      if (e.life <= 0) {
+        embers.splice(i, 1);
+        continue;
+      }
+      e.px = e.x;
+      e.py = e.y;
+      e.vx *= 0.965;
+      e.vy = e.vy * 0.965 - 0.09; // warm upward thermal draft
+      e.x += e.vx;
+      e.y += e.vy;
+
+      ctx.beginPath();
+      ctx.moveTo(e.px, e.py);
+      ctx.lineTo(e.x, e.y);
+      ctx.strokeStyle = e.hot
+        ? `rgba(245, 224, 162, ${e.life.toFixed(3)})`
+        : `rgba(217, 94, 40, ${e.life.toFixed(3)})`;
+      ctx.lineWidth = e.size * e.life;
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+
+    ctx.restore();
+
+    if (flames.length || embers.length || rings.length) {
+      rafId = requestAnimationFrame(step);
+    } else {
+      rafId = 0;
+    }
+  }
+
+  trigger.addEventListener("click", (event) => {
+    spawnFire(event.clientX, event.clientY);
+  });
+
+  trigger.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      const r = trigger.getBoundingClientRect();
+      spawnFire(r.left + r.width / 2, r.top + r.height / 2);
+    }
+  });
+
+  window.addEventListener("resize", resize);
+  resize();
+}
+
 function bindEvents() {
   document.addEventListener("click", (event) => {
     const pFilter = event.target.closest("[data-pipeline-filter]");
@@ -560,6 +756,7 @@ function init() {
   renderCli();
   renderLaws();
   startTimecode();
+  initFireFX();
   bindEvents();
 }
 
